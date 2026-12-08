@@ -17,6 +17,7 @@ export default {
       let r;
       if (m === "GET" && (r = p.match(/^\/api\/submissions\/(\d+)$/))) return getSubmission(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/img\/(\d+)$/))) return sketch(env, +r[1]);
+      if (m === "GET" && (r = p.match(/^\/logo\/(lodha-genius|iiser-pune)\.png$/))) return logo(r[1]);
       if (m === "POST" && p === "/api/submit") return submit(request, env);
       if (m === "POST" && p === "/api/comments") return addComment(request, env);
 
@@ -151,6 +152,14 @@ async function csv(env) {
   });
 }
 
+// Logos live in the repo (logos/). Served through this Worker so students never hit GitHub directly.
+const LOGO_BASE = "https://raw.githubusercontent.com/rafeequemv1/lodhagenius/1a0125b3309aa374761706f8668f7d17de8b3797/logos/";
+async function logo(name) {
+  const res = await fetch(LOGO_BASE + name + ".png", { cf: { cacheTtl: 604800, cacheEverything: true } });
+  if (!res.ok) return new Response("Not found", { status: 404 });
+  return new Response(res.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=604800" } });
+}
+
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
@@ -183,10 +192,13 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
 .top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .wrap{padding-bottom:0}
-.brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
-.brand b{font-size:18px}
+.brand{display:flex;align-items:center;gap:14px;padding:12px 0 6px}
+.brand b{font-size:18px;line-height:1.2}
 .brand small{display:block;color:var(--muted);font-size:13px}
-.logo{font-size:28px}
+.logos{display:flex;align-items:center;gap:10px;flex:none}
+.logos img{display:block;height:30px;width:auto}
+.logos i{width:1px;height:28px;background:var(--line)}
+@media (max-width:520px){.brand{flex-wrap:wrap;gap:6px 10px;padding-top:10px}.logos img{height:24px}.logos{gap:8px}.brand>div{order:2;flex-basis:100%}.brand b{font-size:17px}}
 .tabs{display:flex;gap:4px}
 .tabs a{flex:1;text-align:center;padding:12px 8px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
 .tabs a.on{color:var(--ink);border-color:var(--accent)}
@@ -319,7 +331,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 </head>
 <body>
 <div class="top"><div class="wrap">
-  <div class="brand"><span class="logo">🎨</span><div><b>Illustrating your Science</b><small>LGIP with IISER Pune · Sat 19 &amp; Sun 20 Dec, 4:30–6:30 pm (Zoom)</small></div><span class="fac">Facilitator mode</span></div>
+  <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div><span class="fac">Facilitator mode</span></div>
   <nav class="tabs"><a href="#share" id="t-share">✏️ Share your plan</a><a href="#plans" id="t-plans">🖼️ Everyone's plans</a></nav>
 </div></div>
 
