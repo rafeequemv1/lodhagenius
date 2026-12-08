@@ -8,7 +8,9 @@ CREATE TABLE IF NOT EXISTS submissions (
   formats TEXT,
   plan TEXT NOT NULL,
   question TEXT,
-  sketch TEXT
+  sketch TEXT,               -- data:image/... URL, or "builtin:welcome" for the pinned post's illustration
+  pinned INTEGER NOT NULL DEFAULT 0,
+  is_facilitator INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS comments (
