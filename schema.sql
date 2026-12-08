@@ -3,18 +3,22 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   name TEXT NOT NULL,
   grp TEXT NOT NULL,
-  school TEXT,
-  email TEXT,
-  team TEXT,
   title TEXT NOT NULL,
   summary TEXT NOT NULL,
-  key_idea TEXT NOT NULL,
-  audience TEXT,
   formats TEXT,
   plan TEXT NOT NULL,
-  tools TEXT,
-  comfort INTEGER,
-  challenge TEXT,
-  sketch_link TEXT,
+  question TEXT,
   sketch TEXT
 );
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  submission_id INTEGER NOT NULL,
+  parent_id INTEGER,
+  name TEXT NOT NULL,
+  body TEXT NOT NULL,
+  is_facilitator INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS comments_by_submission ON comments (submission_id, id);
