@@ -3,7 +3,6 @@
 //   /            student page: "Share your plan" tab + "Everyone's plans" tab (comments & replies)
 //   /?key=KEY    opens the same page in facilitator mode (badge on comments, delete, CSV)
 
-const GROUPS = ["Advanced Science Circle", "Project (Pune)", "Project (Outstation)"];
 const FORMATS = ["Poster", "Comic", "Infographic", "Diagram", "Slides", "Animation / video", "3D model", "Not sure yet"];
 const MAX_SKETCH = 1_400_000;
 
@@ -58,7 +57,7 @@ async function submit(request, env) {
   if (b.website) return json({ ok: true, id: 0 }); // honeypot
   const row = {
     name: str(b.name, 100),
-    grp: GROUPS.includes(b.grp) ? b.grp : "",
+    grp: "",
     title: str(b.title, 200),
     summary: str(b.summary, 1500),
     formats: (Array.isArray(b.formats) ? b.formats : []).filter((x) => FORMATS.includes(x)).join(", "),
@@ -66,7 +65,7 @@ async function submit(request, env) {
     question: str(b.question, 1000),
     sketch: typeof b.sketch === "string" && b.sketch.startsWith("data:image/") && b.sketch.length <= MAX_SKETCH ? b.sketch : "",
   };
-  if (!row.name || !row.grp || !row.title || !row.summary || !row.plan)
+  if (!row.name || !row.title || !row.summary || !row.plan)
     return json({ ok: false, error: "Please fill in the required fields." }, 400);
   const cols = Object.keys(row);
   const res = await env.DB.prepare(
@@ -77,7 +76,7 @@ async function submit(request, env) {
 
 async function listSubmissions(env) {
   const { results } = await env.DB.prepare(
-    `SELECT s.id, s.created_at, s.name, s.grp, s.title, s.summary, s.formats,
+    `SELECT s.id, s.created_at, s.name, s.title, s.summary, s.formats,
             (s.sketch IS NOT NULL AND s.sketch <> '') AS has_sketch,
             (SELECT COUNT(*) FROM comments c WHERE c.submission_id = s.id) AS comments
        FROM submissions s ORDER BY s.id DESC`
@@ -87,7 +86,7 @@ async function listSubmissions(env) {
 
 async function getSubmission(env, id) {
   const s = await env.DB.prepare(
-    `SELECT id, created_at, name, grp, title, summary, formats, plan, question,
+    `SELECT id, created_at, name, title, summary, formats, plan, question,
             (sketch IS NOT NULL AND sketch <> '') AS has_sketch FROM submissions WHERE id = ?`
   ).bind(id).first();
   if (!s) return json({ ok: false, error: "Not found" }, 404);
@@ -131,14 +130,14 @@ async function sketch(env, id) {
 
 async function csv(env) {
   const { results } = await env.DB.prepare(
-    `SELECT s.id, s.created_at, s.name, s.grp, s.title, s.summary, s.formats, s.plan, s.question,
+    `SELECT s.id, s.created_at, s.name, s.title, s.summary, s.formats, s.plan, s.question,
             (s.sketch IS NOT NULL AND s.sketch <> '') AS has_sketch,
             (SELECT COUNT(*) FROM comments c WHERE c.submission_id = s.id) AS comments
        FROM submissions s ORDER BY s.id`
   ).all();
-  const head = ["#", "Submitted (UTC)", "Name", "Group", "Project title", "About the project",
+  const head = ["#", "Submitted (UTC)", "Name", "Project title", "About the project",
     "Formats", "Illustration idea", "Question", "Has sketch", "Comments"];
-  const keys = ["id", "created_at", "name", "grp", "title", "summary", "formats", "plan", "question", "has_sketch", "comments"];
+  const keys = ["id", "created_at", "name", "title", "summary", "formats", "plan", "question", "has_sketch", "comments"];
   const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const lines = [head.map(q).join(","), ...results.map((r) => keys.map((k) => q(r[k])).join(","))];
   return new Response("\ufeff" + lines.join("\r\n"), {
@@ -154,9 +153,7 @@ function json(obj, status = 200) {
 }
 
 function page() {
-  const html = PAGE
-    .replace("__GROUPS__", JSON.stringify(GROUPS))
-    .replace("__FORMATS__", JSON.stringify(FORMATS));
+  const html = PAGE.replace("__FORMATS__", JSON.stringify(FORMATS));
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -167,7 +164,7 @@ function page() {
   });
 }
 
-// The page below is plain HTML/CSS/JS (no template substitutions except the two markers above).
+// The page below is plain HTML/CSS/JS (no template substitutions except the marker above).
 const PAGE = `<!doctype html>
 <html lang="en">
 <head>
@@ -277,15 +274,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   <form id="f" novalidate>
     <div class="box">
       <div class="q"><label for="name"><span class="num">1</span>Your name</label><input type="text" id="name" name="name" maxlength="100" autocomplete="name"></div>
-      <div class="q"><span class="lbl"><span class="num">2</span>Your group</span><div class="chips" id="groups"></div></div>
+      <div class="q"><label for="title"><span class="num">2</span>Project title</label><span class="help">A working title is fine.</span><input type="text" id="title" name="title" maxlength="200"></div>
+      <div class="q"><label for="summary"><span class="num">3</span>What is your project about?</label><span class="help">One or two sentences, as if telling a friend.</span><textarea id="summary" name="summary" maxlength="1500"></textarea></div>
     </div>
     <div class="box">
-      <div class="q"><label for="title"><span class="num">3</span>Project title</label><span class="help">A working title is fine.</span><input type="text" id="title" name="title" maxlength="200"></div>
-      <div class="q"><label for="summary"><span class="num">4</span>What is your project about?</label><span class="help">One or two sentences, as if telling a friend.</span><textarea id="summary" name="summary" maxlength="1500"></textarea></div>
-    </div>
-    <div class="box">
-      <div class="q"><span class="lbl"><span class="num">5</span>How would you like to show it? <span class="opt">(pick any)</span></span><div class="chips" id="formats"></div></div>
-      <div class="q"><label for="plan"><span class="num">6</span>Describe your illustration idea</label><span class="help">What would people see? What is the main picture, and what should they notice first?</span><textarea id="plan" name="plan" maxlength="2000" rows="4"></textarea></div>
+      <div class="q"><span class="lbl"><span class="num">4</span>How would you like to show it? <span class="opt">(pick any)</span></span><div class="chips" id="formats"></div></div>
+      <div class="q"><label for="plan"><span class="num">5</span>Describe your illustration idea</label><span class="help">What would people see? What is the main picture, and what should they notice first?</span><textarea id="plan" name="plan" maxlength="2000" rows="4"></textarea></div>
       <div class="q"><span class="lbl">Rough sketch <span class="opt">(optional)</span></span>
         <label class="drop"><input type="file" id="file" accept="image/*"><span id="droptext">📷 Add a photo of your sketch</span><img id="preview" alt="" hidden></label></div>
       <div class="q"><label for="question">Anything you'd like help with? <span class="opt">(optional)</span></label><textarea id="question" name="question" maxlength="1000" rows="2"></textarea></div>
@@ -308,7 +302,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <input type="text" id="search" placeholder="Search by name, title or idea…">
     <a class="btn ghost small" id="csv" href="#" hidden>⬇ CSV</a>
   </div>
-  <div class="chips" id="gfilter" style="margin-bottom:12px"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>No plans yet. <a href="#share">Be the first to share yours!</a></div>
@@ -321,14 +314,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
 <script>
 (function(){
-var GROUPS=__GROUPS__, FORMATS=__FORMATS__;
+var FORMATS=__FORMATS__;
 var KEY=(function(){
   var u=new URL(location.href), k=u.searchParams.get('key');
   if(k){ localStorage.setItem('lgip-key',k); history.replaceState(null,'',location.pathname+location.hash); }
   return localStorage.getItem('lgip-key')||'';
 })();
 var IS_FAC=false;
-var all=[], groupFilter='';
+var all=[];
 
 function $(id){ return document.getElementById(id); }
 function el(tag, attrs, kids){
@@ -358,7 +351,6 @@ var ready = KEY ? api('/api/check').then(function(j){ if(j.ok){ IS_FAC=true; doc
 function chip(type, name, value){
   return el('label',{class:'chip'},[el('input',{type:type,name:name,value:value}), el('span',{text:value})]);
 }
-GROUPS.forEach(function(g){ $('groups').appendChild(chip('radio','grp',g)); });
 FORMATS.forEach(function(f){ $('formats').appendChild(chip('checkbox','formats',f)); });
 $('name').value=localStorage.getItem('lgip-name')||'';
 
@@ -383,13 +375,12 @@ $('file').addEventListener('change', function(){
 $('f').addEventListener('submit', function(ev){
   ev.preventDefault();
   var f=this, err=$('err'), btn=$('btn'); err.hidden=true;
-  var g=f.querySelector('input[name=grp]:checked');
   var v=function(id){ return f.elements[id].value; };
-  var b={ name:v('name'), grp:g?g.value:'', title:v('title'), summary:v('summary'), plan:v('plan'),
+  var b={ name:v('name'), title:v('title'), summary:v('summary'), plan:v('plan'),
     question:v('question'), website:v('website'), sketch:sketch,
     formats:Array.prototype.map.call(f.querySelectorAll('input[name=formats]:checked'), function(i){ return i.value; }) };
   var miss=[];
-  if(!b.name.trim()) miss.push('your name'); if(!b.grp) miss.push('your group');
+  if(!b.name.trim()) miss.push('your name');
   if(!b.title.trim()) miss.push('project title'); if(!b.summary.trim()) miss.push('what your project is about');
   if(!b.plan.trim()) miss.push('your illustration idea');
   if(miss.length){ err.textContent='Please add '+miss.join(', ')+'.'; err.hidden=false; err.scrollIntoView({block:'center'}); return; }
@@ -407,12 +398,6 @@ $('again').addEventListener('click', function(){
 });
 
 // ---------- everyone's plans ----------
-['All'].concat(GROUPS).forEach(function(g){
-  var c=el('label',{class:'chip'},[el('input',{type:'radio',name:'gf',value:g==='All'?'':g}), el('span',{text:g})]);
-  $('gfilter').appendChild(c);
-});
-$('gfilter').querySelector('input').checked=true;
-$('gfilter').addEventListener('change', function(e){ groupFilter=e.target.value; renderGrid(); });
 $('search').addEventListener('input', renderGrid);
 
 function loadPlans(){
@@ -421,7 +406,6 @@ function loadPlans(){
 function renderGrid(){
   var q=$('search').value.toLowerCase().trim(), grid=$('grid'); grid.textContent='';
   var items=all.filter(function(s){
-    if(groupFilter && s.grp!==groupFilter) return false;
     return !q || (s.name+' '+s.title+' '+s.summary+' '+(s.formats||'')).toLowerCase().indexOf(q)>-1;
   });
   $('count').textContent=items.length+(items.length===1?' plan':' plans')+(items.length!==all.length?' (of '+all.length+')':'');
@@ -433,7 +417,7 @@ function renderGrid(){
       th,
       el('div',{class:'in'},[
         el('h3',{text:s.title}),
-        el('div',{class:'who',text:s.name+' · '+s.grp}),
+        el('div',{class:'who',text:s.name}),
         el('div',{},(s.formats?s.formats.split(', '):[]).map(function(t){ return el('span',{class:'tag',text:t}); })),
         el('div',{class:'foot'},[el('span',{text:'💬 '+s.comments}), el('span',{text:when(s.created_at)})])
       ])
@@ -451,7 +435,7 @@ function loadPlan(id){
     var sec=function(label, text){ return text ? [el('h4',{text:label}), el('p',{text:text})] : []; };
     var d=el('div',{class:'box detail'},[
       el('h2',{text:s.title}),
-      el('div',{class:'who',text:s.name+' · '+s.grp+' · '+when(s.created_at)}),
+      el('div',{class:'who',text:s.name+' · '+when(s.created_at)}),
       s.has_sketch ? el('a',{href:'/img/'+s.id,target:'_blank'},[el('img',{class:'big',src:'/img/'+s.id,alt:'Sketch by '+s.name})]) : null
     ].concat(sec('About the project', s.summary), sec('How they want to show it', s.formats),
              sec('Illustration idea', s.plan), sec('Would like help with', s.question)));
