@@ -603,8 +603,9 @@ function comment(c, sid, replies){
 function commentForm(sid, parent, placeholder, focus){
   var saved=localStorage.getItem('lgip-name')||'';
   var name=el('input',{type:'text',placeholder:'Your name',maxlength:80}); name.value=saved;
-  var who=el('div',{class:'as'},['Commenting as ', el('b',{text:saved}), ' · ',
-    el('a',{href:'#',on:{click:function(e){ e.preventDefault(); who.hidden=true; name.hidden=false; name.focus(); }}},['change'])]);
+  var who=el('div',{class:'as'},['Commenting as ', el('b',{text:saved}),
+    IS_FAC ? ' · ' : null,
+    IS_FAC ? el('a',{href:'#',on:{click:function(e){ e.preventDefault(); who.hidden=true; name.hidden=false; name.focus(); }}},['change']) : null]);
   if(saved) name.hidden=true; else who.hidden=true;
   var body=el('textarea',{placeholder:placeholder,maxlength:1500,rows:1});
   var err=el('p',{class:'err',hidden:true});
