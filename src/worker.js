@@ -347,7 +347,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 <section id="v-share">
   <div class="intro">
     <p><b>Tell us what your project is about and how you'd like to draw it.</b></p>
-    <p>Rough ideas are perfect. It takes about 5 minutes. Please share by <b>Monday 14 December</b>.</p>
+    <p>Rough ideas are perfect. It takes about 5 minutes. Please share by <b>Thursday 17 December</b>.</p>
     <p class="opt">Your plan will be visible to everyone in the workshop, so we can all learn from each other.</p>
   </div>
   <form id="f" novalidate>
