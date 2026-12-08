@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS submissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  name TEXT NOT NULL,
+  grp TEXT NOT NULL,
+  school TEXT,
+  email TEXT,
+  team TEXT,
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  key_idea TEXT NOT NULL,
+  audience TEXT,
+  formats TEXT,
+  plan TEXT NOT NULL,
+  tools TEXT,
+  comfort INTEGER,
+  challenge TEXT,
+  sketch_link TEXT,
+  sketch TEXT
+);

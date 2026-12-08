@@ -1,0 +1,11 @@
+name = "lgip-illustration-2026"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lgip-illustration-2026"
+database_id = "2535cded-2ea2-4ab3-bfcd-d3cc760edff7"
+
+# Admin key: set with `npx wrangler secret put ADMIN_KEY`
