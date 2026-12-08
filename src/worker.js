@@ -381,7 +381,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <aside class="side">
       <input type="text" id="search" placeholder="Search students…">
       <div id="people"></div>
-      <a class="btn ghost small csv" id="csv" href="#" hidden>⬇ Download CSV</a>
     </aside>
     <div>
       <div class="feedhead" id="feedhead"></div>
@@ -427,7 +426,7 @@ function api(path, opts){
 }
 
 // facilitator check
-var ready = KEY ? api('/api/check').then(function(j){ if(j.ok){ IS_FAC=true; document.body.classList.add('is-fac'); var c=$('csv'); c.hidden=false; c.href='/admin.csv?key='+encodeURIComponent(KEY); } }) : Promise.resolve();
+var ready = KEY ? api('/api/check').then(function(j){ if(j.ok){ IS_FAC=true; document.body.classList.add('is-fac'); } }) : Promise.resolve();
 
 // ---------- share form ----------
 function chip(type, name, value){
