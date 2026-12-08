@@ -75,13 +75,16 @@ async function submit(request, env) {
 }
 
 async function listSubmissions(env) {
-  const { results } = await env.DB.prepare(
-    `SELECT s.id, s.created_at, s.name, s.title, s.summary, s.formats,
-            (s.sketch IS NOT NULL AND s.sketch <> '') AS has_sketch,
-            (SELECT COUNT(*) FROM comments c WHERE c.submission_id = s.id) AS comments
-       FROM submissions s ORDER BY s.id DESC`
-  ).all();
-  return json({ ok: true, items: results });
+  // everything the feed needs in one go (55 students, so this stays small); sketches load separately via /img/:id
+  const [posts, comments] = await env.DB.batch([
+    env.DB.prepare(
+      `SELECT s.id, s.created_at, s.name, s.title, s.summary, s.formats, s.plan, s.question,
+              (s.sketch IS NOT NULL AND s.sketch <> '') AS has_sketch,
+              COALESCE((SELECT MAX(c.created_at) FROM comments c WHERE c.submission_id = s.id), s.created_at) AS last_activity
+         FROM submissions s ORDER BY last_activity DESC, s.id DESC`),
+    env.DB.prepare("SELECT id, created_at, submission_id, parent_id, name, body, is_facilitator FROM comments ORDER BY id"),
+  ]);
+  return json({ ok: true, items: posts.results, comments: comments.results });
 }
 
 async function getSubmission(env, id) {
@@ -256,6 +259,62 @@ input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border
 .cform input{max-width:240px}
 .cform textarea{min-height:64px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.is-wide .wrap{max-width:1120px}
+.fb{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:118px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-height:calc(100vh - 140px);overflow:auto}
+.side input{margin-bottom:8px}
+.person{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;color:inherit;text-decoration:none}
+.person:hover{background:#f3f4f6}
+.person.on{background:var(--soft)}
+.person b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.person small{display:block;color:var(--muted);font-size:12px}
+.pinfo{min-width:0}
+.pinfo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:15px}
+.av.sm{width:32px;height:32px;font-size:12px}
+.av.all{background:var(--ink)}
+.side .csv{display:block;text-align:center;margin-top:8px}
+.feedhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.feedhead h2{margin:0;font-size:18px}
+.feedhead a{color:var(--muted);font-weight:600;text-decoration:none;font-size:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.ph{display:flex;gap:10px;align-items:center;padding:14px 16px 6px}
+.ph .who{flex:1;min-width:0}
+.pname{font-weight:700;color:inherit;text-decoration:none}
+.pname:hover{text-decoration:underline}
+.ptime{color:var(--muted);font-size:13px}
+.pdel{background:none;border:0;color:#b91c1c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pbody{padding:4px 16px 12px}
+.pbody h3{margin:4px 0 6px;font-size:18px;line-height:1.3}
+.pbody p{margin:0 0 8px;white-space:pre-wrap}
+.plabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;margin-top:10px}
+.helpme{background:#eff6ff;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap}
+.pimg{display:block;width:100%;max-height:560px;object-fit:contain;background:#f3f4f6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pstats{padding:8px 16px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.pcomments{padding:10px 16px 14px}
+.post .cm{display:flex;gap:8px;border:0;padding:4px 0}
+.cmain{flex:1;min-width:0}
+.bubble{display:inline-block;max-width:100%;background:#f0f2f5;border-radius:16px;padding:7px 12px}
+.bubble b{font-size:14px;margin-right:6px}
+.bubble .body{white-space:pre-wrap;margin:0;font-size:15px}
+.post .acts{font-size:13px;padding:2px 12px;color:var(--muted)}
+.post .acts button{background:none;border:0;font:inherit;font-weight:700;color:var(--muted);padding:0;margin-right:12px;cursor:pointer}
+.post .acts button.del{color:#b91c1c}
+.post .replies{margin:4px 0 0;padding-left:0;border:0}
+.cform .as{font-size:13px;color:var(--muted)}
+.cform .as a{color:var(--blue)}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow textarea{min-height:44px;height:44px;border-radius:20px;padding:10px 14px;background:#f0f2f5;border-color:transparent;resize:none}
+.crow textarea:focus{background:#fff}
+@media (max-width:820px){
+  .fb{grid-template-columns:1fr}
+  .side{position:static;overflow-x:auto;max-height:none;padding:8px}
+  #people{display:flex;gap:4px}
+  .side input,.side .csv{display:none}
+  .person{flex-direction:column;gap:4px;min-width:72px;max-width:80px;text-align:center;padding:6px 4px}
+  .person b{font-size:12px;font-weight:500}
+  .person small{display:none}
+}
 </style>
 </head>
 <body>
@@ -298,16 +357,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 </section>
 
 <section id="v-plans">
-  <div class="bar">
-    <input type="text" id="search" placeholder="Search by name, title or idea…">
-    <a class="btn ghost small" id="csv" href="#" hidden>⬇ CSV</a>
+  <div class="fb">
+    <aside class="side">
+      <input type="text" id="search" placeholder="Search students…">
+      <div id="people"></div>
+      <a class="btn ghost small csv" id="csv" href="#" hidden>⬇ Download CSV</a>
+    </aside>
+    <div>
+      <div class="feedhead" id="feedhead"></div>
+      <div id="feed"></div>
+      <div class="box empty" id="empty" hidden>No plans yet. <a href="#share">Be the first to share yours!</a></div>
+    </div>
   </div>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>No plans yet. <a href="#share">Be the first to share yours!</a></div>
 </section>
-
-<section id="v-plan"><div id="plan-body"></div></section>
 
 <footer>Facilitator: Rafeeque Mavoor · Questions? Ask your LGIP coordinator.</footer>
 </div>
@@ -397,106 +459,145 @@ $('again').addEventListener('click', function(){
   $('droptext').textContent='📷 Add a photo of your sketch'; f.hidden=false; $('done').hidden=true;
 });
 
-// ---------- everyone's plans ----------
-$('search').addEventListener('input', renderGrid);
-
-function loadPlans(){
-  api('/api/submissions').then(function(j){ all=j.items||[]; renderGrid(); });
+// ---------- everyone's plans (feed) ----------
+var feed={items:[], comments:[]}, filter={who:'', post:0};
+function key(n){ return String(n||'').trim().toLowerCase(); }
+function initials(n){
+  var w=String(n||'?').trim().split(' ').filter(Boolean);
+  return ((w[0]||'?').charAt(0)+(w.length>1?w[w.length-1].charAt(0):'')).toUpperCase();
 }
-function renderGrid(){
-  var q=$('search').value.toLowerCase().trim(), grid=$('grid'); grid.textContent='';
-  var items=all.filter(function(s){
-    return !q || (s.name+' '+s.title+' '+s.summary+' '+(s.formats||'')).toLowerCase().indexOf(q)>-1;
-  });
-  $('count').textContent=items.length+(items.length===1?' plan':' plans')+(items.length!==all.length?' (of '+all.length+')':'');
-  $('empty').hidden=all.length>0;
-  items.forEach(function(s){
-    var th=el('div',{class:'thumb'},[s.has_sketch?null:'🖍️']);
-    if(s.has_sketch) th.style.backgroundImage='url(/img/'+s.id+')';
-    grid.appendChild(el('a',{class:'card',href:'#p/'+s.id},[
-      th,
-      el('div',{class:'in'},[
-        el('h3',{text:s.title}),
-        el('div',{class:'who',text:s.name}),
-        el('div',{},(s.formats?s.formats.split(', '):[]).map(function(t){ return el('span',{class:'tag',text:t}); })),
-        el('div',{class:'foot'},[el('span',{text:'💬 '+s.comments}), el('span',{text:when(s.created_at)})])
-      ])
-    ]));
-  });
+function color(n){ var h=0, k=key(n); for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))%360; return 'hsl('+h+',55%,50%)'; }
+function avatar(n, cls){ return el('span',{class:'av'+(cls?' '+cls:''),style:'background:'+color(n),text:initials(n),'aria-hidden':'true'}); }
+function ago(s){
+  var sec=(Date.now()-new Date(s.replace(' ','T')+'Z'))/1000;
+  if(sec<60) return 'just now'; if(sec<3600) return Math.floor(sec/60)+' min ago';
+  if(sec<86400) return Math.floor(sec/3600)+' h ago'; if(sec<604800) return Math.floor(sec/86400)+' d ago';
+  return when(s);
 }
+function show(who, post){ filter={who:who, post:post||0}; renderPeople(); renderFeed(); window.scrollTo(0,0); }
 
-// ---------- one plan + comments ----------
-function loadPlan(id){
-  var box=$('plan-body'); box.textContent='Loading…';
-  api('/api/submissions/'+id).then(function(j){
-    box.textContent='';
-    if(!j.ok){ box.appendChild(el('p',{},['This plan was not found. ', el('a',{href:'#plans',text:'Back to all plans'})])); return; }
-    var s=j.item;
-    var sec=function(label, text){ return text ? [el('h4',{text:label}), el('p',{text:text})] : []; };
-    var d=el('div',{class:'box detail'},[
-      el('h2',{text:s.title}),
-      el('div',{class:'who',text:s.name+' · '+when(s.created_at)}),
-      s.has_sketch ? el('a',{href:'/img/'+s.id,target:'_blank'},[el('img',{class:'big',src:'/img/'+s.id,alt:'Sketch by '+s.name})]) : null
-    ].concat(sec('About the project', s.summary), sec('How they want to show it', s.formats),
-             sec('Illustration idea', s.plan), sec('Would like help with', s.question)));
-    if(IS_FAC) d.appendChild(el('p',{style:'margin-top:16px'},[el('button',{class:'btn ghost small',on:{click:function(){
-      if(confirm('Delete this plan and all its comments?')) api('/api/submissions/'+s.id,{method:'DELETE'}).then(function(){ location.hash='#plans'; });
-    }}},['🗑 Delete plan'])]));
+$('search').addEventListener('input', renderPeople);
 
-    var top=j.comments.filter(function(c){ return !c.parent_id; });
-    var list=el('div',{});
-    top.forEach(function(c){
-      var replies=j.comments.filter(function(r){ return r.parent_id===c.id; });
-      list.appendChild(comment(c, s.id, replies));
-    });
-    var cbox=el('div',{class:'box'},[
-      el('h3',{style:'margin:0 0 6px',text:'💬 Comments ('+j.comments.length+')'}),
-      top.length ? list : el('p',{class:'opt',text:'No comments yet. Be the first to give feedback!'}),
-      commentForm(s.id, null, 'Write a kind, helpful comment…')
-    ]);
-    box.appendChild(el('a',{class:'back',href:'#plans',text:'← All plans'}));
-    box.appendChild(d); box.appendChild(cbox);
+function loadFeed(){
+  api('/api/submissions').then(function(j){ feed.items=j.items||[]; feed.comments=j.comments||[]; renderPeople(); renderFeed(); });
+}
+function people(){
+  var map={}, list=[];
+  feed.items.forEach(function(s){ // items arrive newest activity first
+    var k=key(s.name);
+    if(!map[k]){ map[k]={name:s.name, k:k, posts:0, last:s.last_activity}; list.push(map[k]); }
+    map[k].posts++;
+  });
+  return list;
+}
+function renderPeople(){
+  var q=key($('search').value), box=$('people'); box.textContent='';
+  var all={name:'All posts', k:'', posts:feed.items.length};
+  box.appendChild(personRow(all, true));
+  people().filter(function(p){ return !q || p.k.indexOf(q)>-1; }).forEach(function(p){ box.appendChild(personRow(p)); });
+}
+function personRow(p, isAll){
+  var on=!filter.post && filter.who===p.k;
+  return el('a',{class:'person'+(on?' on':''), href:'#plans', on:{click:function(e){ e.preventDefault(); show(p.k); }}},[
+    isAll ? el('span',{class:'av all',text:'★'}) : avatar(p.name),
+    el('span',{class:'pinfo'},[el('b',{text:p.name}),
+      el('small',{text: isAll ? p.posts+(p.posts===1?' plan':' plans') : (p.posts>1?p.posts+' plans · ':'')+'active '+ago(p.last)})])
+  ]);
+}
+function renderFeed(){
+  var box=$('feed'), head=$('feedhead'); box.textContent=''; head.textContent='';
+  var items=feed.items.filter(function(s){
+    if(filter.post) return s.id===filter.post;
+    return !filter.who || key(s.name)===filter.who;
+  });
+  var title = filter.post ? 'Plan' : filter.who ? 'Plans by '+(items[0]?items[0].name:'') : 'All plans · latest activity first';
+  head.appendChild(el('h2',{text:title}));
+  if(filter.post || filter.who) head.appendChild(el('a',{href:'#plans',on:{click:function(e){ e.preventDefault(); show(''); }}},['← All plans']));
+  $('empty').hidden=feed.items.length>0;
+  items.forEach(function(s){ box.appendChild(postCard(s)); });
+}
+function postCard(s){
+  var cs=feed.comments.filter(function(c){ return c.submission_id===s.id; });
+  var top=cs.filter(function(c){ return !c.parent_id; });
+  var body=[el('h3',{text:s.title}), el('p',{text:s.summary})];
+  if(s.plan){ body.push(el('div',{class:'plabel',text:'Illustration idea'})); body.push(el('p',{text:s.plan})); }
+  if(s.formats) body.push(el('div',{},s.formats.split(', ').map(function(t){ return el('span',{class:'tag',text:t}); })));
+  if(s.question) body.push(el('div',{class:'helpme',text:'🙋 Would like help with: '+s.question}));
+  var comments=el('div',{class:'pcomments'});
+  top.forEach(function(c){ comments.appendChild(comment(c, s.id, cs.filter(function(r){ return r.parent_id===c.id; }))); });
+  comments.appendChild(commentForm(s.id, null, 'Write a comment…'));
+  var active = s.last_activity && s.last_activity!==s.created_at ? ' · last comment '+ago(s.last_activity) : '';
+  return el('article',{class:'post',id:'post-'+s.id},[
+    el('header',{class:'ph'},[
+      avatar(s.name),
+      el('div',{class:'who'},[
+        el('a',{class:'pname',href:'#plans',text:s.name,on:{click:function(e){ e.preventDefault(); show(key(s.name)); }}}),
+        el('div',{class:'ptime',text:'Shared '+ago(s.created_at)+active})
+      ]),
+      IS_FAC ? el('button',{class:'pdel',type:'button',on:{click:function(){
+        if(confirm('Delete this plan and all its comments?')) api('/api/submissions/'+s.id,{method:'DELETE'}).then(loadFeed);
+      }}},['Delete']) : null
+    ]),
+    el('div',{class:'pbody'},body),
+    s.has_sketch ? el('a',{href:'/img/'+s.id,target:'_blank'},[el('img',{class:'pimg',src:'/img/'+s.id,loading:'lazy',alt:'Sketch by '+s.name})]) : null,
+    el('div',{class:'pstats',text:'💬 '+cs.length+(cs.length===1?' comment':' comments')}),
+    comments
+  ]);
+}
+function refreshPost(sid){
+  api('/api/submissions/'+sid).then(function(j){
+    var old=$('post-'+sid); if(!old) return;
+    if(!j.ok){ old.remove(); return; }
+    feed.comments=feed.comments.filter(function(c){ return c.submission_id!==sid; })
+      .concat(j.comments.map(function(c){ c.submission_id=sid; return c; }));
+    var s=feed.items.filter(function(x){ return x.id===sid; })[0];
+    if(s && j.comments.length) s.last_activity=j.comments.reduce(function(m,c){ return c.created_at>m?c.created_at:m; }, s.created_at);
+    old.replaceWith(postCard(s||j.item));
+    renderPeople();
   });
 }
 function comment(c, sid, replies){
-  var replyHolder=el('div',{});
-  var node=el('div',{class:'cm'},[
-    el('div',{class:'meta'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, el('time',{text:when(c.created_at)})]),
-    el('div',{class:'body',text:c.body}),
+  var holder=el('div',{});
+  var main=el('div',{class:'cmain'},[
+    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, el('div',{class:'body',text:c.body})]),
     el('div',{class:'acts'},[
       el('button',{type:'button',on:{click:function(){
-        if(replyHolder.firstChild){ replyHolder.textContent=''; return; }
-        replyHolder.appendChild(commentForm(sid, c.parent_id||c.id, 'Reply to '+c.name+'…', true));
+        if(holder.firstChild){ holder.textContent=''; return; }
+        holder.appendChild(commentForm(sid, c.parent_id||c.id, 'Reply to '+c.name+'…', true));
       }}},['Reply']),
       IS_FAC?el('button',{type:'button',class:'del',on:{click:function(){
-        if(confirm('Delete this comment'+(replies&&replies.length?' and its replies':'')+'?')) api('/api/comments/'+c.id,{method:'DELETE'}).then(function(){ loadPlan(sid); });
-      }}},['Delete']):null
+        if(confirm('Delete this comment'+(replies&&replies.length?' and its replies':'')+'?')) api('/api/comments/'+c.id,{method:'DELETE'}).then(function(){ refreshPost(sid); });
+      }}},['Delete']):null,
+      el('span',{text:ago(c.created_at)})
     ]),
-    replyHolder
+    holder
   ]);
   if(replies && replies.length){
     var rl=el('div',{class:'replies'});
     replies.forEach(function(r){ rl.appendChild(comment(r, sid, null)); });
-    node.appendChild(rl);
+    main.appendChild(rl);
   }
-  return node;
+  return el('div',{class:'cm'},[avatar(c.name,'sm'), main]);
 }
 function commentForm(sid, parent, placeholder, focus){
-  var name=el('input',{type:'text',placeholder:'Your name',maxlength:80});
-  name.value=localStorage.getItem('lgip-name')||'';
-  var body=el('textarea',{placeholder:placeholder,maxlength:1500});
+  var saved=localStorage.getItem('lgip-name')||'';
+  var name=el('input',{type:'text',placeholder:'Your name',maxlength:80}); name.value=saved;
+  var who=el('div',{class:'as'},['Commenting as ', el('b',{text:saved}), ' · ',
+    el('a',{href:'#',on:{click:function(e){ e.preventDefault(); who.hidden=true; name.hidden=false; name.focus(); }}},['change'])]);
+  if(saved) name.hidden=true; else who.hidden=true;
+  var body=el('textarea',{placeholder:placeholder,maxlength:1500,rows:1});
   var err=el('p',{class:'err',hidden:true});
-  var btn=el('button',{class:'btn small',type:'submit'},[parent?'Reply':'Post comment']);
-  var f=el('form',{class:'cform'},[body, el('div',{class:'row'},[name, btn]), err]);
+  var btn=el('button',{class:'btn small',type:'submit'},[parent?'Reply':'Post']);
+  var f=el('form',{class:'cform'},[who, name, el('div',{class:'crow'},[body, btn]), err]);
   f.addEventListener('submit', function(e){
     e.preventDefault(); err.hidden=true;
-    if(!name.value.trim() || !body.value.trim()){ err.textContent='Please add your name and a comment.'; err.hidden=false; return; }
+    if(!name.value.trim() || !body.value.trim()){ err.textContent='Please add your name and a comment.'; err.hidden=false; if(!name.value.trim()){ who.hidden=true; name.hidden=false; } return; }
     btn.disabled=true;
     api('/api/comments',{method:'POST',body:JSON.stringify({submission_id:sid,parent_id:parent,name:name.value,body:body.value,key:KEY})}).then(function(j){
       btn.disabled=false;
       if(!j.ok){ err.textContent=j.error||'Could not post. Try again.'; err.hidden=false; return; }
       localStorage.setItem('lgip-name', name.value.trim());
-      loadPlan(sid);
+      refreshPost(sid);
     });
   });
   if(focus) setTimeout(function(){ body.focus(); }, 0);
@@ -506,12 +607,12 @@ function commentForm(sid, parent, placeholder, focus){
 // ---------- routing ----------
 function route(){
   var h=location.hash||'#share', m=h.match(/^#p[/]([0-9]+)$/);
-  var view = m ? 'plan' : (h==='#plans' ? 'plans' : 'share');
-  ['share','plans','plan'].forEach(function(v){ $('v-'+v).classList.toggle('on', v===view); });
+  var view = (m || h==='#plans') ? 'plans' : 'share';
+  ['share','plans'].forEach(function(v){ $('v-'+v).classList.toggle('on', v===view); });
   $('t-share').classList.toggle('on', view==='share');
-  $('t-plans').classList.toggle('on', view!=='share');
-  if(view==='plans') loadPlans();
-  if(view==='plan'){ loadPlan(m[1]); window.scrollTo(0,0); }
+  $('t-plans').classList.toggle('on', view==='plans');
+  document.body.classList.toggle('is-wide', view==='plans');
+  if(view==='plans'){ filter={who:'', post:m?+m[1]:0}; loadFeed(); }
 }
 window.addEventListener('hashchange', route);
 ready.then(route);
