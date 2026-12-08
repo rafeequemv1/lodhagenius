@@ -141,7 +141,7 @@ async function csv(env) {
   const keys = ["id", "created_at", "name", "grp", "title", "summary", "formats", "plan", "question", "has_sketch", "comments"];
   const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const lines = [head.map(q).join(","), ...results.map((r) => keys.map((k) => q(r[k])).join(","))];
-  return new Response("﻿" + lines.join("\r\n"), {
+  return new Response("\ufeff" + lines.join("\r\n"), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
       "content-disposition": 'attachment; filename="lgip-illustration-plans.csv"',
