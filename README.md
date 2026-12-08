@@ -6,7 +6,7 @@ everyone's plans and comment or reply. No sign-in.
 
 - One Cloudflare Worker (`src/worker.js`) + one D1 database (`schema.sql`).
 - Student page: `/` (tabs: Share your plan, Everyone's plans)
-- Logos: `logos/`, served at `/logo/<name>.png` (the Worker fetches them from this repo at a pinned commit)
+- Logos: `logos/`, embedded in the Worker as base64 and served at `/logo/<name>.png`
 - Facilitator mode: open `/?key=ADMIN_KEY` once (Facilitator badge on comments, delete, CSV)
 
 ## Deploy
