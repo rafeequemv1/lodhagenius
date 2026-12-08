@@ -337,7 +337,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 <body>
 <div class="ribbon" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
-  <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div><span class="fac">Facilitator mode</span></div>
+  <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div></div>
   <nav class="tabs"><a href="#share" id="t-share">✏️ Share your plan</a><a href="#plans" id="t-plans">🖼️ Everyone's plans</a></nav>
 </div></div>
 
