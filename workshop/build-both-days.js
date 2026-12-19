@@ -132,8 +132,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
 
   // ======================= 3. What you shared =======================
   s = S("Title only", "Day 1: Welcome");
-  title(s, "You've already shared 32 plans");
-  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet"];
+  title(s, "You've already shared 33 plans");
+  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet", "Poster, Infographic, Diagram"];
   const cnt = {};
   formats.forEach(f => f.split(", ").forEach(x => cnt[x] = (cnt[x] || 0) + 1));
   const order = Object.keys(cnt).sort((a, b) => cnt[a] - cnt[b]);
@@ -349,8 +349,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
 
   // ======================= 16. Clusters =======================
   s = S("Title only", "Day 1: Your plans");
-  title(s, "Your 32 plans fall into 10 families");
-  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth"], ["TbSun", "Light", "Atharv, Siddharth, Ankur"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
+  title(s, "Your 33 plans fall into 10 families");
+  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
     ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Arjun B."]];
   for (let i = 0; i < 10; i++) {
     const x = 0.6 + (i % 5) * 2.47, y = 1.5 + Math.floor(i / 5) * 2.65;
@@ -578,7 +578,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   pres.addSection({ title: "Day 2: Team rooms" });
   s = S("Title only Day 2", "Day 2: Team rooms");
   title(s, "Team rooms: 25 minutes to plan it");
-  const rooms = [["TbRecycle", "Room 1", "Microbes + dye clean-up", "Kalapi, Mithun, Arshika, Chinmayee, Anay, Aadit"], ["TbTelescope", "Room 2", "Telescope + light", "Arnav, Aayush, Ishaan, Reyansh, Atharv, Siddharth, Ankur"], ["TbDroplet", "Room 3", "River water + glacier ice", "Sarthak, Arjun G., Paarth, Unma, Kanishk"],
+  const rooms = [["TbRecycle", "Room 1", "Microbes + dye clean-up", "Kalapi, Mithun, Arshika, Chinmayee, Anay, Aadit"], ["TbTelescope", "Room 2", "Telescope + light", "Arnav, Aayush, Ishaan, Reyansh, Atharv, Siddharth, Ankur"], ["TbDroplet", "Room 3", "River water + glacier ice", "Sarthak, Arjun G., Paarth, Aaradhya, Unma, Kanishk"],
     ["TbMathFunction", "Room 4", "Maths, computing, city planning", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair, Ira, Pratyush"], ["TbMicroscope", "Room 5", "Biology lab, chemistry, devices", "Hanika, Kavya, Aditya, Sharadha, Deeptangshu, Arjun B."]];
   for (let i = 0; i < 5; i++) {
     const x = 0.6 + i * 2.47;
