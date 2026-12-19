@@ -400,12 +400,48 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     ["TbBrain", "Memory for AI agents", "Like how your brain keeps a short note now and files the rest for later", "Zohair: a passive memory system that lets AI agents remember past chats"],
     ["TbLeaf", "Winogradsky column", "A layered mini-world in a bottle, each layer with its own residents", "Kalapi, Mithun, Arshika, Chinmayee: microbes in jars of mud that may eat plastic bags"],
     ["TbRoute", "Facility location", "Where should the town put one hospital so nobody lives too far?", "Ira & Pratyush: maths to place hospitals and utilities fairly across a city"]];
+  const SH = pres.shapes;
+  const rect = (x, y, w, h, fill, id, extra = {}) => s.addShape(SH.RECTANGLE, Object.assign({ x, y, w, h, fill: { color: fill }, line: { type: "none" }, objectName: id }, extra));
+  const anaPic = [
+    async (ix, iy, id) => { // football field -> ketchup sachet
+      rect(ix, iy, 1.25, 0.62, "4CAF50", id + "field", { line: { color: "FFFFFF", width: 1 } });
+      s.addShape(SH.LINE, { x: ix + 0.625, y: iy, w: 0, h: 0.62, line: { color: "FFFFFF", width: 1 }, objectName: id + "mid" });
+      s.addShape(SH.OVAL, { x: ix + 0.5, y: iy + 0.185, w: 0.25, h: 0.25, fill: { type: "none" }, line: { color: "FFFFFF", width: 1 }, objectName: id + "circle" });
+      s.addImage({ data: await icon("TbArrowDown", HEX.dk2), x: ix + 0.5, y: iy + 0.66, w: 0.25, h: 0.25, altText: "arrow", objectName: id + "arrow" });
+      s.addShape(SH.ROUNDED_RECTANGLE, { x: ix + 0.3, y: iy + 0.95, w: 0.65, h: 0.32, rectRadius: 0.04, fill: { color: "E53935" }, line: { type: "none" }, objectName: id + "sachet" });
+      s.addText("ketchup", { x: ix + 0.3, y: iy + 0.95, w: 0.65, h: 0.32, fontSize: 7, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "sachet-t" });
+    },
+    async (ix, iy, id) => { // sticky note now -> filing cabinet later
+      rect(ix, iy + 0.15, 0.48, 0.48, "FFE082", id + "note", { rotate: -6 });
+      s.addText("now", { x: ix, y: iy + 0.15, w: 0.48, h: 0.48, fontSize: 8, bold: true, color: "5D4037", align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "note-t" });
+      s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: ix + 0.5, y: iy + 0.27, w: 0.22, h: 0.22, altText: "arrow", objectName: id + "arrow" });
+      rect(ix + 0.75, iy, 0.5, 1.2, "90A4AE", id + "cab");
+      for (let d = 0; d < 3; d++) { rect(ix + 0.8, iy + 0.06 + d * 0.38, 0.4, 0.32, "CFD8DC", id + "drawer" + d); rect(ix + 0.94, iy + 0.18 + d * 0.38, 0.12, 0.05, "455A64", id + "handle" + d); }
+      s.addText("later \u2192 files", { x: ix - 0.05, y: iy + 0.75, w: 0.75, h: 0.2, fontSize: 8, color: C.text2, align: "center", margin: 0, isTextBox: true, objectName: id + "later" });
+    },
+    async (ix, iy, id) => { // Winogradsky bottle with layers
+      rect(ix + 0.5, iy, 0.25, 0.16, "B0BEC5", id + "cap");
+      const lay = ["B3E5FC", "66BB6A", "AB47BC", "8D6E63", "37474F"];
+      lay.forEach((c, j) => rect(ix + 0.3, iy + 0.16 + j * 0.21, 0.65, 0.21, c, id + "layer" + j));
+      s.addShape(SH.RECTANGLE, { x: ix + 0.3, y: iy + 0.16, w: 0.65, h: 1.05, fill: { type: "none" }, line: { color: HEX.dk2, width: 1 }, objectName: id + "glass" });
+    },
+    async (ix, iy, id) => { // town map, houses, one hospital
+      rect(ix, iy, 1.25, 1.25, "E8F5E9", id + "map");
+      [[0.12, 0.15], [0.95, 0.12], [0.1, 0.95], [1.0, 0.98], [0.55, 0.08], [0.08, 0.55]].forEach((h, j) => {
+        s.addShape(SH.LINE, { x: Math.min(ix + h[0] + 0.07, ix + 0.625), y: Math.min(iy + h[1] + 0.07, iy + 0.625), w: Math.abs(h[0] + 0.07 - 0.625), h: Math.abs(h[1] + 0.07 - 0.625), flipV: (h[0] + 0.07 < 0.625) !== (h[1] + 0.07 < 0.625), line: { color: "9E9E9E", width: 0.75, dashType: "dash" }, objectName: id + "road" + j });
+        rect(ix + h[0], iy + h[1], 0.14, 0.14, "5D4037", id + "house" + j);
+      });
+      rect(ix + 0.47, iy + 0.47, 0.31, 0.31, "FFFFFF", id + "hosp", { line: { color: "E53935", width: 1 } });
+      rect(ix + 0.6, iy + 0.52, 0.05, 0.21, "E53935", id + "crossv");
+      rect(ix + 0.52, iy + 0.6, 0.21, 0.05, "E53935", id + "crossh");
+    }];
   for (let i = 0; i < 4; i++) {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 2.6;
     card(s, x, y, 5.9, 2.35, "ana-card" + i);
     await iconCircle(s, ana[i][0], x + 0.3, y + 0.3, 0.9, ACC[i], "ana" + i);
-    txt(s, ana[i][1], { x: x + 1.45, y: y + 0.3, w: 4.2, h: 0.4, fontSize: 14, bold: true, color: C.text2, objectName: "ana-topic" + i });
-    txt(s, ana[i][2], { x: x + 1.45, y: y + 0.7, w: 4.2, h: 1.1, fontSize: 17, objectName: "ana-text" + i });
+    txt(s, ana[i][1], { x: x + 1.45, y: y + 0.3, w: 2.9, h: 0.4, fontSize: 14, bold: true, color: C.text2, objectName: "ana-topic" + i });
+    txt(s, ana[i][2], { x: x + 1.45, y: y + 0.7, w: 2.9, h: 1.0, fontSize: 15, objectName: "ana-text" + i });
+    await anaPic[i](x + 4.45, y + 0.3, "ap" + i + "-");
     txt(s, ana[i][3], { x: x + 1.45, y: y + 1.65, w: 4.2, h: 0.6, fontSize: 11, italic: true, color: C.text2, objectName: "ana-who" + i });
   }
   s.addNotes("Exercise: in chat, finish 'My project is like ___'. An analogy is a hook, not a replacement for the real science.");
