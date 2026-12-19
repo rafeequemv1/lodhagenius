@@ -144,6 +144,20 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   });
   s.addNotes("Counts come straight from the app. 3D models are the favourite. Only one person picked a comic, which is worth a thought for younger visitors.");
 
+  // ======================= 16. Clusters =======================
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "Your 37 plans fall into 10 families");
+  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh, Aarya"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur, Shiven"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
+    ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya, Nandini"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Soham, Arjun B."]];
+  for (let i = 0; i < 10; i++) {
+    const x = 0.6 + (i % 5) * 2.47, y = 1.5 + Math.floor(i / 5) * 2.65;
+    card(s, x, y, 2.27, 2.45, "fam-card" + i);
+    await iconCircle(s, fam[i][0], x + 0.25, y + 0.25, 0.7, ACC[i % 6], "fam" + i);
+    txt(s, fam[i][1], { x: x + 0.25, y: y + 1.05, w: 1.85, h: 0.6, fontSize: 15, bold: true, objectName: "fam-name" + i });
+    txt(s, fam[i][2], { x: x + 0.25, y: y + 1.65, w: 1.85, h: 0.75, fontSize: 12, color: C.text2, objectName: "fam-who" + i });
+  }
+  s.addNotes("Teams working on the same project (LDPE, telescope, river) should plan their posters as a matching series, not four separate ones.");
+
   // ======================= 3b. Everyone's projects =======================
   s = S("Title only", "Day 1: Welcome");
   title(s, "Who's working on what");
@@ -890,20 +904,6 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: withTopic(ask[i][2]).join(", "), options: { color: C.text2, fontSize: 10, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.1, w: 4.3, h: 1.45, fontSize: 13, objectName: "ask" + i + "-text" });
   }
   s.addNotes("From the 'Anything you'd like help with?' box and comments. 18 of 37 asked for something; the arrow says where in the workshop we cover it.");
-
-  // ======================= 16. Clusters =======================
-  s = S("Title only", "Day 1: Your plans");
-  title(s, "Your 37 plans fall into 10 families");
-  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh, Aarya"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur, Shiven"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
-    ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya, Nandini"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Soham, Arjun B."]];
-  for (let i = 0; i < 10; i++) {
-    const x = 0.6 + (i % 5) * 2.47, y = 1.5 + Math.floor(i / 5) * 2.65;
-    card(s, x, y, 2.27, 2.45, "fam-card" + i);
-    await iconCircle(s, fam[i][0], x + 0.25, y + 0.25, 0.7, ACC[i % 6], "fam" + i);
-    txt(s, fam[i][1], { x: x + 0.25, y: y + 1.05, w: 1.85, h: 0.6, fontSize: 15, bold: true, objectName: "fam-name" + i });
-    txt(s, fam[i][2], { x: x + 0.25, y: y + 1.65, w: 1.85, h: 0.75, fontSize: 12, color: C.text2, objectName: "fam-who" + i });
-  }
-  s.addNotes("Teams working on the same project (LDPE, telescope, river) should plan their posters as a matching series, not four separate ones.");
 
   // ======================= 22. Sketch sprint =======================
   pres.addSection({ title: "Day 1: Wrap-up" });
