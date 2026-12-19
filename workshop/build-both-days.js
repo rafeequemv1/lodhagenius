@@ -153,6 +153,43 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   });
   s.addNotes("Counts come straight from the app. 3D models are the favourite. Nobody picked comics, which is worth a thought for younger visitors.");
 
+  // ======================= 16b. Where plans are =======================
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "Where your plans are right now");
+  const stage = [
+    ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma", 3],
+    ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram", 18],
+    ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk", 9],
+    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
+  for (let i = 0; i < 4; i++) {
+    const x = 0.6 + i * 3.1;
+    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
+    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
+    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
+    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
+    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
+  }
+  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
+  s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
+
+  // ======================= 16c. What you asked for =======================
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "What you asked for help with");
+  const ask = [
+    ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
+    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
+    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya", "Formats + Day 2: beyond posters"],
+    ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
+    ["TbBrush", "New tools for illustration", "Abhiram", "Free tools slide"],
+    ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
+  for (let i = 0; i < 6; i++) {
+    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
+    card(s, x, y, 5.9, 1.5, "ask-card" + i);
+    await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
+    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
+  }
+  s.addNotes("From the 'Anything you'd like help with?' box and comments. 16 of 33 asked for something; the arrow says where in the workshop we cover it.");
+
   // ======================= 4. The 5-second test =======================
   s = S("Title only", "Day 1: Welcome");
   title(s, "At National Science Day, you get about 5 seconds");
@@ -360,43 +397,6 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     txt(s, fam[i][2], { x: x + 0.25, y: y + 1.65, w: 1.85, h: 0.75, fontSize: 12, color: C.text2, objectName: "fam-who" + i });
   }
   s.addNotes("Teams working on the same project (LDPE, telescope, river) should plan their posters as a matching series, not four separate ones.");
-
-  // ======================= 16b. Where plans are =======================
-  s = S("Title only", "Day 1: Your plans");
-  title(s, "Where your plans are right now");
-  const stage = [
-    ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma", 3],
-    ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram", 18],
-    ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk", 9],
-    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
-  for (let i = 0; i < 4; i++) {
-    const x = 0.6 + i * 3.1;
-    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
-    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
-    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
-    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
-    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
-  }
-  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
-  s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
-
-  // ======================= 16c. What you asked for =======================
-  s = S("Title only", "Day 1: Your plans");
-  title(s, "What you asked for help with");
-  const ask = [
-    ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
-    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
-    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya", "Formats + Day 2: beyond posters"],
-    ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
-    ["TbBrush", "New tools for illustration", "Abhiram", "Free tools slide"],
-    ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
-  for (let i = 0; i < 6; i++) {
-    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 5.9, 1.5, "ask-card" + i);
-    await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
-    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
-  }
-  s.addNotes("From the 'Anything you'd like help with?' box and comments. 16 of 33 asked for something; the arrow says where in the workshop we cover it.");
 
   // ======================= 17. Spotlight: Winogradsky =======================
   s = S("Title only", "Day 1: Your plans");
