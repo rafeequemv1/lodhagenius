@@ -17,6 +17,7 @@ export default {
       let r;
       if (m === "GET" && (r = p.match(/^\/api\/submissions\/(\d+)$/))) return getSubmission(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/img\/(\d+)$/))) return sketch(env, +r[1]);
+      if (m === "GET" && (r = p.match(/^\/cimg\/(\d+)$/))) return commentImage(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/logo\/(lodha-genius|iiser-pune)\.png$/))) return logo(r[1]);
       if (m === "GET" && (r = p.match(/^\/slides\/(day1\.pdf|day1\/s-\d\d\.jpg)$/))) return slides(r[1], url.searchParams.has("dl"));
       if (m === "POST" && p === "/api/submit") return submit(request, env);
@@ -84,7 +85,7 @@ async function listSubmissions(env) {
               (s.sketch IS NOT NULL AND s.sketch <> '') AS has_sketch,
               COALESCE((SELECT MAX(c.created_at) FROM comments c WHERE c.submission_id = s.id), s.created_at) AS last_activity
          FROM submissions s ORDER BY s.pinned DESC, last_activity DESC, s.id DESC`),
-    env.DB.prepare("SELECT id, created_at, submission_id, parent_id, name, body, is_facilitator FROM comments ORDER BY id"),
+    env.DB.prepare("SELECT id, created_at, submission_id, parent_id, name, body, is_facilitator, (image IS NOT NULL AND image <> '') AS has_image FROM comments ORDER BY id"),
   ]);
   return json({ ok: true, items: posts.results, comments: comments.results });
 }
@@ -96,19 +97,20 @@ async function getSubmission(env, id) {
   ).bind(id).first();
   if (!s) return json({ ok: false, error: "Not found" }, 404);
   const { results } = await env.DB.prepare(
-    "SELECT id, created_at, parent_id, name, body, is_facilitator FROM comments WHERE submission_id = ? ORDER BY id"
+    "SELECT id, created_at, parent_id, name, body, is_facilitator, (image IS NOT NULL AND image <> '') AS has_image FROM comments WHERE submission_id = ? ORDER BY id"
   ).bind(id).all();
   return json({ ok: true, item: s, comments: results });
 }
 
 async function addComment(request, env) {
-  const b = await readJson(request, 20_000);
+  const b = await readJson(request, 2_000_000);
   if (!b) return json({ ok: false, error: "Could not read your comment." }, 400);
   if (b.website) return json({ ok: true });
   const sid = Number(b.submission_id);
   const name = str(b.name, 80);
   const body = str(b.body, 1500);
-  if (!sid || !name || !body) return json({ ok: false, error: "Please add your name and a comment." }, 400);
+  const image = typeof b.image === "string" && /^data:image\/(jpeg|png|webp|gif);base64,/.test(b.image) && b.image.length <= MAX_SKETCH ? b.image : "";
+  if (!sid || !name || (!body && !image)) return json({ ok: false, error: "Please add your name and a comment or an image." }, 400);
   if (!(await env.DB.prepare("SELECT 1 FROM submissions WHERE id = ?").bind(sid).first()))
     return json({ ok: false, error: "That plan no longer exists." }, 404);
   let parent = null;
@@ -120,9 +122,17 @@ async function addComment(request, env) {
   }
   const fac = env.ADMIN_KEY && b.key === env.ADMIN_KEY ? 1 : 0;
   await env.DB.prepare(
-    "INSERT INTO comments (submission_id, parent_id, name, body, is_facilitator) VALUES (?, ?, ?, ?, ?)"
-  ).bind(sid, parent, name, body, fac).run();
+    "INSERT INTO comments (submission_id, parent_id, name, body, is_facilitator, image) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(sid, parent, name, body, fac, image || null).run();
   return json({ ok: true });
+}
+
+async function commentImage(env, id) {
+  const r = await env.DB.prepare("SELECT image FROM comments WHERE id = ?").bind(id).first();
+  const m = r && r.image && r.image.match(/^data:(image\/[a-z+.-]+);base64,(.*)$/);
+  if (!m) return new Response("No image", { status: 404 });
+  const bin = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+  return new Response(bin, { headers: { "content-type": m[1], "cache-control": "public, max-age=86400" } });
 }
 
 async function sketch(env, id) {
@@ -350,6 +360,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 .bubble{display:inline-block;max-width:100%;background:#f0f2f5;border-radius:16px;padding:7px 12px}
 .bubble b{font-size:14px;margin-right:6px}
 .bubble .body{white-space:pre-wrap;margin:0;font-size:15px}
+.bubble .cimg{display:block;max-width:min(260px,100%);max-height:260px;border-radius:10px;margin-top:6px;background:#fff}
+.attach{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0f2f5;cursor:pointer;font-size:19px}
+.attach:hover{background:#e4e6eb}.attach input{display:none}
+.cprev{position:relative;display:inline-block;margin:2px 0 4px}.cprev img{display:block;max-height:90px;max-width:160px;border-radius:8px;border:1px solid var(--line)}
+.cprev button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .post .acts{font-size:13px;padding:2px 12px;color:var(--muted)}
 .post .acts button{background:none;border:0;font:inherit;font-weight:700;color:var(--muted);padding:0;margin-right:12px;cursor:pointer}
 .post .acts button.del{color:#b91c1c}
@@ -504,6 +519,20 @@ function chip(type, name, value){
 FORMATS.forEach(function(f){ $('formats').appendChild(chip('checkbox','formats',f)); });
 $('name').value=localStorage.getItem('lgip-name')||'';
 
+function shrinkImage(fl, cb){
+  var img=new Image(), r=new FileReader();
+  r.onload=function(){ img.src=r.result; };
+  img.onload=function(){
+    var max=1400, s=Math.min(1, max/Math.max(img.width,img.height));
+    var c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+    var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    var q=0.8, d=c.toDataURL('image/jpeg',q);
+    while(d.length>1300000 && q>0.3){ q-=0.1; d=c.toDataURL('image/jpeg',q); }
+    cb(d);
+  };
+  img.onerror=function(){ cb(''); };
+  r.readAsDataURL(fl);
+}
 var sketch='';
 $('file').addEventListener('change', function(){
   var fl=this.files[0]; if(!fl) return;
@@ -648,7 +677,8 @@ function refreshPost(sid){
 function comment(c, sid, replies){
   var holder=el('div',{});
   var main=el('div',{class:'cmain'},[
-    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, el('div',{class:'body',text:c.body})]),
+    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, c.body?el('div',{class:'body',text:c.body}):null,
+      c.has_image?el('a',{href:'/cimg/'+c.id,target:'_blank'},[el('img',{class:'cimg',src:'/cimg/'+c.id,loading:'lazy',alt:'Image from '+c.name})]):null]),
     el('div',{class:'acts'},[
       el('button',{type:'button',on:{click:function(){
         if(holder.firstChild){ holder.textContent=''; return; }
@@ -678,12 +708,26 @@ function commentForm(sid, parent, placeholder, focus){
   var body=el('textarea',{placeholder:placeholder,maxlength:1500,rows:1});
   var err=el('p',{class:'err',hidden:true});
   var btn=el('button',{class:'btn small',type:'submit'},[parent?'Reply':'Post']);
-  var f=el('form',{class:'cform'},[who, name, el('div',{class:'crow'},[body, btn]), err]);
+  var image='';
+  var fileIn=el('input',{type:'file',accept:'image/*'});
+  var attach=el('label',{class:'attach',title:'Add an image','aria-label':'Add an image'},[fileIn,'📷']);
+  var prev=el('div',{class:'cprev',hidden:true});
+  fileIn.addEventListener('change', function(){
+    var fl=this.files[0]; this.value=''; if(!fl) return;
+    shrinkImage(fl, function(d){
+      if(!d){ err.textContent='Could not read that image. Try a JPG or PNG.'; err.hidden=false; return; }
+      image=d; err.hidden=true; prev.textContent='';
+      prev.appendChild(el('img',{src:d,alt:'Image to post'}));
+      prev.appendChild(el('button',{type:'button','aria-label':'Remove image',on:{click:function(){ image=''; prev.textContent=''; prev.hidden=true; }}},['×']));
+      prev.hidden=false;
+    });
+  });
+  var f=el('form',{class:'cform'},[who, name, prev, el('div',{class:'crow'},[attach, body, btn]), err]);
   f.addEventListener('submit', function(e){
     e.preventDefault(); err.hidden=true;
-    if(!name.value.trim() || !body.value.trim()){ err.textContent='Please add your name and a comment.'; err.hidden=false; if(!name.value.trim()){ who.hidden=true; name.hidden=false; } return; }
+    if(!name.value.trim() || (!body.value.trim() && !image)){ err.textContent='Please add your name and a comment or an image.'; err.hidden=false; if(!name.value.trim()){ who.hidden=true; name.hidden=false; } return; }
     btn.disabled=true;
-    api('/api/comments',{method:'POST',body:JSON.stringify({submission_id:sid,parent_id:parent,name:name.value,body:body.value,key:KEY})}).then(function(j){
+    api('/api/comments',{method:'POST',body:JSON.stringify({submission_id:sid,parent_id:parent,name:name.value,body:body.value,image:image,key:KEY})}).then(function(j){
       btn.disabled=false;
       if(!j.ok){ err.textContent=j.error||'Could not post. Try again.'; err.hidden=false; return; }
       localStorage.setItem('lgip-name', name.value.trim());

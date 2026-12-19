@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS comments (
   parent_id INTEGER,
   name TEXT NOT NULL,
   body TEXT NOT NULL,
-  is_facilitator INTEGER NOT NULL DEFAULT 0
+  is_facilitator INTEGER NOT NULL DEFAULT 0,
+  image TEXT                 -- optional data:image/... URL attached to the comment
 );
 
 CREATE INDEX IF NOT EXISTS comments_by_submission ON comments (submission_id, id);
