@@ -662,7 +662,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s = S("Title only Day 2", "Day 2: Welcome");
   title(s, "Today's plan");
   const agenda = [
-    ["4:30", "Recap + your hooks", "TbMessageCircle"], ["4:40", "Live makeover", "TbBrush"], ["5:05", "Team rooms: plan it", "TbUsers"], ["5:30", "2-minute break", "TbCoffee"],
+    ["4:30", "Recap + your hooks", "TbMessageCircle"], ["4:40", "Makeover + example", "TbBrush"], ["5:05", "Team rooms: plan it", "TbUsers"], ["5:30", "2-minute break", "TbCoffee"],
     ["5:33", "Gallery walk", "TbEye"], ["6:05", "Beyond posters", "TbCube"], ["6:20", "Road to 28 Feb", "TbRoute"], ["6:28", "Thank you", "TbSparkles"],
   ];
   for (let i = 0; i < agenda.length; i++) {
@@ -727,6 +727,89 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: pn[i][1], options: { fontSize: 11 } }], { x: x + 0.08, y: ay + 3.45, w: 1.44, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "after-panel-text" + i });
   }
   s.addNotes("Do this live on screen in Canva or Slides: 1) find the main picture, 2) rewrite the title as a question, 3) split the rest into Why / How / What we found. About 20 minutes. Kalapi's summary used with her plan from the app.");
+
+  // ======================= 5b. Imaginary example project =======================
+  const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  s = S("Title only Day 2", "Day 2: Live makeover");
+  title(s, "An everyday example: the cold water bottle");
+  txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: "ex-tag" });
+  // poster frame
+  const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
+  s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "ex-frame" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "ex-title-bg" });
+  s.addText("Which bottle keeps your water cold till lunch?", { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "ex-title" });
+  // main picture: three bottles with temperatures
+  const bottles = [["Steel", "B0BEC5", "14 \u00B0C", "2E7D9A"], ["Plastic", "BFE3F2", "26 \u00B0C", C.accent1], ["Plastic in a wet cloth", "C8B79A", "19 \u00B0C", C.accent3]];
+  for (let i = 0; i < 3; i++) {
+    const bx = px0 + 1.0 + i * 2.15, by = py0 + 1.05;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.22, y: by, w: 0.36, h: 0.22, rectRadius: 0.04, fill: { color: HEX.dk2 }, line: { type: "none" }, objectName: "cap" + i });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by + 0.2, w: 0.8, h: 1.6, rectRadius: 0.16, fill: { color: bottles[i][1] }, line: { color: HEX.dk2, width: 1 }, objectName: "bottle" + i });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, rectRadius: 0.2, fill: { color: bottles[i][3] }, line: { type: "none" }, objectName: "temp-bg" + i });
+    s.addText(bottles[i][2], { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "temp" + i });
+    txt(s, bottles[i][0], { x: bx - 0.3, y: by + 1.88, w: 1.6, h: 0.5, fontSize: 11, align: "center", color: C.text2, objectName: "bottle-label" + i });
+  }
+  txt(s, "at 1 pm, all filled with 8 \u00B0C water at 8 am", { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: "ex-caption" });
+  const exp = [["Why?", "Warm water at lunch, so we drink less"], ["How?", "3 bottles, same cold water, checked every 2 hours"], ["Found", "Steel stayed coldest, 12 \u00B0C cooler than plastic"]];
+  for (let i = 0; i < 3; i++) {
+    const x = px0 + 0.25 + i * 2.33;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "ex-panel" + i });
+    s.addText([{ text: exp[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: exp[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "ex-panel-text" + i });
+  }
+  // callouts on the right
+  const co = [["1", "Hook", "A question anyone has asked themselves"], ["2", "Main picture", "The three bottles, seen in one glance"], ["3", "Show the change", "Numbers on the picture, not in a table"], ["4", "Why \u00B7 How \u00B7 Found", "Three short panels, one line each"]];
+  for (let i = 0; i < 4; i++) {
+    const y = 1.7 + i * 1.3;
+    card(s, 8.3, y, 4.4, 1.15, "co-card" + i);
+    s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "co-dot" + i });
+    s.addText(co[i][0], { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "co-n" + i });
+    txt(s, [{ text: co[i][1], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: co[i][2], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: "co" + i });
+  }
+  s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project?");
+
+  // ======================= 5c. Meet MolDraw =======================
+  pres.addSection({ title: "Day 2: Drawing molecules" });
+  s = S("Title only Day 2", "Day 2: Drawing molecules");
+  title(s, "Drawing molecules: MolDraw");
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, fill: { color: C.background1 }, line: { color: "D0CFDA", width: 1 }, objectName: "md-frame" });
+  s.addImage({ path: CH + "moldraw.png", x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, altText: "MolDraw editor with a 2D structure and its 3D model", objectName: "md-shot" });
+  txt(s, "moldraw.com \u00B7 free, in the browser", { x: 0.6, y: 5.4, w: 8.2, h: 0.35, fontSize: 13, color: C.text2, objectName: "md-url" });
+  const mds = [["TbSearch", "Search or draw", "Type a name or draw bonds"], ["TbCube", "Check it in 3D", "See the real shape"], ["TbDownload", "Download PNG or SVG", "Transparent background"], ["TbLayoutBoard", "Place it in Canva", "Add a name and an everyday label"]];
+  for (let i = 0; i < 4; i++) {
+    const y = 1.5 + i * 1.3;
+    card(s, 9.1, y, 3.6, 1.15, "mds-card" + i);
+    await iconCircle(s, mds[i][0], 9.25, y + 0.2, 0.75, ACC[i + 1], "mds" + i);
+    txt(s, [{ text: mds[i][1], options: { bold: true, breakLine: true, fontSize: 15 } }, { text: mds[i][2], options: { color: C.text2, fontSize: 12 } }], { x: 10.15, y: y + 0.12, w: 2.45, h: 0.9, valign: "middle", objectName: "mds" + i });
+  }
+  s.addNotes("Only some teams need this (next slide). Show a quick demo: search a molecule, look at 3D, download PNG, drop it into Canva.");
+
+  // ======================= 5d. Who draws molecules =======================
+  s = S("Title only Day 2", "Day 2: Drawing molecules");
+  title(s, "Who draws molecules in MolDraw?");
+  const grp = [
+    ["MUST USE: the chemistry is the story", C.accent1, [
+      ["Soham Penurkar + Deeptangshu Poddar", "same project, \u201Ccupron\u201D", "Benzoin + hydroxylamine \u2192 \u03B1-benzoin oxime reaction scheme, then the oxime binding Cu\u00B2\u207A (the detection step). Check the name on the poster: \u03B1-benzoin oxime."],
+      ["Anay Sharma + Aadit Mehta", "dye photocatalysis", "The dye molecule going to CO\u2082 + H\u2082O on TiO\u2082 under light. For \u201Celectron bombardment\u201D: a MolDraw structure next to a Canva TiO\u2082 particle. Which dye? (methylene blue is the usual choice)"],
+      ["Sharadha T", "\u03B3-cyclodextrin MOF", "\u03B3-Cyclodextrin ring (8 glucose units) and the metal nodes (Co, Ni, Cu, Zn). The MOF template library in MolDraw helps with \u201Cbuilding in 3D\u201D."]]],
+    ["USEFUL: one structure makes the poster stronger", C.accent2, [
+      ["Nandini Gapchup (+ Aditya)", "same project", "Antimycin A, the drug used (20 \u00B5M, 1 hour), with a note that it blocks complex III."],
+      ["Kalapi, Mithun, Arshika, Chinmayee", "LDPE / Winogradsky", "LDPE repeat unit \u2013(CH\u2082\u2013CH\u2082)\u2099\u2013 and the oxidised chain with C=O groups: what \u201Cmicrobes breaking the plastic\u201D looks like chemically."],
+      ["Aaradhya Kapase", "river water", "Optional: only if you show the hardness titration (EDTA)."]]],
+  ];
+  let gy = 1.3;
+  for (let g = 0; g < 2; g++) {
+    txt(s, grp[g][0], { x: 0.6, y: gy, w: 12.1, h: 0.32, fontSize: 13, bold: true, color: grp[g][1], objectName: "grp" + g });
+    gy += 0.38;
+    for (let r = 0; r < 3; r++) {
+      const row = grp[g][2][r], h = 0.68;
+      card(s, 0.6, gy, 12.1, h, "who-card" + g + r, g === 0 ? C.background2 : C.background1);
+      s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: gy, w: 0.08, h, fill: { color: grp[g][1] }, line: { type: "none" }, objectName: "who-bar" + g + r });
+      txt(s, [{ text: row[0], options: { bold: true, breakLine: true, fontSize: 13 } }, { text: row[1], options: { color: C.text2, fontSize: 11, italic: true } }], { x: 0.85, y: gy + 0.06, w: 3.4, h: h - 0.12, valign: "middle", objectName: "who-name" + g + r });
+      txt(s, row[2], { x: 4.35, y: gy + 0.06, w: 8.2, h: h - 0.12, fontSize: 12, valign: "middle", objectName: "who-what" + g + r });
+      gy += h + 0.08;
+    }
+    gy += 0.12;
+  }
+  s.addNotes("Everyone else does not need structures; Canva shapes and icons are enough. Ask Anay and Aadit which dye they use.");
 
   // ======================= 6. Section: team rooms =======================
   pres.addSection({ title: "Day 2: Team rooms" });
