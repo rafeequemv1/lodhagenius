@@ -924,17 +924,17 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
 
   // ======================= 23. Before tomorrow =======================
   s = S("Section dark", "Day 1: Wrap-up");
-  title(s, "Before tomorrow, 4:30 pm");
+  title(s, "Before tomorrow: your first draft");
   s.addText([
-    { text: "Tomorrow is about YOUR progress: share your sketch, we discuss it together", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Finish your 3-box sketch and post a photo on the app", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Post your 10-word hook as a comment on your plan", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Bring one question you are stuck on", options: { bullet: { type: "number" } } },
+    { text: "Make your first draft: in Canva, or on paper", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Post it on the app (Share your plan, add the image) before 4:30 pm tomorrow", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Check it: question title, one main picture, Why / How / Found, one takeaway", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Tomorrow we discuss YOUR drafts together. Bring one question you are stuck on", options: { bullet: { type: "number" } } },
   ], { placeholder: "body", fontSize: 18, paraSpaceAfter: 8 });
   txt(s, "lgip-illustration-2026.rafeequemavoor.workers.dev", { x: 0.8, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: C.accent3, objectName: "link" });
   await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent1, "qa");
   txt(s, "Questions?", { x: 9.8, y: 4.8, w: 3, h: 0.6, fontSize: 24, bold: true, align: "center", color: C.background1, fontFace: THEME.headFontFace, objectName: "qa-label" });
-  s.addNotes("Tomorrow is a discussion day: students show progress (sketches, Canva drafts), we give feedback family by family, and answer questions.");
+  s.addNotes("Tomorrow is a discussion day built on the first drafts posted on the app. Check the app tomorrow before 4:30 to see who submitted, and pick drafts to discuss family by family. A rough draft is fine: done is better than perfect.");
 
   }
   fs.mkdirSync("/home/user/lodhagenius/workshop", { recursive: true });
