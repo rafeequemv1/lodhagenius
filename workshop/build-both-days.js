@@ -470,19 +470,21 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       s.addText(p[5], { x: px + p[0], y: py + p[1], w: p[2], h: p[3], fontSize: p[6] || 16, bold: true, color: p[4] === 2 ? C.text1 : C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-num" + i });
     });
     const dc = [C.text1, C.accent2, C.accent3, C.accent1];
+    s.addShape(pres.shapes.RECTANGLE, { x: 6.0, y: 1.4, w: 0.07, h: 0.95, fill: { color: C.accent4 }, line: { type: "none" }, objectName: o.id + "-why-bar" });
+    txt(s, [{ text: "Why this layout: ", options: { bold: true, color: C.accent4 } }, { text: o.why }], { x: 6.25, y: 1.4, w: 6.5, h: 0.95, fontSize: 13, valign: "middle", objectName: o.id + "-why" });
     for (let i = 0; i < 4; i++) {
-      const y = 1.45 + i * 1.12;
-      s.addShape(pres.shapes.OVAL, { x: 6.0, y, w: 0.55, h: 0.55, fill: { color: dc[i] }, line: { type: "none" }, objectName: o.id + "-dot" + i });
-      s.addText(String(i + 1), { x: 6.0, y, w: 0.55, h: 0.55, fontSize: 17, bold: true, color: i === 2 ? C.text1 : C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-dn" + i });
-      txt(s, [{ text: o.guide[i][0], options: { bold: true, fontSize: 17, breakLine: true } }, { text: o.guide[i][1], options: { color: C.text2 } }], { x: 6.8, y: y - 0.05, w: 5.95, h: 1.05, fontSize: 14, objectName: o.id + "-g" + i });
+      const y = 2.55 + i * 0.85;
+      s.addShape(pres.shapes.OVAL, { x: 6.0, y, w: 0.5, h: 0.5, fill: { color: dc[i] }, line: { type: "none" }, objectName: o.id + "-dot" + i });
+      s.addText(String(i + 1), { x: 6.0, y, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: i === 2 ? C.text1 : C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-dn" + i });
+      txt(s, [{ text: o.guide[i][0], options: { bold: true, fontSize: 15, breakLine: true } }, { text: o.guide[i][1], options: { color: C.text2 } }], { x: 6.75, y: y - 0.05, w: 6.0, h: 0.8, fontSize: 12.5, objectName: o.id + "-g" + i });
     }
-    card(s, 6.0, 5.95, 6.75, 0.8, o.id + "-best", C.background2);
-    txt(s, [{ text: "Best for: ", options: { bold: true, color: C.accent2 } }, { text: o.best }], { x: 6.2, y: 6.0, w: 6.4, h: 0.7, fontSize: 13, valign: "middle", objectName: o.id + "-besttext" });
+    card(s, 6.0, 6.0, 6.75, 0.75, o.id + "-best", C.background2);
+    txt(s, [{ text: "Best for: ", options: { bold: true, color: C.accent2 } }, { text: o.best }], { x: 6.2, y: 6.03, w: 6.4, h: 0.7, fontSize: 12.5, valign: "middle", objectName: o.id + "-besttext" });
     s.addNotes(o.notes);
   }
 
   await layoutSlide({
-    id: "lay2", title: "Layout 2: before vs after",
+    id: "lay2", why: "Choose it when your result is a difference between two conditions. Side by side, visitors see the change in one glance, before reading a word.", title: "Layout 2: before vs after",
     parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [0.25, 0.95, 1.75, 2.6, 1, "2"], [2.4, 0.95, 1.75, 2.6, 4, "2"], [0.25, 3.75, 1.75, 0.75, 2, "3"], [2.4, 3.75, 1.75, 0.75, 2, "3"], [0.25, 4.7, 3.9, 0.4, 3, "4"]],
     lines: [[2.03, 2.25, 0.34, 0, false, true]],
     guide: [["Title names the difference", "\u201CWhat does Antimycin A do to a cell's power stations?\u201D"],
@@ -494,7 +496,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   });
 
   await layoutSlide({
-    id: "lay3", title: "Layout 3: a journey in steps",
+    id: "lay3", why: "Choose it when your project is a process or happens over time. Steps in order turn weeks of work into a story people can follow from start to finish.", title: "Layout 3: a journey in steps",
     parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [0.25, 0.95, 1.1, 1.15, 1, "2a"], [1.65, 0.95, 1.1, 1.15, 1, "2b"], [3.05, 0.95, 1.1, 1.15, 1, "2c"], [3.05, 2.4, 1.1, 1.15, 1, "2d"], [1.65, 2.4, 1.1, 1.15, 1, "2e"], [0.25, 2.4, 1.1, 1.15, 2, "3"], [0.25, 3.8, 3.9, 0.8, 4, "Result"], [0.25, 4.75, 3.9, 0.35, 3, "4", 13]],
     lines: [[1.37, 1.52, 0.26, 0, false, true], [2.77, 1.52, 0.26, 0, false, true], [3.6, 2.12, 0, 0.26, false, true], [2.77, 2.97, 0.26, 0, false, false, true], [1.37, 2.97, 0.26, 0, false, false, true]],
     guide: [["Title is the journey's question", "\u201CCan mud in a bottle eat plastic in 15 weeks?\u201D"],
@@ -506,7 +508,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   });
 
   await layoutSlide({
-    id: "lay4", title: "Layout 4: one picture, many call-outs",
+    id: "lay4", why: "Choose it when one object or system is the star. The big picture stops people, and the call-outs explain each part right where it is, so no long text panel is needed.", title: "Layout 4: one picture, many call-outs",
     parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [1.0, 1.75, 2.4, 1.8, 1, "2"], [0.25, 0.95, 1.2, 0.65, 2, "3"], [2.95, 0.95, 1.2, 0.65, 2, "3"], [0.25, 3.7, 1.2, 0.65, 2, "3"], [2.95, 3.7, 1.2, 0.65, 2, "3"], [0.25, 4.55, 3.9, 0.55, 3, "4"]],
     lines: [[1.45, 1.6, 0.35, 0.3, false, false], [2.6, 1.6, 0.35, 0.3, true, false], [1.45, 3.4, 0.35, 0.3, true, false], [2.6, 3.4, 0.35, 0.3, false, false]],
     guide: [["Title as a question", "\u201CHow does a telescope follow a star by itself?\u201D"],
@@ -516,6 +518,65 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     best: "Telescope mount (Arnav, Aayush, Ishaan) \u00B7 Sharadha (MOF) \u00B7 river map with sampling sites \u00B7 Zohair (AI memory) \u00B7 Shiven (spectroscope)",
     notes: "Use when one object or system is the story and its parts need explaining. Call-outs replace a long text panel.",
   });
+
+  await layoutSlide({
+    id: "lay5", why: "Choose it when you bring something physical. Visitors look at the model first; a small card gives just enough to understand it, and the QR code holds the rest.", title: "Layout 5: a model with a label card",
+    parts: [[0.6, 0.25, 3.2, 2.75, 1, "2"], [0.25, 3.3, 1.9, 1.75, 0, "1"], [2.4, 3.3, 0.85, 0.85, 2, "3"], [2.4, 4.35, 1.75, 0.7, 3, "4"]],
+    lines: [[1.2, 3.0, 0, 0.3, false, false], [2.8, 3.0, 0, 0.3, false, false]],
+    guide: [["A label card beside the model", "Hook as a question + 3 short lines. Big text: readable from 1 metre."],
+      ["The model: sturdy, at eye level", "Small flags on the parts people should notice."],
+      ["A QR code", "Links to your video, data or full poster for people who want more."],
+      ["One thing to touch or try", "\u201CTurn the knob to move the asteroid\u201D, \u201CShine the torch on the prism\u201D"]],
+    best: "12 of you chose a 3D model: Ira, Sharadha, Kalapi, Arshika, Chinmayee, Atharv, Siddharth, Reyansh, Ishaan, Aarya, Deeptangshu, Zohair",
+    notes: "A model needs a label, not a poster. The card does the poster's job in a few lines; the QR code holds the rest.",
+  });
+
+  await layoutSlide({
+    id: "lay6", why: "Choose it when you compare more than two sites or conditions. Repeating the same small chart makes the pattern jump out; one big crowded chart hides it.", title: "Layout 6: many conditions in one grid",
+    parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [0.25, 0.95, 1.2, 1.25, 1, "2"], [1.6, 0.95, 1.2, 1.25, 1, "2"], [2.95, 0.95, 1.2, 1.25, 1, "2"], [0.25, 2.35, 1.2, 1.25, 1, "2"], [1.6, 2.35, 1.2, 1.25, 4, "2 \u2605"], [2.95, 2.35, 1.2, 1.25, 1, "2"], [0.25, 3.8, 3.9, 0.45, 2, "3"], [0.25, 4.45, 3.9, 0.55, 3, "4"]],
+    guide: [["Title asks which one wins", "\u201CWhich part of the Mutha is most polluted?\u201D"],
+      ["The same small chart for every site or condition", "Same size, same scale, same order. Only the data changes."],
+      ["One shared key, and highlight the winner", "Colour the best (or worst) one; keep the rest grey."],
+      ["Takeaway: what the pattern means", "\u201CPollution doubles below the city.\u201D"]],
+    best: "River teams: Sarthak, Aaradhya, Arjun G., Paarth (sites \u00D7 tests) \u00B7 LDPE teams (light, pH, sulfur, C:S, 3 jars each) \u00B7 Unma, Kanishk (debris thickness)",
+    notes: "Use when you compare more than two conditions. Repeating one small chart beats one big complicated chart.",
+  });
+
+  await layoutSlide({
+    id: "lay7", why: "Choose it when your idea works best as a story, or when you are making an animation. A character makes abstract science feel like an adventure, and the storyboard becomes your video plan.", title: "Layout 7: comic or storyboard",
+    parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"],
+      [0.25, 0.95, 1.85, 0.95, 1, "2a"], [2.3, 0.95, 1.85, 0.95, 1, "2b"], [0.25, 2.25, 1.85, 0.95, 1, "2c"], [2.3, 2.25, 1.85, 0.95, 1, "2d"], [0.25, 3.55, 1.85, 0.95, 1, "2e"], [2.3, 3.55, 1.85, 0.95, 3, "4"],
+      [0.25, 1.93, 1.85, 0.22, 2, "3", 10], [2.3, 1.93, 1.85, 0.22, 2, "3", 10], [0.25, 3.23, 1.85, 0.22, 2, "3", 10], [2.3, 3.23, 1.85, 0.22, 2, "3", 10], [0.25, 4.53, 1.85, 0.22, 2, "3", 10], [2.3, 4.53, 1.85, 0.22, 2, "3", 10]],
+    guide: [["A character asks the question", "You, a microbe, a photon or an asteroid: \u201CWhere did my colour go?\u201D"],
+      ["4\u20136 panels: setup, problem, try, surprise", "Speech bubbles of 10 words or fewer."],
+      ["One caption line under each panel", "For an animation, this line becomes your voice-over."],
+      ["The last panel is the takeaway", "It is also the last frame of your video."]],
+    best: "Shiven (spectroscope comic) \u00B7 animation storyboards: Mithun, Hanika, Unma, Kanishk, Sharanya, Zohair, Sarthak",
+    notes: "Every animation should start as a storyboard on paper. Six panels = about 30 seconds of video.",
+  });
+
+  // ======================= 13c. Which layout for your project =======================
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Which layout for your project?");
+  const fit = [["Project (team)", "Main layout", "Also try"],
+    ["Plastic-eating microbes (Kalapi, Mithun, Arshika, Chinmayee)", "3 \u00B7 Journey (15 weeks)", "6 \u00B7 Grid of conditions; 5 \u00B7 Model (jars)"],
+    ["Dye clean-up (Anay, Aadit)", "2 \u00B7 Before vs after", "3 \u00B7 Journey (how it works)"],
+    ["Telescope automation (Arnav, Aayush, Ishaan)", "4 \u00B7 Call-outs (the mount)", "5 \u00B7 Model"],
+    ["Occultations (Reyansh, Aarya)", "5 \u00B7 Model + label card", "3 \u00B7 Journey (asteroid passing)"],
+    ["Light and spectra (Atharv, Siddharth, Ankur)", "5 \u00B7 Model + label card", "4 \u00B7 Call-outs (prism)"],
+    ["Spectroscope comic (Shiven)", "7 \u00B7 Comic", "4 \u00B7 Call-outs"],
+    ["River water (Sarthak, Arjun G., Paarth, Aaradhya)", "6 \u00B7 Grid (sites \u00D7 tests)", "4 \u00B7 Call-outs (river map)"],
+    ["Glacier debris (Unma, Kanishk)", "2 \u00B7 Before vs after", "7 \u00B7 Storyboard (animation)"],
+    ["Mitochondria (Nandini, Aditya)", "2 \u00B7 Before vs after", "1 \u00B7 Classic poster"],
+    ["MOF with \u03B3-cyclodextrin (Sharadha)", "4 \u00B7 Call-outs", "5 \u00B7 Model"],
+    ["\u03B1-Benzoin oxime (Soham, Deeptangshu)", "3 \u00B7 Journey (synthesis)", "5 \u00B7 Model + live demo"],
+    ["Plasmid (Kavya) \u00B7 Biology lab (Hanika)", "3 \u00B7 Journey", "7 \u00B7 Storyboard"],
+    ["City planning (Ira, Pratyush)", "4 \u00B7 Call-outs (map with sites)", "5 \u00B7 Model (Ira)"],
+    ["Maths (Abhiram, Riya, Sharanya, Tejas, Vedant)", "4 \u00B7 Call-outs: try it, then the reveal", "7 \u00B7 Storyboard (Sharanya)"],
+    ["AI memory (Zohair) \u00B7 Plant watering (Arjun B.)", "4 \u00B7 Call-outs (system / device)", "7 \u00B7 Storyboard; 3 \u00B7 Journey"]];
+  s.addTable(fit.map((r, ri) => r.map((c, ci) => ({ text: c, options: { bold: ri === 0 || ci === 1, color: ri === 0 ? C.background1 : (ci === 1 ? C.accent2 : C.text1), fill: { color: ri === 0 ? C.text1 : (ri % 2 ? C.background2 : C.background1) } } }))),
+    { x: 0.6, y: 1.35, w: 12.1, colW: [5.6, 3.3, 3.2], rowH: 0.31, fontSize: 11, fontFace: THEME.bodyFontFace, valign: "middle", margin: [0, 0.1, 0, 0.1], border: { type: "none" }, objectName: "fit-table" });
+  s.addNotes("A starting suggestion, not a rule. Teams on the same project can each take a different layout and make a matching series. Layout 1 is the classic poster.");
 
   // ======================= 14. Tools =======================
   s = S("Title only", "Day 1: Formats and tools");
