@@ -117,18 +117,18 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s = S("Title only", "Day 1: Welcome");
   title(s, "Today's plan");
   const agenda = [
-    ["4:30", "Welcome", "TbUsers"], ["4:35", "What you shared", "TbChartInfographic"], ["4:45", "The 5-second test", "TbHourglass"], ["4:55", "Five principles", "TbBulb"],
-    ["5:30", "2-minute break", "TbCoffee"], ["5:33", "Formats, tools, Canva", "TbPalette"], ["5:50", "Your plans: feedback", "TbMessageCircle"], ["6:10", "Sketch sprint + tomorrow", "TbPencil"],
+    ["What you shared", "TbChartInfographic"], ["The 5-second test", "TbHourglass"], ["Five principles", "TbBulb"], ["Formats, tools, Canva", "TbPalette"],
+    ["Your plans: feedback", "TbMessageCircle"], ["Sketch sprint", "TbPencil"], ["Before tomorrow", "TbCalendar"],
   ];
   for (let i = 0; i < agenda.length; i++) {
     const col = i % 4, row = Math.floor(i / 4);
-    const x = 0.6 + col * 3.1, y = 1.55 + row * 2.6, isBreak = agenda[i][1].includes("break");
-    card(s, x, y, 2.85, 2.25, "agenda-card" + i, isBreak ? C.accent3 : C.background2);
-    await iconCircle(s, agenda[i][2], x + 0.3, y + 0.3, 0.75, isBreak ? C.text1 : ACC[i % 6], "agenda" + i);
-    txt(s, agenda[i][0] + " pm", { x: x + 0.3, y: y + 1.2, w: 2.3, h: 0.4, fontSize: 20, bold: true, fontFace: THEME.headFontFace, objectName: "agenda-time" + i });
-    txt(s, agenda[i][1], { x: x + 0.3, y: y + 1.65, w: 2.4, h: 0.5, fontSize: 16, color: C.text2, objectName: "agenda-label" + i });
+    const x = 0.6 + col * 3.1, y = 1.55 + row * 2.6;
+    card(s, x, y, 2.85, 2.25, "agenda-card" + i);
+    await iconCircle(s, agenda[i][1], x + 0.3, y + 0.3, 0.75, ACC[i % 6], "agenda" + i);
+    txt(s, String(i + 1), { x: x + 1.85, y: y + 0.3, w: 0.7, h: 0.75, fontSize: 32, bold: true, color: C.text2, align: "right", valign: "middle", fontFace: THEME.headFontFace, objectName: "agenda-num" + i });
+    txt(s, agenda[i][0], { x: x + 0.3, y: y + 1.3, w: 2.35, h: 0.8, fontSize: 20, bold: true, fontFace: THEME.headFontFace, objectName: "agenda-label" + i });
   }
-  s.addNotes("Two hours, short break after the first hour (Amogh's suggestion). Most of the second hour is about YOUR plans.");
+  s.addNotes("Two hours, with a 2-3 minute break after the first hour (around 5:30, Amogh's suggestion). Most of the second hour is about YOUR plans. Timing for you: 4:35 what you shared, 4:45 5-second test, 4:55 principles, 5:30 break, 5:33 formats/tools/Canva, 5:50 feedback, 6:10 sketch sprint, 6:30 end.");
 
   // ======================= 3. What you shared =======================
   s = S("Title only", "Day 1: Welcome");
