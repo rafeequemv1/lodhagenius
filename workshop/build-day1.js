@@ -100,14 +100,14 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
   // icon constellation
   const cons = [["TbMicroscope", 10.1, 1.0, 1.2], ["TbTelescope", 11.5, 1.9, 1.0], ["TbAtom", 9.6, 2.5, 0.9], ["TbDna2", 10.8, 3.3, 1.3], ["TbMathFunction", 9.5, 4.3, 1.0], ["TbDroplet", 11.6, 4.8, 0.9], ["TbSun", 10.5, 5.2, 0.8]];
   for (let i = 0; i < cons.length; i++) await iconCircle(s, cons[i][0], cons[i][1], cons[i][2], cons[i][3], ACC[i % 6], "deco" + i);
-  s.addNotes("Amogh introduces at 4:30. Thank Amogh and the LGIP team. Mention: 32 of you have already shared plans on the app, and we will use them today.");
+  s.addNotes("Amogh introduces at 4:30. Thank Amogh and the LGIP team. Mention: 37 of you have already shared plans on the app, and we will use them today.");
 
   // ======================= 2. Today's plan =======================
   s = S("Title only", "Welcome");
   title(s, "Today's plan");
   const agenda = [
     ["4:30", "Welcome", "TbUsers"], ["4:35", "What you shared", "TbChartInfographic"], ["4:45", "The 5-second test", "TbHourglass"], ["4:55", "Five principles", "TbBulb"],
-    ["5:30", "2-minute break", "TbCoffee"], ["5:33", "Formats & tools", "TbPalette"], ["5:50", "Your plans: feedback", "TbMessageCircle"], ["6:10", "Sketch sprint + tomorrow", "TbPencil"],
+    ["5:30", "2-minute break", "TbCoffee"], ["5:33", "Formats, tools, Canva", "TbPalette"], ["5:50", "Your plans: feedback", "TbMessageCircle"], ["6:10", "Sketch sprint + tomorrow", "TbPencil"],
   ];
   for (let i = 0; i < agenda.length; i++) {
     const col = i % 4, row = Math.floor(i / 4);
@@ -121,8 +121,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
 
   // ======================= 3. What you shared =======================
   s = S("Title only", "Welcome");
-  title(s, "You've already shared 32 plans");
-  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet"];
+  title(s, "You've already shared 37 plans");
+  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet", "Poster, Infographic, Diagram", "Poster, Infographic, Slides, Not sure yet", "Poster, Comic", "Poster", "3D model"];
   const cnt = {};
   formats.forEach(f => f.split(", ").forEach(x => cnt[x] = (cnt[x] || 0) + 1));
   const order = Object.keys(cnt).sort((a, b) => cnt[a] - cnt[b]);
@@ -140,7 +140,165 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 50,
     objectName: "formats-chart",
   });
-  s.addNotes("Counts come straight from the app. 3D models are the favourite. Nobody picked comics, which is worth a thought for younger visitors.");
+  s.addNotes("Counts come straight from the app. 3D models are the favourite. Only one person picked a comic, which is worth a thought for younger visitors.");
+
+  // ======================= 3b. Everyone's projects =======================
+  s = S("Title only", "Welcome");
+  title(s, "Who's working on what");
+  const grpC = [C.accent1, C.accent4, C.accent2, C.accent3, C.accent5];
+  const grpN = ["Microbes + dye clean-up", "Telescope + light", "River water + glacier ice", "Maths, computing, city planning", "Biology lab, chemistry, devices"];
+  const roster = [
+    [0, "Kalapi Karandikar", "The Last Carbon: LDPE-eating microbes in Winogradsky columns"],
+    [0, "Mithun Prabhu", "The Last Carbon: LDPE-eating microbes in Winogradsky columns"],
+    [0, "Arshika Sinha", "LDPE-degrading microbes in a Winogradsky column"],
+    [0, "Chinmayee Alhat", "The Last Carbon: LDPE-degrading microbes in an ecosystem"],
+    [0, "Anay Sharma", "Dye degradation by photocatalysis"],
+    [0, "Aadit Mehta", "Photocatalytic degradation of dyes"],
+    [1, "Arnav Shah", "Automate a telescope to observe occultations"],
+    [1, "Aayush Jha", "Observing Beyond: precision tracking by automated telescope"],
+    [1, "Ishaan Puranik", "Tracking precisely with our automated telescope mount"],
+    [1, "Reyansh Thirivikram", "Occultations: importance of observations"],
+    [1, "Aarya Kuwar", "Hide and seek of the celestial bodies: occultations"],
+    [1, "Atharv Madhav", "Various properties of light"],
+    [1, "Siddharth Sheth", "Spectrums and refraction in prisms and other light sources"],
+    [1, "Ankur Peshwa", "Visualising light"],
+    [1, "Shiven Vishnu Lamba", "Identifying spectrums"],
+    [2, "Sarthak Akude", "Analysis of river water across 3 months"],
+    [2, "Arjun Abhay Ghanekar", "River water profiling for the Mula-Mutha"],
+    [2, "Aaradhya Kapase", "Evaluating Mutha River pollution"],
+    [2, "Paarth Natu", "Aquatic ecotoxicology"],
+    [2, "Unma Kaushik", "Effects of internal debris in glacial melt"],
+    [2, "Kanishk Gupta", "Solar irradiance on ice with evenly spread debris"],
+    [3, "Ira Swar", "Minimax urban planning: equitable facility location"],
+    [3, "Pratyush B.", "Equitable urban utility location via network analysis"],
+    [3, "Sharanya N", "Graph theory"],
+    [3, "Tejas Deepak Krishna", "Ternary tic-tac-toe algorithm"],
+    [3, "Abhiram Nivarthy", "Conditional probability and the binomial distribution"],
+    [3, "Riya Trivedi", "Number theory and prime numbers"],
+    [3, "Vedant B", "Emergence in computational models"],
+    [3, "Zohair Laxmidhar", "A passive memory system for AI agents"],
+    [4, "Hanika Girish Patil", "The basic processes in a biology lab"],
+    [4, "Kavya Sahu", "The life of a plasmid"],
+    [4, "Aditya", "Mitochondria count in normal vs drug-treated cells"],
+    [4, "Nandini Gapchup", "Normal vs drug-treated mitochondria"],
+    [4, "Sharadha T", "Metal-organic frameworks with \u03B3-cyclodextrins"],
+    [4, "Soham Penurkar", "Synthesis of \u03B1-benzoin oxime"],
+    [4, "Deeptangshu Poddar", "How to detect copper and molybdenum traces"],
+    [4, "Arjun Bhatavadekar", "Auto plant watering system"],
+  ];
+  // legend
+  let lx = 0.6;
+  for (let g = 0; g < 5; g++) {
+    s.addShape(pres.shapes.OVAL, { x: lx, y: 1.32, w: 0.16, h: 0.16, fill: { color: grpC[g] }, line: { type: "none" }, objectName: "leg-dot" + g });
+    const lw = 0.25 + grpN[g].length * 0.068;
+    txt(s, grpN[g], { x: lx + 0.22, y: 1.25, w: lw, h: 0.3, fontSize: 11, color: C.text2, objectName: "leg" + g });
+    lx += lw + 0.35;
+  }
+  const perCol = Math.ceil(roster.length / 2), rh = 0.27;
+  roster.forEach((r, i) => {
+    const col = Math.floor(i / perCol), row = i % perCol;
+    const x = 0.6 + col * 6.2, y = 1.72 + row * rh;
+    if (row % 2 === 0) s.addShape(pres.shapes.RECTANGLE, { x, y, w: 5.95, h: rh, fill: { color: C.background2 }, line: { type: "none" }, objectName: "ros-bg" + i });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.08, y: y + 0.065, w: 0.14, h: 0.14, fill: { color: grpC[r[0]] }, line: { type: "none" }, objectName: "ros-dot" + i });
+    txt(s, r[1], { x: x + 0.3, y, w: 1.75, h: rh, fontSize: 10, bold: true, valign: "middle", objectName: "ros-name" + i });
+    txt(s, r[2], { x: x + 2.05, y, w: 3.85, h: rh, fontSize: 10, color: C.text2, valign: "middle", objectName: "ros-title" + i });
+  });
+  s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as tomorrow's team rooms). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
+
+  // ======================= 16b. Where plans are =======================
+  s = S("Title only", "Welcome");
+  title(s, "Where your plans are right now");
+  const stage = [
+    ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma", 3],
+    ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram", 18],
+    ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk", 9],
+    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
+  for (let i = 0; i < 4; i++) {
+    const x = 0.6 + i * 3.1;
+    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
+    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
+    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
+    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
+    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
+  }
+  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
+  s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
+
+  // ======================= 16c. What you asked for =======================
+  s = S("Title only", "Welcome");
+  title(s, "What you asked for help with");
+  const ask = [
+    ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
+    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
+    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya", "Formats + Day 2: beyond posters"],
+    ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
+    ["TbBrush", "New tools for illustration", "Abhiram", "Free tools slide"],
+    ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
+  for (let i = 0; i < 6; i++) {
+    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
+    card(s, x, y, 5.9, 1.5, "ask-card" + i);
+    await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
+    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
+  }
+  s.addNotes("From the 'Anything you'd like help with?' box and comments. 16 of 33 asked for something; the arrow says where in the workshop we cover it.");
+
+  // ======================= 5b. Sketch collage =======================
+  s = S("Title only", "Welcome");
+  title(s, "Sketches you've already shared");
+  const SK = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
+  const sk = [
+    [SK + "31-Chinmayee_Alhat.jpeg", 0.6, 1.45, 3.11, 4.55, "Chinmayee Alhat", "The Last Carbon"],
+    [SK + "5-Sharadha_T.jpeg", 4.25, 1.45, 4.09, 2.9, "Sharadha T", "MOFs with gamma cyclodextrins"],
+    [SK + "16-Unma_Kaushik.jpeg", 4.25, 4.85, 3.48, 1.4, "Unma Kaushik", "Debris in glacial melt"]];
+  for (let i = 0; i < sk.length; i++) {
+    const [p, x, y, w, h, who, what] = sk[i];
+    s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "sk-frame" + i });
+    s.addImage({ path: p, x, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "sk-img" + i });
+    s.addText([{ text: who, options: { bold: true } }, { text: "  ·  " + what, options: { color: C.text2 } }], { x, y: y + h + 0.12, w: 5.0, h: 0.35, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "sk-label" + i });
+  }
+  // right column
+  const rx = 9.5;
+  await iconCircle(s, "TbPhoto", rx, 1.5, 0.8, C.accent2, "sk-icon");
+  txt(s, "3 of 33", { x: rx + 1.0, y: 1.55, w: 2.2, h: 0.7, fontSize: 32, bold: true, color: C.accent2, fontFace: THEME.headFontFace, valign: "middle", objectName: "sk-count" });
+  txt(s, "plans came with a sketch", { x: rx, y: 2.45, w: 3.2, h: 0.4, fontSize: 15, color: C.text2, objectName: "sk-count-label" });
+  txt(s, [
+    { text: "A main picture you can't miss", options: { bullet: true, breakLine: true } },
+    { text: "Labels right on the drawing", options: { bullet: true, breakLine: true } },
+    { text: "Change over time, as a strip", options: { bullet: true } },
+  ], { x: rx, y: 3.2, w: 3.2, h: 1.6, fontSize: 15, paraSpaceAfter: 6, objectName: "sk-lessons" });
+  card(s, rx, 5.0, 3.2, 1.55, "sk-cta", C.accent3);
+  txt(s, "Pencil sketches count. Bring yours tomorrow!", { x: rx + 0.25, y: 5.15, w: 2.75, h: 1.25, fontSize: 16, bold: true, valign: "middle", objectName: "sk-cta-text" });
+  s.addNotes("All three sketches uploaded to the app, shown with the students' names. Chinmayee's already uses a main picture, zoom bubbles and a week-by-week strip: ask her to say one sentence about it.");
+
+  // ======================= 5c. One slide per sketch =======================
+  const SKD = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
+  const each = [
+    [SKD + "31-Chinmayee_Alhat.jpeg", 957, 1400, "Chinmayee Alhat", "The Last Carbon: microbes that eat plastic",
+      ["The jar is the main picture, labelled layer by layer", "Zoom bubbles: microscope view, pH, carbon-to-sulfur", "Week 1 → final day strip shows change", "Before/after scale makes the result visible"],
+      ["Add a question under the title: \u201CCan microbes eat our plastic bags?\u201D", "Fewer leaves and stars so the jar stands out even more"]],
+    [SKD + "5-Sharadha_T.jpeg", 1280, 908, "Sharadha T", "Metal-organic frameworks with gamma cyclodextrins",
+      ["Clear labelled MOF unit with the guest molecule inside", "Two synthesis methods drawn side by side"],
+      ["Make the MOF the hero: many repeating units, like a building", "Add your hook: a football field in a ketchup sachet", "Colour-code metals vs linkers, with a small legend"]],
+    [SKD + "16-Unma_Kaushik.jpeg", 921, 370, "Unma Kaushik", "Debris inside glacier ice",
+      ["Simple setup anyone can read in seconds", "Labels point straight at the parts"],
+      ["Draw the same block before and after melting", "Put a clean-ice block next to it for comparison", "Place your melt-vs-debris graph beside the drawing"]]];
+  for (let i = 0; i < each.length; i++) {
+    const [p, pw0, ph0, who, what, good, tryit] = each[i];
+    s = S("Title only", "Welcome");
+    title(s, who + "'s sketch");
+    const bx = 0.6, by = 1.45, bw = 6.2, bh = 5.15;
+    let w = bw, h = bw * ph0 / pw0; if (h > bh) { h = bh; w = bh * pw0 / ph0; }
+    const y = by + (bh - h) / 2;
+    s.addShape(pres.shapes.RECTANGLE, { x: bx - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "one-frame" });
+    s.addImage({ path: p, x: bx, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "one-img" });
+    const rx = Math.max(bx + w + 0.5, 6.4), rw = 12.73 - rx;
+    txt(s, what, { x: rx, y: 1.45, w: rw, h: 0.75, fontSize: 16, italic: true, color: C.text2, objectName: "one-what" });
+    card(s, rx, 2.3, rw, 2.0, "one-good-card");
+    txt(s, [{ text: "What works", options: { bold: true, fontSize: 16, color: C.accent2, breakLine: true } }].concat(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1 } }))), { x: rx + 0.25, y: 2.45, w: rw - 0.45, h: 1.75, fontSize: 14, paraSpaceAfter: 4, objectName: "one-good" });
+    card(s, rx, 4.5, rw, 2.1, "one-try-card");
+    txt(s, [{ text: "One idea to try", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } }].concat(tryit.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < tryit.length - 1 } }))), { x: rx + 0.25, y: 4.65, w: rw - 0.45, h: 1.85, fontSize: 14, paraSpaceAfter: 4, objectName: "one-try" });
+    s.addNotes("Ask " + who.split(" ")[0] + " to explain the sketch in one sentence first, then share the feedback. Invite one classmate to add an idea in chat.");
+  }
 
   // ======================= 4. The 5-second test =======================
   s = S("Title only", "Welcome");
@@ -329,6 +487,65 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
   }
   s.addNotes("Abhiram asked for new tools. Sharanya: graph paths can be animated in p5.js or GeoGebra. Ankur: PhET-style sims can be built in p5.js.");
 
+  // ======================= 14b. Canva intro =======================
+  const CV = "/tmp/claude-0/s/584542121378/scratchpad/canva/";
+  const shot = (sl, p, x, y, w, h, alt, id) => {
+    sl.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: id + "-frame" });
+    sl.addImage({ path: CV + p, x, y, w, h, altText: alt, objectName: id });
+  };
+  const num = (sl, n, x, y, fill, id) => {
+    sl.addShape(pres.shapes.OVAL, { x, y, w: 0.46, h: 0.46, fill: { color: fill }, line: { color: "FFFFFF", width: 2 }, objectName: id + "-dot" });
+    sl.addText(String(n), { x, y, w: 0.46, h: 0.46, fontSize: 15, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-num" });
+  };
+
+  // A. Meet Canva
+  s = S("Title only", "Formats and tools");
+  title(s, "Meet Canva: design in your browser");
+  shot(s, "home.png", 0.6, 1.4, 12.1, 2.9, "Canva home screen with search bar and design types such as Presentation, Poster and Custom size", "cv-home");
+  const cst = [["1", "Sign in free", "canva.com with a free account. Ask your school about Canva for Education."], ["2", "Pick a size", "Poster, Presentation, Infographic, or Custom size for an exact print size"], ["3", "Template or blank", "Search \u201Cscience poster\u201D or \u201Cinfographic\u201D, then make it your own"]];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.6 + i * 4.1;
+    card(s, x, 4.65, 3.85, 1.95, "cv-step" + i);
+    num(s, cst[i][0], x + 0.25, 4.85, ACC[i], "cv-step" + i);
+    txt(s, cst[i][1], { x: x + 0.9, y: 4.88, w: 2.8, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "cv-step-name" + i });
+    txt(s, cst[i][2], { x: x + 0.25, y: 5.45, w: 3.4, h: 1.05, fontSize: 14, color: C.text2, objectName: "cv-step-desc" + i });
+  }
+  s.addNotes("Live: open canva.com, click Poster or Custom size. Students can follow along on their own laptop or phone.");
+
+  // B. Editor tour
+  s = S("Title only", "Formats and tools");
+  title(s, "The Canva editor in one minute");
+  const ew = 8.6, eh = 8.6 * 946 / 1920, ex = 0.6, ey = 1.45, k = ew / 1920;
+  shot(s, "editor.png", ex, ey, ew, eh, "Canva editor with the side panel on the left, a blank page in the middle and page controls at the bottom", "cv-editor");
+  const pts = [[1, 80, 300], [2, 995, 440], [3, 815, 845], [4, 1830, 90], [5, 88, 75]];
+  pts.forEach((p, i) => num(s, p[0], ex + p[1] * k - 0.23, ey + p[2] * k - 0.23, ACC[i], "cv-pt" + i));
+  const leg = [["Side panel", "Templates, Elements, Text, Uploads"], ["Your page", "Click to edit, drag to move, corners to resize"], ["Pages", "Add a page or slide with +"], ["Present / Share", "Show it, or invite your teammates"], ["File → Download", "PDF for printing, PNG for the app"]];
+  for (let i = 0; i < 5; i++) {
+    const y = 1.45 + i * 0.98;
+    num(s, i + 1, 9.6, y + 0.05, ACC[i], "cv-leg" + i);
+    txt(s, [{ text: leg[i][0], options: { bold: true, fontSize: 16, breakLine: true } }, { text: leg[i][1], options: { color: C.text2 } }], { x: 10.2, y, w: 2.55, h: 0.9, fontSize: 13, objectName: "cv-leg-text" + i });
+  }
+  s.addNotes("Tip: work as a team in one design. Share → invite by email, everyone edits together.");
+
+  // C. Elements
+  s = S("Title only", "Formats and tools");
+  title(s, "Elements: building blocks for science visuals");
+  const pan = [["elements.png", 521, 882, "Elements", "Canva Elements panel: Shapes, Graphics, Photos, Charts, Tables, Frames"], ["shapes.png", 556, 893, "Shapes & arrows", "Canva Shapes panel: lines, basic shapes, arrows, flowchart shapes"], ["graphics.png", 495, 899, "Graphics", "Canva Graphics panel with icons and animations"]];
+  let cpx = 0.6;
+  for (let i = 0; i < 3; i++) {
+    const h = 4.2, w = h * pan[i][1] / pan[i][2];
+    shot(s, pan[i][0], cpx, 1.45, w, h, pan[i][4], "cv-pan" + i);
+    txt(s, pan[i][3], { x: cpx, y: 5.8, w: w, h: 0.35, fontSize: 14, bold: true, align: "center", objectName: "cv-pan-label" + i });
+    cpx += w + 0.3;
+  }
+  const tips = [["TbVectorBezier", "Shapes + arrows", "Diagrams, setups, flowcharts"], ["TbZoomIn", "Search graphics", "\u201Cmicroscope\u201D, \u201Cbacteria\u201D, \u201CDNA\u201D, \u201Ctelescope\u201D"], ["TbChartLine", "Charts & Tables", "Turn your data into a clear graph"], ["TbPhoto", "Uploads", "Add your sketch or lab photos"], ["TbStars", "Crown = Pro (paid)", "Pick items without the crown"]];
+  for (let i = 0; i < 5; i++) {
+    const y = 1.45 + i * 1.0;
+    await iconCircle(s, tips[i][0], 8.95, y + 0.05, 0.6, ACC[i], "cv-tip" + i);
+    txt(s, [{ text: tips[i][1], options: { bold: true, fontSize: 15, breakLine: true } }, { text: tips[i][2], options: { color: C.text2 } }], { x: 9.7, y, w: 3.05, h: 0.9, fontSize: 13, objectName: "cv-tip-text" + i });
+  }
+  s.addNotes("Demo: drag an arrow and a circle, search 'bacteria' in Graphics, upload a sketch photo. About 3 minutes.");
+
   // ======================= 15. Section: your plans =======================
   pres.addSection({ title: "Your plans" });
   s = S("Section dark", "Your plans");
@@ -338,8 +555,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
 
   // ======================= 16. Clusters =======================
   s = S("Title only", "Your plans");
-  title(s, "Your 32 plans fall into 10 families");
-  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth"], ["TbSun", "Light", "Atharv, Siddharth, Ankur"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
+  title(s, "Your 33 plans fall into 10 families");
+  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
     ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Arjun B."]];
   for (let i = 0; i < 10; i++) {
     const x = 0.6 + (i % 5) * 2.47, y = 1.5 + Math.floor(i / 5) * 2.65;

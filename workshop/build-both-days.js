@@ -111,7 +111,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // icon constellation
   const cons = [["TbMicroscope", 10.1, 1.0, 1.2], ["TbTelescope", 11.5, 1.9, 1.0], ["TbAtom", 9.6, 2.5, 0.9], ["TbDna2", 10.8, 3.3, 1.3], ["TbMathFunction", 9.5, 4.3, 1.0], ["TbDroplet", 11.6, 4.8, 0.9], ["TbSun", 10.5, 5.2, 0.8]];
   for (let i = 0; i < cons.length; i++) await iconCircle(s, cons[i][0], cons[i][1], cons[i][2], cons[i][3], ACC[i % 6], "deco" + i);
-  s.addNotes("Amogh introduces at 4:30. Thank Amogh and the LGIP team. Mention: 32 of you have already shared plans on the app, and we will use them today.");
+  s.addNotes("Amogh introduces at 4:30. Thank Amogh and the LGIP team. Mention: 37 of you have already shared plans on the app, and we will use them today.");
 
   // ======================= 2. Today's plan =======================
   s = S("Title only", "Day 1: Welcome");
@@ -132,8 +132,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
 
   // ======================= 3. What you shared =======================
   s = S("Title only", "Day 1: Welcome");
-  title(s, "You've already shared 33 plans");
-  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet", "Poster, Infographic, Diagram"];
+  title(s, "You've already shared 37 plans");
+  const formats = ["Slides, 3D model", "Not sure yet", "Not sure yet", "Infographic, Diagram, Slides, 3D model", "Not sure yet", "Slides", "Infographic, 3D model", "Poster, Diagram, 3D model", "Poster, Diagram", "Infographic, Diagram, Slides, Animation / video", "Animation / video", "Poster", "Infographic, Slides, 3D model", "3D model", "Diagram, Slides, Animation / video", "Diagram, Slides, Animation / video", "Not sure yet", "3D model", "Poster, Infographic, Diagram", "Not sure yet", "3D model", "Animation / video, Not sure yet", "Not sure yet", "Not sure yet", "Animation / video, 3D model", "Poster, Infographic, Animation / video", "Poster", "Poster, 3D model", "Poster, Diagram", "Poster, Infographic, 3D model", "Not sure yet", "Not sure yet", "Poster, Infographic, Diagram", "Poster, Infographic, Slides, Not sure yet", "Poster, Comic", "Poster", "3D model"];
   const cnt = {};
   formats.forEach(f => f.split(", ").forEach(x => cnt[x] = (cnt[x] || 0) + 1));
   const order = Object.keys(cnt).sort((a, b) => cnt[a] - cnt[b]);
@@ -151,7 +151,70 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 50,
     objectName: "formats-chart",
   });
-  s.addNotes("Counts come straight from the app. 3D models are the favourite. Nobody picked comics, which is worth a thought for younger visitors.");
+  s.addNotes("Counts come straight from the app. 3D models are the favourite. Only one person picked a comic, which is worth a thought for younger visitors.");
+
+  // ======================= 3b. Everyone's projects =======================
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "Who's working on what");
+  const grpC = [C.accent1, C.accent4, C.accent2, C.accent3, C.accent5];
+  const grpN = ["Microbes + dye clean-up", "Telescope + light", "River water + glacier ice", "Maths, computing, city planning", "Biology lab, chemistry, devices"];
+  const roster = [
+    [0, "Kalapi Karandikar", "The Last Carbon: LDPE-eating microbes in Winogradsky columns"],
+    [0, "Mithun Prabhu", "The Last Carbon: LDPE-eating microbes in Winogradsky columns"],
+    [0, "Arshika Sinha", "LDPE-degrading microbes in a Winogradsky column"],
+    [0, "Chinmayee Alhat", "The Last Carbon: LDPE-degrading microbes in an ecosystem"],
+    [0, "Anay Sharma", "Dye degradation by photocatalysis"],
+    [0, "Aadit Mehta", "Photocatalytic degradation of dyes"],
+    [1, "Arnav Shah", "Automate a telescope to observe occultations"],
+    [1, "Aayush Jha", "Observing Beyond: precision tracking by automated telescope"],
+    [1, "Ishaan Puranik", "Tracking precisely with our automated telescope mount"],
+    [1, "Reyansh Thirivikram", "Occultations: importance of observations"],
+    [1, "Aarya Kuwar", "Hide and seek of the celestial bodies: occultations"],
+    [1, "Atharv Madhav", "Various properties of light"],
+    [1, "Siddharth Sheth", "Spectrums and refraction in prisms and other light sources"],
+    [1, "Ankur Peshwa", "Visualising light"],
+    [1, "Shiven Vishnu Lamba", "Identifying spectrums"],
+    [2, "Sarthak Akude", "Analysis of river water across 3 months"],
+    [2, "Arjun Abhay Ghanekar", "River water profiling for the Mula-Mutha"],
+    [2, "Aaradhya Kapase", "Evaluating Mutha River pollution"],
+    [2, "Paarth Natu", "Aquatic ecotoxicology"],
+    [2, "Unma Kaushik", "Effects of internal debris in glacial melt"],
+    [2, "Kanishk Gupta", "Solar irradiance on ice with evenly spread debris"],
+    [3, "Ira Swar", "Minimax urban planning: equitable facility location"],
+    [3, "Pratyush B.", "Equitable urban utility location via network analysis"],
+    [3, "Sharanya N", "Graph theory"],
+    [3, "Tejas Deepak Krishna", "Ternary tic-tac-toe algorithm"],
+    [3, "Abhiram Nivarthy", "Conditional probability and the binomial distribution"],
+    [3, "Riya Trivedi", "Number theory and prime numbers"],
+    [3, "Vedant B", "Emergence in computational models"],
+    [3, "Zohair Laxmidhar", "A passive memory system for AI agents"],
+    [4, "Hanika Girish Patil", "The basic processes in a biology lab"],
+    [4, "Kavya Sahu", "The life of a plasmid"],
+    [4, "Aditya", "Mitochondria count in normal vs drug-treated cells"],
+    [4, "Nandini Gapchup", "Normal vs drug-treated mitochondria"],
+    [4, "Sharadha T", "Metal-organic frameworks with \u03B3-cyclodextrins"],
+    [4, "Soham Penurkar", "Synthesis of \u03B1-benzoin oxime"],
+    [4, "Deeptangshu Poddar", "How to detect copper and molybdenum traces"],
+    [4, "Arjun Bhatavadekar", "Auto plant watering system"],
+  ];
+  // legend
+  let lx = 0.6;
+  for (let g = 0; g < 5; g++) {
+    s.addShape(pres.shapes.OVAL, { x: lx, y: 1.32, w: 0.16, h: 0.16, fill: { color: grpC[g] }, line: { type: "none" }, objectName: "leg-dot" + g });
+    const lw = 0.25 + grpN[g].length * 0.068;
+    txt(s, grpN[g], { x: lx + 0.22, y: 1.25, w: lw, h: 0.3, fontSize: 11, color: C.text2, objectName: "leg" + g });
+    lx += lw + 0.35;
+  }
+  const perCol = Math.ceil(roster.length / 2), rh = 0.27;
+  roster.forEach((r, i) => {
+    const col = Math.floor(i / perCol), row = i % perCol;
+    const x = 0.6 + col * 6.2, y = 1.72 + row * rh;
+    if (row % 2 === 0) s.addShape(pres.shapes.RECTANGLE, { x, y, w: 5.95, h: rh, fill: { color: C.background2 }, line: { type: "none" }, objectName: "ros-bg" + i });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.08, y: y + 0.065, w: 0.14, h: 0.14, fill: { color: grpC[r[0]] }, line: { type: "none" }, objectName: "ros-dot" + i });
+    txt(s, r[1], { x: x + 0.3, y, w: 1.75, h: rh, fontSize: 10, bold: true, valign: "middle", objectName: "ros-name" + i });
+    txt(s, r[2], { x: x + 2.05, y, w: 3.85, h: rh, fontSize: 10, color: C.text2, valign: "middle", objectName: "ros-title" + i });
+  });
+  s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as tomorrow's team rooms). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
 
   // ======================= 16b. Where plans are =======================
   s = S("Title only", "Day 1: Welcome");
