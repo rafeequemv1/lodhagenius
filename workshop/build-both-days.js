@@ -479,7 +479,10 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       txt(s, [{ text: o.guide[i][0], options: { bold: true, fontSize: 15, breakLine: true } }, { text: o.guide[i][1], options: { color: C.text2 } }], { x: 6.75, y: y - 0.05, w: 6.0, h: 0.8, fontSize: 12.5, objectName: o.id + "-g" + i });
     }
     card(s, 6.0, 6.0, 6.75, 0.75, o.id + "-best", C.background2);
-    txt(s, [{ text: "Best for: ", options: { bold: true, color: C.accent2 } }, { text: o.best }], { x: 6.2, y: 6.03, w: 6.4, h: 0.7, fontSize: 12.5, valign: "middle", objectName: o.id + "-besttext" });
+    const bestRuns = [{ text: "Best for: ", options: { bold: true, color: C.accent2 } }];
+    o.best.forEach((b, j) => { bestRuns.push({ text: b[0], options: { bold: true } }); bestRuns.push({ text: " (" + b[1] + ")" + (j < o.best.length - 1 ? ", " : ""), options: { color: C.text2 } }); });
+    if (o.also && o.also.length) { bestRuns.push({ text: "   Also: ", options: { bold: true, color: C.accent4 } }); bestRuns.push({ text: o.also.join(", "), options: { color: C.text2 } }); }
+    txt(s, bestRuns, { x: 6.15, y: 6.03, w: 6.5, h: 0.7, fontSize: o.best.length > 8 ? 9 : 10, valign: "middle", objectName: o.id + "-besttext" });
     s.addNotes(o.notes);
   }
 
@@ -491,7 +494,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["Two pictures, same size, same angle", "Only one thing should change between them. Label the change right on the picture."],
       ["A number under each side", "\u201C26 particles \u2192 9 particles\u201D, \u201Cblue \u2192 clear in 2 hours\u201D"],
       ["One line: how you did it, and why it matters", "Keep the method small; the comparison is the star."]],
-    best: "Nandini, Aditya (mitochondria) \u00B7 Anay, Aadit (dye) \u00B7 Unma, Kanishk (debris vs clean ice) \u00B7 river sites",
+    best: [["Anay", "dye clean-up"], ["Aadit", "dye clean-up"], ["Unma", "glacier debris"], ["Kanishk", "sunlight on debris ice"], ["Nandini", "mitochondria and drug"], ["Aditya", "mitochondria count"]], also: [],
     notes: "Use when your result is a difference between two conditions. Same scale on both sides is the rule people break most often.",
   });
 
@@ -503,7 +506,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["3\u20136 numbered steps, one picture each", "Same style in every box, like a comic strip. Arrows show the order."],
       ["Make the step that matters stand out", "Colour or enlarge the moment something changed."],
       ["End on the result, then one takeaway", "The last box is the biggest: what you found."]],
-    best: "LDPE columns (weeks) \u00B7 Soham, Deeptangshu (synthesis) \u00B7 Kavya (life of a plasmid) \u00B7 telescope automation \u00B7 Arjun B. (watering system)",
+    best: [["Kalapi", "LDPE microbes"], ["Mithun", "LDPE microbes"], ["Arshika", "LDPE microbes"], ["Chinmayee", "LDPE microbes"], ["Soham", "benzoin oxime synthesis"], ["Deeptangshu", "Cu/Mo detection"], ["Kavya", "life of a plasmid"], ["Hanika", "biology lab basics"]], also: ["Anay", "Aadit", "Reyansh", "Aarya", "Arjun B."],
     notes: "Use when your project is a process or happens over time. The snake shape (left to right, then back) fits more steps on a tall poster.",
   });
 
@@ -515,7 +518,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["One big picture in the centre", "Your device, molecule, cell or map: about 40% of the poster."],
       ["4\u20136 call-outs with lines to the exact part", "Read clockwise from top-left. Lines never cross. Few words each."],
       ["Takeaway at the bottom", "What the whole thing does, in one sentence."]],
-    best: "Telescope mount (Arnav, Aayush, Ishaan) \u00B7 Sharadha (MOF) \u00B7 river map with sampling sites \u00B7 Zohair (AI memory) \u00B7 Shiven (spectroscope)",
+    best: [["Arnav", "telescope automation"], ["Aayush", "telescope tracking"], ["Ishaan", "telescope mount"], ["Sharadha", "γ-cyclodextrin MOF"], ["Ira", "facility location"], ["Pratyush", "Dijkstra, city utilities"], ["Abhiram", "probability"], ["Riya", "prime numbers"], ["Sharanya", "graph theory"], ["Tejas", "ternary tic-tac-toe"], ["Vedant", "emergence"], ["Zohair", "AI memory"], ["Arjun B.", "auto plant watering"]], also: ["Atharv", "Siddharth", "Ankur", "Shiven", "Sarthak", "Arjun G.", "Paarth", "Aaradhya"],
     notes: "Use when one object or system is the story and its parts need explaining. Call-outs replace a long text panel.",
   });
 
@@ -527,7 +530,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["The model: sturdy, at eye level", "Small flags on the parts people should notice."],
       ["A QR code", "Links to your video, data or full poster for people who want more."],
       ["One thing to touch or try", "\u201CTurn the knob to move the asteroid\u201D, \u201CShine the torch on the prism\u201D"]],
-    best: "12 of you chose a 3D model: Ira, Sharadha, Kalapi, Arshika, Chinmayee, Atharv, Siddharth, Reyansh, Ishaan, Aarya, Deeptangshu, Zohair",
+    best: [["Reyansh", "occultations"], ["Aarya", "occultations"], ["Atharv", "properties of light"], ["Siddharth", "prisms and refraction"], ["Ankur", "visualising light"]], also: ["Kalapi", "Mithun", "Arshika", "Chinmayee", "Arnav", "Aayush", "Ishaan", "Sharadha", "Soham", "Deeptangshu", "Ira"],
     notes: "A model needs a label, not a poster. The card does the poster's job in a few lines; the QR code holds the rest.",
   });
 
@@ -538,7 +541,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["The same small chart for every site or condition", "Same size, same scale, same order. Only the data changes."],
       ["One shared key, and highlight the winner", "Colour the best (or worst) one; keep the rest grey."],
       ["Takeaway: what the pattern means", "\u201CPollution doubles below the city.\u201D"]],
-    best: "River teams: Sarthak, Aaradhya, Arjun G., Paarth (sites \u00D7 tests) \u00B7 LDPE teams (light, pH, sulfur, C:S, 3 jars each) \u00B7 Unma, Kanishk (debris thickness)",
+    best: [["Sarthak", "river water, 3 months"], ["Arjun G.", "Mula-Mutha profiling"], ["Paarth", "aquatic ecotoxicology"], ["Aaradhya", "Mutha pollution"]], also: ["Kalapi", "Mithun", "Arshika", "Chinmayee"],
     notes: "Use when you compare more than two conditions. Repeating one small chart beats one big complicated chart.",
   });
 
@@ -551,7 +554,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["4\u20136 panels: setup, problem, try, surprise", "Speech bubbles of 10 words or fewer."],
       ["One caption line under each panel", "For an animation, this line becomes your voice-over."],
       ["The last panel is the takeaway", "It is also the last frame of your video."]],
-    best: "Shiven (spectroscope comic) \u00B7 animation storyboards: Mithun, Hanika, Unma, Kanishk, Sharanya, Zohair, Sarthak",
+    best: [["Shiven", "spectroscope comic"]], also: ["Unma", "Kanishk", "Kavya", "Hanika", "Sharanya", "Zohair"],
     notes: "Every animation should start as a storyboard on paper. Six panels = about 30 seconds of video.",
   });
 
