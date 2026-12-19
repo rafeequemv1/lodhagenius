@@ -23,7 +23,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-  pres.title = "Illustrating your Science – Day 1 and Day 2";
+  pres.title = "Illustrating your Science – Day 1";
   pres.author = "Rafeeque Mavoor";
   const C = pres.SchemeColor;
   const ACC = [C.accent1, C.accent2, C.accent3, C.accent4, C.accent5, C.accent6];
@@ -117,8 +117,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s = S("Title only", "Day 1: Welcome");
   title(s, "Today's plan");
   const agenda = [
-    ["What you shared", "TbChartInfographic"], ["The 5-second test", "TbHourglass"], ["Five principles", "TbBulb"], ["Formats, tools, Canva", "TbPalette"],
-    ["Your plans: feedback", "TbMessageCircle"], ["Sketch sprint", "TbPencil"], ["Before tomorrow", "TbCalendar"],
+    ["What you shared", "TbChartInfographic"], ["5-second test + great examples", "TbHourglass"], ["Five principles + everyday examples", "TbBulb"], ["Formats, layouts, tools", "TbPalette"],
+    ["MolDraw + Canva", "TbAtom"], ["Your plans: feedback", "TbMessageCircle"], ["Sketch sprint", "TbPencil"], ["Road to 28 Feb", "TbCalendar"],
   ];
   for (let i = 0; i < agenda.length; i++) {
     const col = i % 4, row = Math.floor(i / 4);
@@ -126,7 +126,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     card(s, x, y, 2.85, 2.25, "agenda-card" + i);
     await iconCircle(s, agenda[i][1], x + 0.3, y + 0.3, 0.75, ACC[i % 6], "agenda" + i);
     txt(s, String(i + 1), { x: x + 1.85, y: y + 0.3, w: 0.7, h: 0.75, fontSize: 32, bold: true, color: C.text2, align: "right", valign: "middle", fontFace: THEME.headFontFace, objectName: "agenda-num" + i });
-    txt(s, agenda[i][0], { x: x + 0.3, y: y + 1.3, w: 2.35, h: 0.8, fontSize: 20, bold: true, fontFace: THEME.headFontFace, objectName: "agenda-label" + i });
+    txt(s, agenda[i][0], { x: x + 0.3, y: y + 1.2, w: 2.35, h: 0.9, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "agenda-label" + i });
   }
   s.addNotes("Two hours, with a 2-3 minute break after the first hour (around 5:30, Amogh's suggestion). Most of the second hour is about YOUR plans. Timing for you: 4:35 what you shared, 4:45 5-second test, 4:55 principles, 5:30 break, 5:33 formats/tools/Canva, 5:50 feedback, 6:10 sketch sprint, 6:30 end.");
 
@@ -215,7 +215,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     txt(s, r[1], { x: x + 0.62, y, w: 1.7, h: rh, fontSize: 10, bold: true, valign: "middle", objectName: "ros-name" + i });
     txt(s, r[2], { x: x + 2.32, y, w: 3.6, h: rh, fontSize: 10, color: C.text2, valign: "middle", objectName: "ros-title" + i });
   });
-  s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as tomorrow's team rooms). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
+  s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as the project families). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
 
   // ======================= 5b. Sketch collage =======================
   s = S("Title only", "Day 1: Welcome");
@@ -479,6 +479,126 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Bonus (not a principle): let them touch it. Ira, Ankur, Riya, Tejas and Vedant all want interactive pieces. Show the rule, then let visitors discover the surprise.");
 
+  pres.addSection({ title: "Day 1: Everyday examples" });
+  {
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  // ======================= 5b. Imaginary example project =======================
+  s = S("Title only", "Day 1: Everyday examples");
+  title(s, "Example 1: the cold water bottle");
+  txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: "ex-tag" });
+  // poster frame
+  const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
+  s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "ex-frame" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "ex-title-bg" });
+  s.addText("Which bottle keeps your water cold till lunch?", { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "ex-title" });
+  // main picture: three bottles with temperatures
+  const bottles = [["Steel", "B0BEC5", "14 \u00B0C", "2E7D9A"], ["Plastic", "BFE3F2", "26 \u00B0C", C.accent1], ["Plastic in a wet cloth", "C8B79A", "19 \u00B0C", C.accent3]];
+  for (let i = 0; i < 3; i++) {
+    const bx = px0 + 1.0 + i * 2.15, by = py0 + 1.05;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.22, y: by, w: 0.36, h: 0.22, rectRadius: 0.04, fill: { color: HEX.dk2 }, line: { type: "none" }, objectName: "cap" + i });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by + 0.2, w: 0.8, h: 1.6, rectRadius: 0.16, fill: { color: bottles[i][1] }, line: { color: HEX.dk2, width: 1 }, objectName: "bottle" + i });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, rectRadius: 0.2, fill: { color: bottles[i][3] }, line: { type: "none" }, objectName: "temp-bg" + i });
+    s.addText(bottles[i][2], { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "temp" + i });
+    txt(s, bottles[i][0], { x: bx - 0.3, y: by + 1.88, w: 1.6, h: 0.5, fontSize: 11, align: "center", color: C.text2, objectName: "bottle-label" + i });
+  }
+  txt(s, "at 1 pm, all filled with 8 \u00B0C water at 8 am", { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: "ex-caption" });
+  const exp = [["Why?", "Warm water at lunch, so we drink less"], ["How?", "3 bottles, same cold water, checked every 2 hours"], ["Found", "Steel stayed coldest, 12 \u00B0C cooler than plastic"]];
+  for (let i = 0; i < 3; i++) {
+    const x = px0 + 0.25 + i * 2.33;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "ex-panel" + i });
+    s.addText([{ text: exp[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: exp[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "ex-panel-text" + i });
+  }
+  // callouts on the right
+  const co = [["1", "Hook", "A question anyone has asked themselves"], ["2", "Main picture", "The three bottles, seen in one glance"], ["3", "Show the change", "Numbers on the picture, not in a table"], ["4", "Why \u00B7 How \u00B7 Found", "Three short panels, one line each"]];
+  for (let i = 0; i < 4; i++) {
+    const y = 1.7 + i * 1.3;
+    card(s, 8.3, y, 4.4, 1.15, "co-card" + i);
+    s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "co-dot" + i });
+    s.addText(co[i][0], { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "co-n" + i });
+    txt(s, [{ text: co[i][1], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: co[i][2], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: "co" + i });
+  }
+  s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project? About 3 minutes.");
+
+  // ======================= 5b2/5b3. Two more example projects =======================
+  async function exampleSlide(o) {
+    s = S("Title only", "Day 1: Everyday examples");
+    title(s, o.title);
+    txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: o.id + "-tag" });
+    const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
+    s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: o.id + "-frame" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: o.id + "-title-bg" });
+    s.addText(o.hook, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: o.id + "-hook" });
+    await o.draw(px0, py0);
+    txt(s, o.caption, { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: o.id + "-caption" });
+    for (let i = 0; i < 3; i++) {
+      const x = px0 + 0.25 + i * 2.33;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: o.id + "-panel" + i });
+      s.addText([{ text: o.panels[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: o.panels[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-ptext" + i });
+    }
+    for (let i = 0; i < 4; i++) {
+      const y = 1.7 + i * 1.3;
+      card(s, 8.3, y, 4.4, 1.15, o.id + "-co" + i);
+      s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: o.id + "-codot" + i });
+      s.addText(String(i + 1), { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-con" + i });
+      txt(s, [{ text: o.callouts[i][0], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: o.callouts[i][1], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: o.id + "-cotext" + i });
+    }
+    s.addNotes(o.notes);
+  }
+
+  // Example 2: banana + apple
+  await exampleSlide({
+    id: "ban", title: "Example 2: the banana and the apple",
+    hook: "Does an apple make your banana go brown faster?",
+    caption: "two paper bags on the kitchen shelf, photographed every morning",
+    panels: [["Why?", "Fruit at home goes bad before we eat it"], ["How?", "2 bags, same bananas, one with an apple, 6 days"], ["Found", "With the apple: brown in 3 days, not 6"]],
+    callouts: [["Everyday mystery", "Everyone has seen a banana go brown"], ["Side by side", "Same days, two rows: the difference jumps out"], ["Time as a strip", "Day 1 \u00B7 Day 3 \u00B7 Day 6, not a long table"], ["One line of science", "Apples give off ethylene, a ripening gas"]],
+    notes: "Imaginary project with made-up numbers. The science is real: ripe apples release ethylene, a plant hormone that speeds up ripening. Point out that the 'why it happens' is one line, placed after the picture has made people curious. About 2–3 minutes.",
+    draw: async (px0, py0) => {
+      const rows = [["Banana alone", ["F4D03F", "F4D03F", "8D6E3F"], false], ["Banana + apple", ["F4D03F", "8D6E3F", "5D4037"], true]];
+      const days = ["Day 1", "Day 3", "Day 6"];
+      for (let d = 0; d < 3; d++) txt(s, days[d], { x: px0 + 2.55 + d * 1.6, y: py0 + 0.95, w: 1.3, h: 0.3, fontSize: 12, bold: true, align: "center", color: C.text2, objectName: "ban-day" + d });
+      for (let r = 0; r < 2; r++) {
+        const y = py0 + 1.35 + r * 1.0;
+        txt(s, rows[r][0], { x: px0 + 0.35, y: y + 0.2, w: 1.5, h: 0.5, fontSize: 13, bold: true, objectName: "ban-row" + r });
+        if (rows[r][2]) s.addShape(pres.shapes.OVAL, { x: px0 + 1.85, y: y + 0.18, w: 0.5, h: 0.5, fill: { color: "D32F2F" }, line: { type: "none" }, objectName: "apple" });
+        for (let d = 0; d < 3; d++) s.addShape(pres.shapes.MOON, { x: px0 + 3.0 + d * 1.6, y: y - 0.05, w: 0.4, h: 0.95, rotate: 90, fill: { color: rows[r][1][d] }, line: { color: "6D5A2A", width: 0.75 }, objectName: "banana" + r + d });
+      }
+    },
+  });
+
+  // Example 3: route to school
+  await exampleSlide({
+    id: "rt", title: "Example 3: the way to school",
+    hook: "Is the shortcut to school really shorter?",
+    caption: "each route timed with a phone stopwatch, 5 mornings each",
+    panels: [["Why?", "Late for assembly twice a week"], ["How?", "3 routes, 5 mornings each, average time"], ["Found", "Shortcut saves 6 minutes: 30 minutes a week"]],
+    callouts: [["Map as the picture", "Home, school and the three routes"], ["One colour for the winner", "Grey out the others"], ["Numbers on the map", "Minutes sit on each route"], ["So what?", "6 minutes a day = 30 minutes a week"]],
+    notes: "Imaginary project with made-up numbers, for the maths, computing and city-planning teams: a route map is a graph, the routes are edges, and the time is the weight. The same idea as shortest-path and facility-location projects. About 2–3 minutes.",
+    draw: async (px0, py0) => {
+      const hx = px0 + 1.0, sx = px0 + 6.0, my = py0 + 2.1;
+      const grey = "B8B6C6", win = C.accent2;
+      // main road: straight
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: sx - hx - 0.35, h: 0, line: { color: grey, width: 4 }, objectName: "rt-main" });
+      // market lane: up and over
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m1" });
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: sx - hx, h: 0, line: { color: grey, width: 4 }, objectName: "rt-m2" });
+      s.addShape(pres.shapes.LINE, { x: sx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m3" });
+      // shortcut: diagonal dip, highlighted
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: (sx - hx) / 2, h: 0.75, line: { color: win, width: 6 }, objectName: "rt-s1" });
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35 + (sx - hx) / 2, y: my + 0.3, w: (sx - hx) / 2 - 0.35 + 0.35, h: 0.75, flipV: true, line: { color: win, width: 6 }, objectName: "rt-s2" });
+      const node = (x, lab, col, id) => {
+        s.addShape(pres.shapes.OVAL, { x, y: my, w: 0.7, h: 0.6, fill: { color: col }, line: { type: "none" }, objectName: id });
+        s.addText(lab, { x: x - 0.2, y: my, w: 1.1, h: 0.6, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" });
+      };
+      node(hx, "Home", C.text1, "rt-home"); node(sx, "School", C.text1, "rt-school");
+      const pill = (x, y, t, col, id) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.9, h: 0.38, rectRadius: 0.19, fill: { color: col }, line: { type: "none" }, objectName: id }); s.addText(t, { x, y, w: 1.9, h: 0.38, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" }); };
+      pill(px0 + 2.75, py0 + 0.96, "Market lane \u00B7 22 min", "8F8DA0", "rt-p1");
+      pill(px0 + 2.75, my + 0.11, "Main road \u00B7 18 min", "8F8DA0", "rt-p2");
+      pill(px0 + 2.75, my + 0.85, "Shortcut \u00B7 12 min", win, "rt-p3");
+    },
+  });
+
+  }
   // ======================= 11. Section: break =======================
   pres.addSection({ title: "Day 1: Break" });
   s = S("Section dark", "Day 1: Break");
@@ -652,7 +772,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // ======================= 14. Tools =======================
   s = S("Title only", "Day 1: Formats and tools");
   title(s, "Free tools to get you started");
-  const tools = [["TbBrush", "Canva: our main tool", "Posters, infographics, slides and short animations. Day 1 and Day 2 work happens here."], ["TbLayoutBoard", "posterscientist.com", "Science poster layouts to start from"], ["TbDna2", "Science icons: sciicons.com", "Science icons and illustrations to drop into Canva. Also Bioicons, BioRender (free plan)"],
+  const tools = [["TbBrush", "Canva: our main tool", "Posters, infographics, slides and short animations. Your poster work happens here."], ["TbLayoutBoard", "posterscientist.com", "Science poster layouts to start from"], ["TbDna2", "Science icons: sciicons.com", "Science icons and illustrations to drop into Canva. Also Bioicons, BioRender (free plan)"],
     ["TbAtom", "Molecules & structures", "MolDraw (moldraw.com)"], ["TbCube", "3D models & renders", "Blender for 3D. Tinkercad for quick shapes"], ["TbPencil", "Sketch first, then maths and graphs", "Paper and a phone photo. Desmos, GeoGebra, p5.js for maths"]];
   for (let i = 0; i < 6; i++) {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
@@ -662,6 +782,72 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Abhiram asked for new tools. Sharanya: graph paths can be animated in p5.js or GeoGebra. Ankur: PhET-style sims can be built in p5.js.");
 
+  {
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  // ======================= 10. Beyond posters =======================
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Beyond posters: models, videos, interactives");
+  const bp = [["TbCube", "3D models", ["Make it touchable and sturdy", "Label the parts people should notice", "Put a small poster next to it"], "MOF lattice, telescope mount, jars, occultation model"],
+    ["TbMovie", "Animation / video", ["About 30 seconds, one idea", "Works without sound: use captions", "Loop it on a tablet or laptop"], "LDPE weeks, plasmid journey, glacier time-lapse"],
+    ["TbHandClick", "Interactive", ["Show the rule first", "Let people discover the surprise", "Test it on a younger sibling"], "Tic-tac-toe, city planner, primes, light demo"]];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.6 + i * 4.15;
+    card(s, x, 1.5, 3.9, 4.9, "bp-card" + i);
+    await iconCircle(s, bp[i][0], x + 0.3, 1.8, 0.9, ACC[i + 3], "bp" + i);
+    txt(s, bp[i][1], { x: x + 0.3, y: 2.9, w: 3.3, h: 0.5, fontSize: 22, bold: true, fontFace: THEME.headFontFace, objectName: "bp-name" + i });
+    txt(s, bp[i][2].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 2 } })), { x: x + 0.3, y: 3.5, w: 3.3, h: 1.9, fontSize: 15, paraSpaceAfter: 6, objectName: "bp-tips" + i });
+    txt(s, "e.g. " + bp[i][3], { x: x + 0.3, y: 5.5, w: 3.3, h: 0.7, fontSize: 12, italic: true, color: C.text2, objectName: "bp-eg" + i });
+  }
+  s.addNotes("11 of you picked 3D models, 7 animation. Most will combine a model or demo with a small poster.");
+
+  }
+  {
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  // ======================= 5c. Meet MolDraw =======================
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Drawing molecules: MolDraw");
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, fill: { color: C.background1 }, line: { color: "D0CFDA", width: 1 }, objectName: "md-frame" });
+  s.addImage({ path: CH + "moldraw.png", x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, altText: "MolDraw editor with a 2D structure and its 3D model", objectName: "md-shot" });
+  txt(s, "moldraw.com \u00B7 free, in the browser", { x: 0.6, y: 5.4, w: 8.2, h: 0.35, fontSize: 13, color: C.text2, objectName: "md-url" });
+  const mds = [["TbSearch", "Search or draw", "Type a name or draw bonds"], ["TbCube", "Check it in 3D", "See the real shape"], ["TbDownload", "Download PNG or SVG", "Transparent background"], ["TbLayoutBoard", "Place it in Canva", "Add a name and an everyday label"]];
+  for (let i = 0; i < 4; i++) {
+    const y = 1.5 + i * 1.3;
+    card(s, 9.1, y, 3.6, 1.15, "mds-card" + i);
+    await iconCircle(s, mds[i][0], 9.25, y + 0.2, 0.75, ACC[i + 1], "mds" + i);
+    txt(s, [{ text: mds[i][1], options: { bold: true, breakLine: true, fontSize: 15 } }, { text: mds[i][2], options: { color: C.text2, fontSize: 12 } }], { x: 10.15, y: y + 0.12, w: 2.45, h: 0.9, valign: "middle", objectName: "mds" + i });
+  }
+  s.addNotes("Only some teams need this (next slide). Show a quick demo: search a molecule, look at 3D, download PNG, drop it into Canva. Keep this and the next slide to about 5 minutes.");
+
+  // ======================= 5d. Who draws molecules =======================
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Who draws molecules in MolDraw?");
+  const grp = [
+    ["MUST USE: the chemistry is the story", C.accent1, [
+      ["Soham Penurkar + Deeptangshu Poddar", "same project, \u201Ccupron\u201D", "Benzoin + hydroxylamine \u2192 \u03B1-benzoin oxime reaction scheme, then the oxime binding Cu\u00B2\u207A (the detection step). Check the name on the poster: \u03B1-benzoin oxime."],
+      ["Anay Sharma + Aadit Mehta", "dye photocatalysis", "The dye molecule going to CO\u2082 + H\u2082O on TiO\u2082 under light. For \u201Celectron bombardment\u201D: a MolDraw structure next to a Canva TiO\u2082 particle. Which dye? (methylene blue is the usual choice)"],
+      ["Sharadha T", "\u03B3-cyclodextrin MOF", "\u03B3-Cyclodextrin ring (8 glucose units) and the metal nodes (Co, Ni, Cu, Zn). The MOF template library in MolDraw helps with \u201Cbuilding in 3D\u201D."]]],
+    ["USEFUL: one structure makes the poster stronger", C.accent2, [
+      ["Nandini Gapchup (+ Aditya)", "same project", "Antimycin A, the drug used (20 \u00B5M, 1 hour), with a note that it blocks complex III."],
+      ["Kalapi, Mithun, Arshika, Chinmayee", "LDPE / Winogradsky", "LDPE repeat unit \u2013(CH\u2082\u2013CH\u2082)\u2099\u2013 and the oxidised chain with C=O groups: what \u201Cmicrobes breaking the plastic\u201D looks like chemically."],
+      ["Aaradhya Kapase", "river water", "Optional: only if you show the hardness titration (EDTA)."]]],
+  ];
+  let gy = 1.3;
+  for (let g = 0; g < 2; g++) {
+    txt(s, grp[g][0], { x: 0.6, y: gy, w: 12.1, h: 0.32, fontSize: 13, bold: true, color: grp[g][1], objectName: "grp" + g });
+    gy += 0.38;
+    for (let r = 0; r < 3; r++) {
+      const row = grp[g][2][r], h = 0.68;
+      card(s, 0.6, gy, 12.1, h, "who-card" + g + r, g === 0 ? C.background2 : C.background1);
+      s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: gy, w: 0.08, h, fill: { color: grp[g][1] }, line: { type: "none" }, objectName: "who-bar" + g + r });
+      txt(s, [{ text: row[0], options: { bold: true, breakLine: true, fontSize: 13 } }, { text: row[1], options: { color: C.text2, fontSize: 11, italic: true } }], { x: 0.85, y: gy + 0.06, w: 3.4, h: h - 0.12, valign: "middle", objectName: "who-name" + g + r });
+      txt(s, row[2], { x: 4.35, y: gy + 0.06, w: 8.2, h: h - 0.12, fontSize: 12, valign: "middle", objectName: "who-what" + g + r });
+      gy += h + 0.08;
+    }
+    gy += 0.12;
+  }
+  s.addNotes("Everyone else does not need structures; Canva shapes and icons are enough. Ask Anay and Aadit which dye they use.");
+
+  }
   // ======================= 14b. Canva intro =======================
   const CV = "/tmp/claude-0/s/584542121378/scratchpad/canva/";
   const shot = (sl, p, x, y, w, h, alt, id) => {
@@ -728,6 +914,39 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s.addText("Ten project families, and one idea to try for each", { placeholder: "body" });
   await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent2, "clinic");
 
+  {
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  // ======================= 5. Before / after =======================
+  s = S("Title only", "Day 1: Your plans");
+  title(s, "From a summary to a poster plan");
+  // before
+  txt(s, "BEFORE", { x: 0.6, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent1, objectName: "before-label" });
+  card(s, 0.6, 1.9, 5.6, 4.7, "before-card");
+  txt(s, [
+    { text: "The Last Carbon: Biostimulation of LDPE-Degrading Microbes in Modified Winogradsky Columns", options: { bold: true, breakLine: true } },
+    { text: "We're building mini layered mud ecosystems in clear plastic bottles, called Winogradsky columns, using soil, water, and a couple of simple nutrients. Different kinds of microbes naturally settle into colorful layers from top to bottom depending on how much light and oxygen they like. Inside each bottle, we place strips of everyday LDPE plastic…", options: { color: C.text2 } },
+  ], { x: 0.9, y: 2.15, w: 5.0, h: 4.2, fontSize: 14, paraSpaceAfter: 8, objectName: "before-text" });
+  s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: 6.35, y: 3.85, w: 0.6, h: 0.6, altText: "arrow", objectName: "ba-arrow" });
+  // after: wireframe poster
+  txt(s, "AFTER", { x: 7.1, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent2, objectName: "after-label" });
+  const ax = 7.1, ay = 1.9;
+  s.addShape(pres.shapes.RECTANGLE, { x: ax, y: ay, w: 5.6, h: 4.7, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "after-frame" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "after-title-bg" });
+  s.addText("Can mud in a bottle eat our plastic bags?", { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "after-title" });
+  // hero jar
+  const jx = ax + 2.2, jy = ay + 1.0;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: jx, y: jy, w: 1.2, h: 2.2, rectRadius: 0.18, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "jar" });
+  ["CFE8F7", "A6D785", "7CB342", "C2185B", "8E5A9B", "3E3A2E"].forEach((b, i) => s.addShape(pres.shapes.RECTANGLE, { x: jx + 0.09, y: jy + 0.22 + i * 0.31, w: 1.02, h: 0.31, fill: { color: b }, line: { type: "none" }, objectName: "jar-band" + i }));
+  txt(s, "Main picture: the real jar", { x: ax + 0.3, y: ay + 1.9, w: 1.8, h: 0.6, fontSize: 12, italic: true, color: C.text2, objectName: "hero-note" });
+  const pn = [["Why?", "Plastic bags last for centuries"], ["How?", "One change per jar, 3 jars each"], ["Found", "Which jar ate the most plastic"]];
+  for (let i = 0; i < 3; i++) {
+    const x = ax + 0.25 + i * 1.72;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ay + 3.4, w: 1.6, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "after-panel" + i });
+    s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: pn[i][1], options: { fontSize: 11 } }], { x: x + 0.08, y: ay + 3.45, w: 1.44, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "after-panel-text" + i });
+  }
+  s.addNotes("Do this live on screen in Canva or Slides: 1) find the main picture, 2) rewrite the title as a question, 3) split the rest into Why / How / What we found. About 12 minutes. Kalapi's summary used with her plan from the app.");
+
+  }
   // ======================= 16b. Where plans are =======================
   const TOPIC = {"Kalapi": "plastic-eating microbes", "Mithun": "plastic-eating microbes", "Arshika": "plastic-eating microbes", "Chinmayee": "plastic-eating microbes", "Anay": "dye clean-up with light", "Aadit": "dye clean-up with light", "Arnav": "telescope automation", "Aayush": "telescope star tracking", "Ishaan": "telescope mount", "Reyansh": "occultations", "Aarya": "occultations", "Atharv": "properties of light", "Siddharth": "prisms and spectra", "Ankur": "visualising light", "Shiven": "identifying spectra", "Sarthak": "river water, 3 months", "Arjun G.": "Mula-Mutha profiling", "Aaradhya": "Mutha pollution", "Paarth": "aquatic ecotoxicology", "Unma": "debris in glacier ice", "Kanishk": "sunlight on dirty ice", "Ira": "fair facility location", "Pratyush": "fair city utilities", "Sharanya": "graph theory", "Tejas": "ternary tic-tac-toe", "Abhiram": "probability", "Riya": "prime numbers", "Vedant": "emergence models", "Zohair": "memory for AI agents", "Hanika": "biology lab basics", "Kavya": "life of a plasmid", "Aditya": "mitochondria count", "Nandini": "drug-treated mitochondria", "Sharadha": "γ-cyclodextrin MOFs", "Soham": "benzoin oxime", "Deeptangshu": "copper/molybdenum traces", "Arjun B.": "plant watering system"};
   const withTopic = list => list.split(", ").map(n => n + " (" + TOPIC[n] + ")");
@@ -761,8 +980,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   title(s, "What you asked for help with");
   const ask = [
     ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
-    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
-    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya, Aarya", "Formats + Day 2: beyond posters"],
+    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + live makeover"],
+    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya, Aarya", "Formats + beyond posters"],
     ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
     ["TbBrush", "Drawing skills and tools", "Abhiram, Shiven", "Free tools + Canva"],
     ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
@@ -933,347 +1152,10 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   txt(s, "Pencil and paper. Stick figures are fine. Hold your sketch up to the camera at the end, and we'll look at three together.", { x: 1.65, y: 5.35, w: 11.1, h: 0.9, fontSize: 18, objectName: "sprint-rules" });
   s.addNotes("Timer 10 min. Camera on for show-and-tell. Pick one from three different families.");
 
-  // ======================= 23. Before tomorrow =======================
-  s = S("Section dark", "Day 1: Wrap-up");
-  title(s, "Before tomorrow, 4:30 pm");
-  s.addText([
-    { text: "Finish your 3-box sketch and bring it tomorrow", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Post your 10-word hook as a comment on your plan in the app", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Give one classmate feedback: clear / confusing / one idea", options: { bullet: { type: "number" } } },
-  ], { placeholder: "body", fontSize: 18, paraSpaceAfter: 8 });
-  txt(s, "lgip-illustration-2026.rafeequemavoor.workers.dev", { x: 0.8, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: C.accent3, objectName: "link" });
-  await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent1, "qa");
-  txt(s, "Questions?", { x: 9.8, y: 4.8, w: 3, h: 0.6, fontSize: 24, bold: true, align: "center", color: C.background1, fontFace: THEME.headFontFace, objectName: "qa-label" });
-  s.addNotes("Tomorrow: makeover demo, breakout rooms by family, gallery walk with peer feedback, roadmap to 28 Feb.");
-
-  }
   {
-  // ======================= 1. Title =======================
-  pres.addSection({ title: "Day 2: Welcome" });
-  let s = S("Title dark", "Day 2: Welcome");
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 0.6, w: 3.3, h: 0.9, rectRadius: 0.15, fill: { color: C.background1 }, line: { type: "none" }, objectName: "logo-pill" });
-  s.addImage({ path: "/home/user/lodhagenius/logos/lodha-genius.png", x: 1.0, y: 0.74, w: 1.597, h: 0.62, altText: "Lodha Genius logo", objectName: "logo-lodha" });
-  s.addImage({ path: "/home/user/lodhagenius/logos/iiser-pune.png", x: 2.95, y: 0.74, w: 0.745, h: 0.62, altText: "IISER Pune logo", objectName: "logo-iiser" });
-  title(s, "Illustrating your Science");
-  s.addText([
-    { text: "From idea to plan: build your illustration", options: { breakLine: true } },
-    { text: "Day 2 · Sun 20 Dec 2026 · 4:30–6:30 pm", options: { fontSize: 16, color: C.accent3 } },
-  ], { placeholder: "body" });
-  txt(s, "Rafeeque Mavoor · Lodha Genius Advanced Science Circle with IISER Pune", { x: 0.8, y: 6.55, w: 8, h: 0.4, fontSize: 14, color: C.background1, objectName: "byline" });
-  const cons = [["TbPencil", 10.1, 1.0, 1.2], ["TbLayoutBoard", 11.5, 1.9, 1.0], ["TbCube", 9.6, 2.5, 0.9], ["TbUsers", 10.8, 3.3, 1.3], ["TbMovie", 9.5, 4.3, 1.0], ["TbHandClick", 11.6, 4.8, 0.9], ["TbSparkles", 10.5, 5.2, 0.8]];
-  for (let i = 0; i < cons.length; i++) await iconCircle(s, cons[i][0], cons[i][1], cons[i][2], cons[i][3], ACC[i % 6], "deco" + i);
-  s.addNotes("Amogh may introduce again briefly. Yesterday was principles; today is hands-on: every team leaves with a plan.");
-
-  // ======================= 2. Today's plan =======================
-  s = S("Title only Day 2", "Day 2: Welcome");
-  title(s, "Today's plan");
-  const agenda = [
-    ["4:30", "Recap + your hooks", "TbMessageCircle"], ["4:40", "Examples, makeover, molecules", "TbBrush"], ["5:05", "Team rooms: plan it", "TbUsers"], ["5:30", "2-minute break", "TbCoffee"],
-    ["5:33", "Gallery walk", "TbEye"], ["6:05", "Beyond posters", "TbCube"], ["6:20", "Road to 28 Feb", "TbRoute"], ["6:28", "Thank you", "TbSparkles"],
-  ];
-  for (let i = 0; i < agenda.length; i++) {
-    const col = i % 4, row = Math.floor(i / 4);
-    const x = 0.6 + col * 3.1, y = 1.55 + row * 2.6, isBreak = agenda[i][1].includes("break");
-    card(s, x, y, 2.85, 2.25, "agenda-card" + i, isBreak ? C.accent3 : C.background2);
-    await iconCircle(s, agenda[i][2], x + 0.3, y + 0.3, 0.75, isBreak ? C.text1 : ACC[i % 6], "agenda" + i);
-    txt(s, agenda[i][0] + " pm", { x: x + 0.3, y: y + 1.2, w: 2.3, h: 0.4, fontSize: 20, bold: true, fontFace: THEME.headFontFace, objectName: "agenda-time" + i });
-    txt(s, agenda[i][1], { x: x + 0.3, y: y + 1.65, w: 2.4, h: 0.5, fontSize: 16, color: C.text2, objectName: "agenda-label" + i });
-  }
-  s.addNotes("Most of today is your own work in teams.");
-
-  // ======================= 3. Recap =======================
-  s = S("Title only Day 2", "Day 2: Welcome");
-  title(s, "Yesterday in one slide");
-  const pr = [["TbEye", "One main picture", "Decide what people see first"], ["TbUsers", "Build layers", "Hook · Explain · Depth"], ["TbBulb", "Use an analogy", "\u201CMy project is like…\u201D"], ["TbRoute", "Tell a story", "Why? How? What for?"], ["TbArrowRight", "Show change", "Before and after, side by side"]];
-  for (let i = 0; i < 5; i++) {
-    const x = 0.6 + i * 2.47;
-    card(s, x, 1.6, 2.27, 3.6, "pr-card" + i);
-    await iconCircle(s, pr[i][0], x + 0.3, 1.9, 0.9, ACC[i], "pr" + i);
-    txt(s, String(i + 1), { x: x + 1.45, y: 2.0, w: 0.6, h: 0.7, fontSize: 32, bold: true, color: C.text2, fontFace: THEME.headFontFace, objectName: "pr-num" + i });
-    txt(s, pr[i][1], { x: x + 0.3, y: 3.1, w: 1.8, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "pr-name" + i });
-    txt(s, pr[i][2], { x: x + 0.3, y: 4.0, w: 1.8, h: 0.9, fontSize: 14, color: C.text2, objectName: "pr-desc" + i });
-  }
-  await iconCircle(s, "TbMessageCircle", 0.6, 5.65, 0.8, C.accent3, "hooks");
-  txt(s, [{ text: "Three volunteers: ", options: { bold: true } }, { text: "hold up your 3-box sketch and read your 10-word hook. Would a 10-year-old get it?" }], { x: 1.65, y: 5.75, w: 11.1, h: 0.7, fontSize: 18, objectName: "hooks-text" });
-  s.addNotes("Pick volunteers from different families. One quick question each: what's your main picture?");
-
-  // ======================= 4. Section: makeover =======================
-  pres.addSection({ title: "Day 2: Live makeover" });
-  s = S("Section dark", "Day 2: Live makeover");
-  title(s, "Live makeover");
-  s.addText("Three everyday examples, then one real plan turned into a poster plan", { placeholder: "body" });
-  await iconCircle(s, "TbBrush", 10.3, 2.6, 2.0, C.accent4, "makeover");
-
-  // ======================= 5b. Imaginary example project =======================
-  const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
-  s = S("Title only Day 2", "Day 2: Live makeover");
-  title(s, "Example 1: the cold water bottle");
-  txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: "ex-tag" });
-  // poster frame
-  const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
-  s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "ex-frame" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "ex-title-bg" });
-  s.addText("Which bottle keeps your water cold till lunch?", { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "ex-title" });
-  // main picture: three bottles with temperatures
-  const bottles = [["Steel", "B0BEC5", "14 \u00B0C", "2E7D9A"], ["Plastic", "BFE3F2", "26 \u00B0C", C.accent1], ["Plastic in a wet cloth", "C8B79A", "19 \u00B0C", C.accent3]];
-  for (let i = 0; i < 3; i++) {
-    const bx = px0 + 1.0 + i * 2.15, by = py0 + 1.05;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.22, y: by, w: 0.36, h: 0.22, rectRadius: 0.04, fill: { color: HEX.dk2 }, line: { type: "none" }, objectName: "cap" + i });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by + 0.2, w: 0.8, h: 1.6, rectRadius: 0.16, fill: { color: bottles[i][1] }, line: { color: HEX.dk2, width: 1 }, objectName: "bottle" + i });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, rectRadius: 0.2, fill: { color: bottles[i][3] }, line: { type: "none" }, objectName: "temp-bg" + i });
-    s.addText(bottles[i][2], { x: bx + 0.95, y: by + 0.55, w: 0.95, h: 0.45, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "temp" + i });
-    txt(s, bottles[i][0], { x: bx - 0.3, y: by + 1.88, w: 1.6, h: 0.5, fontSize: 11, align: "center", color: C.text2, objectName: "bottle-label" + i });
-  }
-  txt(s, "at 1 pm, all filled with 8 \u00B0C water at 8 am", { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: "ex-caption" });
-  const exp = [["Why?", "Warm water at lunch, so we drink less"], ["How?", "3 bottles, same cold water, checked every 2 hours"], ["Found", "Steel stayed coldest, 12 \u00B0C cooler than plastic"]];
-  for (let i = 0; i < 3; i++) {
-    const x = px0 + 0.25 + i * 2.33;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "ex-panel" + i });
-    s.addText([{ text: exp[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: exp[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "ex-panel-text" + i });
-  }
-  // callouts on the right
-  const co = [["1", "Hook", "A question anyone has asked themselves"], ["2", "Main picture", "The three bottles, seen in one glance"], ["3", "Show the change", "Numbers on the picture, not in a table"], ["4", "Why \u00B7 How \u00B7 Found", "Three short panels, one line each"]];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.7 + i * 1.3;
-    card(s, 8.3, y, 4.4, 1.15, "co-card" + i);
-    s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "co-dot" + i });
-    s.addText(co[i][0], { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "co-n" + i });
-    txt(s, [{ text: co[i][1], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: co[i][2], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: "co" + i });
-  }
-  s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project? About 3 minutes.");
-
-  // ======================= 5b2/5b3. Two more example projects =======================
-  async function exampleSlide(o) {
-    s = S("Title only Day 2", "Day 2: Live makeover");
-    title(s, o.title);
-    txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: o.id + "-tag" });
-    const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
-    s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: o.id + "-frame" });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: o.id + "-title-bg" });
-    s.addText(o.hook, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: o.id + "-hook" });
-    await o.draw(px0, py0);
-    txt(s, o.caption, { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: o.id + "-caption" });
-    for (let i = 0; i < 3; i++) {
-      const x = px0 + 0.25 + i * 2.33;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: o.id + "-panel" + i });
-      s.addText([{ text: o.panels[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: o.panels[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-ptext" + i });
-    }
-    for (let i = 0; i < 4; i++) {
-      const y = 1.7 + i * 1.3;
-      card(s, 8.3, y, 4.4, 1.15, o.id + "-co" + i);
-      s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: o.id + "-codot" + i });
-      s.addText(String(i + 1), { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-con" + i });
-      txt(s, [{ text: o.callouts[i][0], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: o.callouts[i][1], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: o.id + "-cotext" + i });
-    }
-    s.addNotes(o.notes);
-  }
-
-  // Example 2: banana + apple
-  await exampleSlide({
-    id: "ban", title: "Example 2: the banana and the apple",
-    hook: "Does an apple make your banana go brown faster?",
-    caption: "two paper bags on the kitchen shelf, photographed every morning",
-    panels: [["Why?", "Fruit at home goes bad before we eat it"], ["How?", "2 bags, same bananas, one with an apple, 6 days"], ["Found", "With the apple: brown in 3 days, not 6"]],
-    callouts: [["Everyday mystery", "Everyone has seen a banana go brown"], ["Side by side", "Same days, two rows: the difference jumps out"], ["Time as a strip", "Day 1 \u00B7 Day 3 \u00B7 Day 6, not a long table"], ["One line of science", "Apples give off ethylene, a ripening gas"]],
-    notes: "Imaginary project with made-up numbers. The science is real: ripe apples release ethylene, a plant hormone that speeds up ripening. Point out that the 'why it happens' is one line, placed after the picture has made people curious. About 2–3 minutes.",
-    draw: async (px0, py0) => {
-      const rows = [["Banana alone", ["F4D03F", "F4D03F", "8D6E3F"], false], ["Banana + apple", ["F4D03F", "8D6E3F", "5D4037"], true]];
-      const days = ["Day 1", "Day 3", "Day 6"];
-      for (let d = 0; d < 3; d++) txt(s, days[d], { x: px0 + 2.55 + d * 1.6, y: py0 + 0.95, w: 1.3, h: 0.3, fontSize: 12, bold: true, align: "center", color: C.text2, objectName: "ban-day" + d });
-      for (let r = 0; r < 2; r++) {
-        const y = py0 + 1.35 + r * 1.0;
-        txt(s, rows[r][0], { x: px0 + 0.35, y: y + 0.2, w: 1.5, h: 0.5, fontSize: 13, bold: true, objectName: "ban-row" + r });
-        if (rows[r][2]) s.addShape(pres.shapes.OVAL, { x: px0 + 1.85, y: y + 0.18, w: 0.5, h: 0.5, fill: { color: "D32F2F" }, line: { type: "none" }, objectName: "apple" });
-        for (let d = 0; d < 3; d++) s.addShape(pres.shapes.MOON, { x: px0 + 3.0 + d * 1.6, y: y - 0.05, w: 0.4, h: 0.95, rotate: 90, fill: { color: rows[r][1][d] }, line: { color: "6D5A2A", width: 0.75 }, objectName: "banana" + r + d });
-      }
-    },
-  });
-
-  // Example 3: route to school
-  await exampleSlide({
-    id: "rt", title: "Example 3: the way to school",
-    hook: "Is the shortcut to school really shorter?",
-    caption: "each route timed with a phone stopwatch, 5 mornings each",
-    panels: [["Why?", "Late for assembly twice a week"], ["How?", "3 routes, 5 mornings each, average time"], ["Found", "Shortcut saves 6 minutes: 30 minutes a week"]],
-    callouts: [["Map as the picture", "Home, school and the three routes"], ["One colour for the winner", "Grey out the others"], ["Numbers on the map", "Minutes sit on each route"], ["So what?", "6 minutes a day = 30 minutes a week"]],
-    notes: "Imaginary project with made-up numbers, for the maths, computing and city-planning teams: a route map is a graph, the routes are edges, and the time is the weight. The same idea as shortest-path and facility-location projects. About 2–3 minutes.",
-    draw: async (px0, py0) => {
-      const hx = px0 + 1.0, sx = px0 + 6.0, my = py0 + 2.1;
-      const grey = "B8B6C6", win = C.accent2;
-      // main road: straight
-      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: sx - hx - 0.35, h: 0, line: { color: grey, width: 4 }, objectName: "rt-main" });
-      // market lane: up and over
-      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m1" });
-      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: sx - hx, h: 0, line: { color: grey, width: 4 }, objectName: "rt-m2" });
-      s.addShape(pres.shapes.LINE, { x: sx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m3" });
-      // shortcut: diagonal dip, highlighted
-      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: (sx - hx) / 2, h: 0.75, line: { color: win, width: 6 }, objectName: "rt-s1" });
-      s.addShape(pres.shapes.LINE, { x: hx + 0.35 + (sx - hx) / 2, y: my + 0.3, w: (sx - hx) / 2 - 0.35 + 0.35, h: 0.75, flipV: true, line: { color: win, width: 6 }, objectName: "rt-s2" });
-      const node = (x, lab, col, id) => {
-        s.addShape(pres.shapes.OVAL, { x, y: my, w: 0.7, h: 0.6, fill: { color: col }, line: { type: "none" }, objectName: id });
-        s.addText(lab, { x: x - 0.2, y: my, w: 1.1, h: 0.6, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" });
-      };
-      node(hx, "Home", C.text1, "rt-home"); node(sx, "School", C.text1, "rt-school");
-      const pill = (x, y, t, col, id) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.9, h: 0.38, rectRadius: 0.19, fill: { color: col }, line: { type: "none" }, objectName: id }); s.addText(t, { x, y, w: 1.9, h: 0.38, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" }); };
-      pill(px0 + 2.75, py0 + 0.96, "Market lane \u00B7 22 min", "8F8DA0", "rt-p1");
-      pill(px0 + 2.75, my + 0.11, "Main road \u00B7 18 min", "8F8DA0", "rt-p2");
-      pill(px0 + 2.75, my + 0.85, "Shortcut \u00B7 12 min", win, "rt-p3");
-    },
-  });
-
-  // ======================= 5. Before / after =======================
-  s = S("Title only Day 2", "Day 2: Live makeover");
-  title(s, "From a summary to a poster plan");
-  // before
-  txt(s, "BEFORE", { x: 0.6, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent1, objectName: "before-label" });
-  card(s, 0.6, 1.9, 5.6, 4.7, "before-card");
-  txt(s, [
-    { text: "The Last Carbon: Biostimulation of LDPE-Degrading Microbes in Modified Winogradsky Columns", options: { bold: true, breakLine: true } },
-    { text: "We're building mini layered mud ecosystems in clear plastic bottles, called Winogradsky columns, using soil, water, and a couple of simple nutrients. Different kinds of microbes naturally settle into colorful layers from top to bottom depending on how much light and oxygen they like. Inside each bottle, we place strips of everyday LDPE plastic…", options: { color: C.text2 } },
-  ], { x: 0.9, y: 2.15, w: 5.0, h: 4.2, fontSize: 14, paraSpaceAfter: 8, objectName: "before-text" });
-  s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: 6.35, y: 3.85, w: 0.6, h: 0.6, altText: "arrow", objectName: "ba-arrow" });
-  // after: wireframe poster
-  txt(s, "AFTER", { x: 7.1, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent2, objectName: "after-label" });
-  const ax = 7.1, ay = 1.9;
-  s.addShape(pres.shapes.RECTANGLE, { x: ax, y: ay, w: 5.6, h: 4.7, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "after-frame" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "after-title-bg" });
-  s.addText("Can mud in a bottle eat our plastic bags?", { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "after-title" });
-  // hero jar
-  const jx = ax + 2.2, jy = ay + 1.0;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: jx, y: jy, w: 1.2, h: 2.2, rectRadius: 0.18, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "jar" });
-  ["CFE8F7", "A6D785", "7CB342", "C2185B", "8E5A9B", "3E3A2E"].forEach((b, i) => s.addShape(pres.shapes.RECTANGLE, { x: jx + 0.09, y: jy + 0.22 + i * 0.31, w: 1.02, h: 0.31, fill: { color: b }, line: { type: "none" }, objectName: "jar-band" + i }));
-  txt(s, "Main picture: the real jar", { x: ax + 0.3, y: ay + 1.9, w: 1.8, h: 0.6, fontSize: 12, italic: true, color: C.text2, objectName: "hero-note" });
-  const pn = [["Why?", "Plastic bags last for centuries"], ["How?", "One change per jar, 3 jars each"], ["Found", "Which jar ate the most plastic"]];
-  for (let i = 0; i < 3; i++) {
-    const x = ax + 0.25 + i * 1.72;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ay + 3.4, w: 1.6, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "after-panel" + i });
-    s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: pn[i][1], options: { fontSize: 11 } }], { x: x + 0.08, y: ay + 3.45, w: 1.44, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "after-panel-text" + i });
-  }
-  s.addNotes("Do this live on screen in Canva or Slides: 1) find the main picture, 2) rewrite the title as a question, 3) split the rest into Why / How / What we found. About 12 minutes. Kalapi's summary used with her plan from the app.");
-
-  // ======================= 5c. Meet MolDraw =======================
-  pres.addSection({ title: "Day 2: Drawing molecules" });
-  s = S("Title only Day 2", "Day 2: Drawing molecules");
-  title(s, "Drawing molecules: MolDraw");
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, fill: { color: C.background1 }, line: { color: "D0CFDA", width: 1 }, objectName: "md-frame" });
-  s.addImage({ path: CH + "moldraw.png", x: 0.6, y: 1.5, w: 8.2, h: 8.2 * 877 / 1913, altText: "MolDraw editor with a 2D structure and its 3D model", objectName: "md-shot" });
-  txt(s, "moldraw.com \u00B7 free, in the browser", { x: 0.6, y: 5.4, w: 8.2, h: 0.35, fontSize: 13, color: C.text2, objectName: "md-url" });
-  const mds = [["TbSearch", "Search or draw", "Type a name or draw bonds"], ["TbCube", "Check it in 3D", "See the real shape"], ["TbDownload", "Download PNG or SVG", "Transparent background"], ["TbLayoutBoard", "Place it in Canva", "Add a name and an everyday label"]];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.5 + i * 1.3;
-    card(s, 9.1, y, 3.6, 1.15, "mds-card" + i);
-    await iconCircle(s, mds[i][0], 9.25, y + 0.2, 0.75, ACC[i + 1], "mds" + i);
-    txt(s, [{ text: mds[i][1], options: { bold: true, breakLine: true, fontSize: 15 } }, { text: mds[i][2], options: { color: C.text2, fontSize: 12 } }], { x: 10.15, y: y + 0.12, w: 2.45, h: 0.9, valign: "middle", objectName: "mds" + i });
-  }
-  s.addNotes("Only some teams need this (next slide). Show a quick demo: search a molecule, look at 3D, download PNG, drop it into Canva. Keep this and the next slide to about 5 minutes.");
-
-  // ======================= 5d. Who draws molecules =======================
-  s = S("Title only Day 2", "Day 2: Drawing molecules");
-  title(s, "Who draws molecules in MolDraw?");
-  const grp = [
-    ["MUST USE: the chemistry is the story", C.accent1, [
-      ["Soham Penurkar + Deeptangshu Poddar", "same project, \u201Ccupron\u201D", "Benzoin + hydroxylamine \u2192 \u03B1-benzoin oxime reaction scheme, then the oxime binding Cu\u00B2\u207A (the detection step). Check the name on the poster: \u03B1-benzoin oxime."],
-      ["Anay Sharma + Aadit Mehta", "dye photocatalysis", "The dye molecule going to CO\u2082 + H\u2082O on TiO\u2082 under light. For \u201Celectron bombardment\u201D: a MolDraw structure next to a Canva TiO\u2082 particle. Which dye? (methylene blue is the usual choice)"],
-      ["Sharadha T", "\u03B3-cyclodextrin MOF", "\u03B3-Cyclodextrin ring (8 glucose units) and the metal nodes (Co, Ni, Cu, Zn). The MOF template library in MolDraw helps with \u201Cbuilding in 3D\u201D."]]],
-    ["USEFUL: one structure makes the poster stronger", C.accent2, [
-      ["Nandini Gapchup (+ Aditya)", "same project", "Antimycin A, the drug used (20 \u00B5M, 1 hour), with a note that it blocks complex III."],
-      ["Kalapi, Mithun, Arshika, Chinmayee", "LDPE / Winogradsky", "LDPE repeat unit \u2013(CH\u2082\u2013CH\u2082)\u2099\u2013 and the oxidised chain with C=O groups: what \u201Cmicrobes breaking the plastic\u201D looks like chemically."],
-      ["Aaradhya Kapase", "river water", "Optional: only if you show the hardness titration (EDTA)."]]],
-  ];
-  let gy = 1.3;
-  for (let g = 0; g < 2; g++) {
-    txt(s, grp[g][0], { x: 0.6, y: gy, w: 12.1, h: 0.32, fontSize: 13, bold: true, color: grp[g][1], objectName: "grp" + g });
-    gy += 0.38;
-    for (let r = 0; r < 3; r++) {
-      const row = grp[g][2][r], h = 0.68;
-      card(s, 0.6, gy, 12.1, h, "who-card" + g + r, g === 0 ? C.background2 : C.background1);
-      s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: gy, w: 0.08, h, fill: { color: grp[g][1] }, line: { type: "none" }, objectName: "who-bar" + g + r });
-      txt(s, [{ text: row[0], options: { bold: true, breakLine: true, fontSize: 13 } }, { text: row[1], options: { color: C.text2, fontSize: 11, italic: true } }], { x: 0.85, y: gy + 0.06, w: 3.4, h: h - 0.12, valign: "middle", objectName: "who-name" + g + r });
-      txt(s, row[2], { x: 4.35, y: gy + 0.06, w: 8.2, h: h - 0.12, fontSize: 12, valign: "middle", objectName: "who-what" + g + r });
-      gy += h + 0.08;
-    }
-    gy += 0.12;
-  }
-  s.addNotes("Everyone else does not need structures; Canva shapes and icons are enough. Ask Anay and Aadit which dye they use.");
-
-  // ======================= 6. Section: team rooms =======================
-  pres.addSection({ title: "Day 2: Team rooms" });
-  s = S("Title only Day 2", "Day 2: Team rooms");
-  title(s, "Team rooms: 25 minutes to plan it");
-  const rooms = [["TbRecycle", "Room 1", "Microbes + dye clean-up", "Kalapi, Mithun, Arshika, Chinmayee, Anay, Aadit"], ["TbTelescope", "Room 2", "Telescope + light", "Arnav, Aayush, Ishaan, Reyansh, Aarya, Atharv, Siddharth, Ankur, Shiven"], ["TbDroplet", "Room 3", "River water + glacier ice", "Sarthak, Arjun G., Paarth, Aaradhya, Unma, Kanishk"],
-    ["TbMathFunction", "Room 4", "Maths, computing, city planning", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair, Ira, Pratyush"], ["TbMicroscope", "Room 5", "Biology lab, chemistry, devices", "Hanika, Kavya, Aditya, Nandini, Sharadha, Deeptangshu, Soham, Arjun B."]];
-  for (let i = 0; i < 5; i++) {
-    const x = 0.6 + i * 2.47;
-    card(s, x, 1.5, 2.27, 4.0, "room-card" + i);
-    await iconCircle(s, rooms[i][0], x + 0.25, 1.75, 0.8, ACC[i], "room" + i);
-    txt(s, rooms[i][1], { x: x + 0.25, y: 2.75, w: 1.85, h: 0.45, fontSize: 20, bold: true, fontFace: THEME.headFontFace, objectName: "room-name" + i });
-    txt(s, rooms[i][2], { x: x + 0.25, y: 3.25, w: 1.85, h: 0.75, fontSize: 14, bold: true, objectName: "room-topic" + i });
-    txt(s, rooms[i][3], { x: x + 0.25, y: 4.05, w: 1.85, h: 1.35, fontSize: 12, color: C.text2, objectName: "room-who" + i });
-  }
-  txt(s, "Students who haven't shared a plan yet: join the room closest to your project.", { x: 0.6, y: 5.8, w: 12.1, h: 0.5, fontSize: 16, color: C.text2, objectName: "rooms-note" });
-  s.addNotes("Ask Amogh to set up 5 breakout rooms in advance. Visit each room for 3–4 minutes. Teams on the same project plan one matching series.");
-
-  // ======================= 7. Planning sheet =======================
-  s = S("Title only Day 2", "Day 2: Team rooms");
-  title(s, "Your planning sheet");
-  const sheet = [["TbEye", "Main picture", "What do people see first? Sketch it."], ["TbMessageCircle", "Hook", "Your title as a question or claim, 10 words max"], ["TbTarget", "Why?", "The problem, in one sentence"], ["TbFlask", "How?", "What you did, in 3 steps"], ["TbChartLine", "What we found", "Your result, or what you expect to find"], ["TbUsers", "Format + who does what", "Poster, model, video… and each person's part"]];
-  for (let i = 0; i < 6; i++) {
-    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 5.9, 1.5, "sheet-card" + i);
-    await iconCircle(s, sheet[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "sheet" + i);
-    txt(s, [{ text: sheet[i][1], options: { bold: true, fontSize: 18, breakLine: true } }, { text: sheet[i][2], options: { color: C.text2 } }], { x: x + 1.45, y: y + 0.25, w: 4.2, h: 1.1, fontSize: 15, objectName: "sheet" + i + "-text" });
-  }
-  s.addNotes("Paste these six headings into each breakout room's chat. One person types, everyone sketches.");
-
-  // ======================= 8. Break =======================
-  pres.addSection({ title: "Day 2: Break" });
-  s = S("Section dark", "Day 2: Break");
-  title(s, "2-minute break");
-  s.addText("Stand up, stretch, refill your water. Back at 5:33 pm.", { placeholder: "body" });
-  await iconCircle(s, "TbCoffee", 10.3, 2.6, 2.0, C.accent3, "break");
-
-  // ======================= 9. Gallery walk =======================
-  pres.addSection({ title: "Day 2: Gallery walk" });
-  s = S("Title only Day 2", "Day 2: Gallery walk");
-  title(s, "Gallery walk: 1 minute per team");
-  const gw = [["TbPresentation", "Show", "Hold up your main picture and read your hook"], ["TbRoute", "Explain", "Why · How · What we found in three sentences"], ["TbClock", "Stop", "One minute, then the next team"]];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.6 + i * 2.05;
-    card(s, x, 1.5, 1.85, 3.3, "gw-card" + i);
-    await iconCircle(s, gw[i][0], x + 0.25, 1.75, 0.75, ACC[i], "gw" + i);
-    txt(s, gw[i][1], { x: x + 0.25, y: 2.7, w: 1.4, h: 0.45, fontSize: 18, bold: true, objectName: "gw-name" + i });
-    txt(s, gw[i][2], { x: x + 0.25, y: 3.2, w: 1.45, h: 1.5, fontSize: 13, color: C.text2, objectName: "gw-desc" + i });
-  }
-  card(s, 7.0, 1.5, 5.7, 3.3, "fb-card", C.text1);
-  txt(s, "Everyone else, in the chat:", { x: 7.35, y: 1.75, w: 5.0, h: 0.45, fontSize: 16, color: C.background1, objectName: "fb-head" });
-  const fb = [["Clear:", "what you understood instantly", C.accent2], ["Confusing:", "what made you stop", C.accent1], ["One idea:", "something they could try", C.accent3]];
-  for (let i = 0; i < 3; i++) {
-    s.addShape(pres.shapes.OVAL, { x: 7.35, y: 2.45 + i * 0.75, w: 0.4, h: 0.4, fill: { color: fb[i][2] }, line: { type: "none" }, objectName: "fb-dot" + i });
-    txt(s, [{ text: fb[i][0] + " ", options: { bold: true } }, { text: fb[i][1] }], { x: 7.95, y: 2.47 + i * 0.75, w: 4.5, h: 0.45, fontSize: 16, color: C.background1, objectName: "fb" + i });
-  }
-  txt(s, "Be kind and specific: \u201CI'd move the jar to the middle\u201D helps more than \u201CNice!\u201D", { x: 0.6, y: 5.2, w: 12.1, h: 0.6, fontSize: 18, italic: true, objectName: "gw-note" });
-  s.addNotes("About 30 minutes for all teams. Add one improvement after each.");
-
-  // ======================= 10. Beyond posters =======================
-  pres.addSection({ title: "Day 2: Beyond posters" });
-  s = S("Title only Day 2", "Day 2: Beyond posters");
-  title(s, "Beyond posters: models, videos, interactives");
-  const bp = [["TbCube", "3D models", ["Make it touchable and sturdy", "Label the parts people should notice", "Put a small poster next to it"], "MOF lattice, telescope mount, jars, occultation model"],
-    ["TbMovie", "Animation / video", ["About 30 seconds, one idea", "Works without sound: use captions", "Loop it on a tablet or laptop"], "LDPE weeks, plasmid journey, glacier time-lapse"],
-    ["TbHandClick", "Interactive", ["Show the rule first", "Let people discover the surprise", "Test it on a younger sibling"], "Tic-tac-toe, city planner, primes, light demo"]];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.6 + i * 4.15;
-    card(s, x, 1.5, 3.9, 4.9, "bp-card" + i);
-    await iconCircle(s, bp[i][0], x + 0.3, 1.8, 0.9, ACC[i + 3], "bp" + i);
-    txt(s, bp[i][1], { x: x + 0.3, y: 2.9, w: 3.3, h: 0.5, fontSize: 22, bold: true, fontFace: THEME.headFontFace, objectName: "bp-name" + i });
-    txt(s, bp[i][2].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 2 } })), { x: x + 0.3, y: 3.5, w: 3.3, h: 1.9, fontSize: 15, paraSpaceAfter: 6, objectName: "bp-tips" + i });
-    txt(s, "e.g. " + bp[i][3], { x: x + 0.3, y: 5.5, w: 3.3, h: 0.7, fontSize: 12, italic: true, color: C.text2, objectName: "bp-eg" + i });
-  }
-  s.addNotes("11 of you picked 3D models, 7 animation. Most will combine a model or demo with a small poster.");
-
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
   // ======================= 11. Road to 28 Feb =======================
-  pres.addSection({ title: "Day 2: Wrap-up" });
-  s = S("Title only Day 2", "Day 2: Wrap-up");
+  s = S("Title only", "Day 1: Wrap-up");
   title(s, "The road to 28 February");
   const ms = [["Today", "Your plan", "Main picture, hook, 3 panels"], ["Early Jan", "Rough sketch", "Pencil version, shared on the app"], ["Late Jan", "First draft", "Digital draft, feedback from mentors"], ["Mid Feb", "Final", "Print, build, rehearse your 1-minute pitch"], ["28 Feb", "Showcase", "National Science Day"]];
   s.addShape(pres.shapes.LINE, { x: 1.2, y: 2.75, w: 10.9, h: 0, line: { color: HEX.dk2, width: 2 }, objectName: "timeline" });
@@ -1287,16 +1169,20 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   txt(s, "Suggested milestones. Check the dates with your mentors.", { x: 0.6, y: 5.5, w: 12.1, h: 0.4, fontSize: 14, italic: true, color: C.text2, objectName: "ms-note" });
   s.addNotes("These dates are suggestions, not from IISER. The showcase on 28 Feb is from Amogh's programme email.");
 
-  // ======================= 12. Thank you =======================
-  s = S("Section dark", "Day 2: Wrap-up");
-  title(s, "Thank you!");
+  }
+  // ======================= 23. Before tomorrow =======================
+  s = S("Section dark", "Day 1: Wrap-up");
+  title(s, "Before tomorrow, 4:30 pm");
   s.addText([
-    { text: "Keep posting your progress and sketches on the app", options: { breakLine: true } },
-    { text: "Comment on each other's plans: clear / confusing / one idea" },
-  ], { placeholder: "body", fontSize: 18 });
+    { text: "Tomorrow is about YOUR progress: share your sketch, we discuss it together", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Finish your 3-box sketch and post a photo on the app", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Post your 10-word hook as a comment on your plan", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Bring one question you are stuck on", options: { bullet: { type: "number" } } },
+  ], { placeholder: "body", fontSize: 18, paraSpaceAfter: 8 });
   txt(s, "lgip-illustration-2026.rafeequemavoor.workers.dev", { x: 0.8, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: C.accent3, objectName: "link" });
-  await iconCircle(s, "TbSparkles", 10.3, 2.6, 2.0, C.accent1, "thanks");
-  s.addNotes("Thank Amogh, Jasmine and the LGIP team. Ask for quick feedback in the chat.");
+  await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent1, "qa");
+  txt(s, "Questions?", { x: 9.8, y: 4.8, w: 3, h: 0.6, fontSize: 24, bold: true, align: "center", color: C.background1, fontFace: THEME.headFontFace, objectName: "qa-label" });
+  s.addNotes("Tomorrow is a discussion day: students show progress (sketches, Canva drafts), we give feedback family by family, and answer questions.");
 
   }
   fs.mkdirSync("/home/user/lodhagenius/workshop", { recursive: true });
