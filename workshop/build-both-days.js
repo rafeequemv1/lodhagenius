@@ -538,6 +538,30 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Most of you will combine two: a 3D model or live demo as the main picture, plus a poster that explains it.");
 
+  // ======================= 12b. Not sure yet: suggestions =======================
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "\u201CNot sure yet\u201D? A format to try");
+  txt(s, "11 of you ticked \u201CNot sure yet\u201D. Here is a suggestion for each, based on what you wrote in your plan. Change it if it doesn't fit.", { x: 0.6, y: 1.2, w: 12.1, h: 0.4, fontSize: 14, color: C.text2, objectName: "ns-lede" });
+  const ns = [
+    ["Anay + Aadit", "dye clean-up with light", "Poster + two real jars", "Before vs after: coloured water, then clear. You both want it simple and serious."],
+    ["Tejas", "ternary tic-tac-toe", "Interactive game + small poster", "Your plan: people play first, then see how the program thinks."],
+    ["Pratyush", "fair city utilities", "Poster with call-outs", "The city map is the picture; Dijkstra's steps sit in call-outs around it."],
+    ["Riya", "prime numbers", "Interactive", "A prime spiral people can zoom into and colour. You said interactive."],
+    ["Sharanya", "graph theory", "Short animation", "A path tracing across a graph, step by step: the trail you want to see."],
+    ["Kavya", "life of a plasmid", "Comic strip, then animation", "5 panels: from inside the bacterium to the tube."],
+    ["Ankur", "visualising light", "Model + label card", "A laser and materials people swap themselves. You want people to play."],
+    ["Vedant", "emergence models", "Interactive simulation + rule card", "Three rules on a card, then a screen of agents doing something surprising."],
+    ["Arjun B.", "plant watering system", "Model + call-out poster", "Your plan already starts with the device and its labelled parts."],
+    ["Soham (+ Deeptangshu)", "benzoin oxime", "Live demo + infographic", "The colour change live; the reaction drawn in MolDraw beside it."]];
+  for (let i = 0; i < ns.length; i++) {
+    const x = 0.6 + Math.floor(i / 5) * 6.15, y = 1.75 + (i % 5) * 1.0;
+    card(s, x, y, 5.95, 0.9, "ns-card" + i);
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: 0.07, h: 0.9, fill: { color: ACC[i % 6] }, line: { type: "none" }, objectName: "ns-bar" + i });
+    txt(s, [{ text: ns[i][0], options: { bold: true, breakLine: true, fontSize: 13 } }, { text: ns[i][1], options: { color: C.text2, fontSize: 10.5 } }], { x: x + 0.2, y: y + 0.05, w: 1.95, h: 0.8, valign: "middle", objectName: "ns-who" + i });
+    txt(s, [{ text: ns[i][2], options: { bold: true, color: i % 6 === 2 ? "B7791F" : ACC[i % 6], breakLine: true, fontSize: 12.5 } }, { text: ns[i][3], options: { fontSize: 10.5 } }], { x: x + 2.2, y: y + 0.05, w: 3.65, h: 0.8, valign: "middle", objectName: "ns-what" + i });
+  }
+  s.addNotes("Ask each of them in chat: does this fit? They can change it. Sharanya also ticked Animation, Soham also ticked Poster, Infographic and Slides.");
+
   // ======================= 13. Poster anatomy =======================
   s = S("Title only", "Day 1: Formats and tools");
   title(s, "Layout 1: anatomy of a poster that works");
