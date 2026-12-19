@@ -271,10 +271,10 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["nightingale.jpg", "Florence Nightingale's rose diagram", "1858", "Show change: each wedge is a month; the blue wedges are deaths from preventable disease.", "Teams with numbers: one chart people can read in 5 seconds.", "Florence Nightingale, 1858. Public domain, via Wikimedia Commons"]]],
     ["Great examples: one picture, a whole story", [
       ["minard.png", "Charles Minard's map of Napoleon's march", "1869", "The band's width is the army's size: it shrinks from 422,000 men to 10,000 as you follow it.", "Long experiments: draw your weeks as one journey.", "Charles Joseph Minard, 1869. Public domain, via Wikimedia Commons"],
-      ["goodsell.jpg", "David Goodsell's painting of an E. coli cell", "RCSB PDB-101", "Make the invisible visible: every molecule drawn to scale, in calm, simple colours.", "Microbe, mitochondria, plasmid and MOF teams.", "David S. Goodsell, RCSB Protein Data Bank. CC BY 4.0"]]],
+      ["goodsell.png", "David Goodsell's painting of an E. coli cell", "RCSB PDB-101", "Make the invisible visible: every molecule drawn to scale, in calm, simple colours.", "Microbe, mitochondria, plasmid and MOF teams.", "David S. Goodsell, RCSB Protein Data Bank (PDB-101)"]]],
     ["Great examples: beauty, then plain words", [
       ["haeckel.jpg", "Ernst Haeckel, Art Forms in Nature", "1899\u20131904", "Beauty pulls people in, then the detail teaches: these are diatoms, tiny algae in a drop of water.", "Microscope teams: arrange what you saw as a pattern.", "Ernst Haeckel, Kunstformen der Natur. Public domain, via Wikimedia Commons"],
-      ["xkcd.png", "xkcd: \u201CUp Goer Five\u201D", "2012", "A moon rocket explained using only the 1,000 most common English words.", "Everyone: can you explain your project with no jargon?", "Randall Munroe, xkcd.com/1133. CC BY-NC 2.5"]]],
+      ["xkcd_top.png", "xkcd: \u201CUp Goer Five\u201D (top part)", "2012", "A moon rocket explained using only the 1,000 most common English words.", "Everyone: can you explain your project with no jargon?", "Randall Munroe, xkcd.com/1133. CC BY-NC 2.5"]]],
   ];
   for (let g = 0; g < greats.length; g++) {
     s = S("Title only", "Day 1: Great examples");
@@ -436,7 +436,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
 
   // ======================= 13. Poster anatomy =======================
   s = S("Title only", "Day 1: Formats and tools");
-  title(s, "Anatomy of a poster that works");
+  title(s, "Layout 1: anatomy of a poster that works");
   const px = 0.9, py = 1.45, pw = 4.4, ph = 5.3;
   s.addShape(pres.shapes.RECTANGLE, { x: px, y: py, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "poster-frame" });
   const pparts = [[px + 0.25, py + 0.2, pw - 0.5, 0.55, C.text1, "1"], [px + 0.25, py + 0.95, pw - 0.5, 2.3, C.accent2, "2"], [px + 0.25, py + 3.45, 1.2, 1.1, C.accent3, "3"], [px + 1.6, py + 3.45, 1.2, 1.1, C.accent3, "3"], [px + 2.95, py + 3.45, 1.2, 1.1, C.accent3, "3"], [px + 0.25, py + 4.7, pw - 0.5, 0.4, C.accent1, "4"]];
@@ -456,6 +456,66 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   txt(s, "Readers scan top-left → bottom-right. Names, QR code and references go small at the bottom.", { x: 6.0, y: 6.45, w: 6.8, h: 0.4, fontSize: 13, italic: true, color: C.text2, objectName: "anat-foot" });
   s.addNotes("Answers Aayush's and Aditya's questions on how to organise a poster.");
+
+  // ======================= 13b. Alternative layouts =======================
+  async function layoutSlide(o) {
+    s = S("Title only", "Day 1: Formats and tools");
+    title(s, o.title);
+    const px = 0.9, py = 1.45, pw = 4.4, ph = 5.3;
+    s.addShape(pres.shapes.RECTANGLE, { x: px, y: py, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: o.id + "-frame" });
+    (o.lines || []).forEach((l, i) => s.addShape(pres.shapes.LINE, { x: px + l[0], y: py + l[1], w: l[2], h: l[3], flipV: !!l[4], line: { color: HEX.dk2, width: 1.5, endArrowType: l[5] ? "triangle" : undefined, beginArrowType: l[6] ? "triangle" : undefined }, objectName: o.id + "-line" + i }));
+    o.parts.forEach((p, i) => {
+      const col = [C.text1, C.accent2, C.accent3, C.accent1, C.accent4][p[4]];
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px + p[0], y: py + p[1], w: p[2], h: p[3], rectRadius: 0.06, fill: { color: col }, line: { type: "none" }, objectName: o.id + "-part" + i });
+      s.addText(p[5], { x: px + p[0], y: py + p[1], w: p[2], h: p[3], fontSize: p[6] || 16, bold: true, color: p[4] === 2 ? C.text1 : C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-num" + i });
+    });
+    const dc = [C.text1, C.accent2, C.accent3, C.accent1];
+    for (let i = 0; i < 4; i++) {
+      const y = 1.45 + i * 1.12;
+      s.addShape(pres.shapes.OVAL, { x: 6.0, y, w: 0.55, h: 0.55, fill: { color: dc[i] }, line: { type: "none" }, objectName: o.id + "-dot" + i });
+      s.addText(String(i + 1), { x: 6.0, y, w: 0.55, h: 0.55, fontSize: 17, bold: true, color: i === 2 ? C.text1 : C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-dn" + i });
+      txt(s, [{ text: o.guide[i][0], options: { bold: true, fontSize: 17, breakLine: true } }, { text: o.guide[i][1], options: { color: C.text2 } }], { x: 6.8, y: y - 0.05, w: 5.95, h: 1.05, fontSize: 14, objectName: o.id + "-g" + i });
+    }
+    card(s, 6.0, 5.95, 6.75, 0.8, o.id + "-best", C.background2);
+    txt(s, [{ text: "Best for: ", options: { bold: true, color: C.accent2 } }, { text: o.best }], { x: 6.2, y: 6.0, w: 6.4, h: 0.7, fontSize: 13, valign: "middle", objectName: o.id + "-besttext" });
+    s.addNotes(o.notes);
+  }
+
+  await layoutSlide({
+    id: "lay2", title: "Layout 2: before vs after",
+    parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [0.25, 0.95, 1.75, 2.6, 1, "2"], [2.4, 0.95, 1.75, 2.6, 4, "2"], [0.25, 3.75, 1.75, 0.75, 2, "3"], [2.4, 3.75, 1.75, 0.75, 2, "3"], [0.25, 4.7, 3.9, 0.4, 3, "4"]],
+    lines: [[2.03, 2.25, 0.34, 0, false, true]],
+    guide: [["Title names the difference", "\u201CWhat does Antimycin A do to a cell's power stations?\u201D"],
+      ["Two pictures, same size, same angle", "Only one thing should change between them. Label the change right on the picture."],
+      ["A number under each side", "\u201C26 particles \u2192 9 particles\u201D, \u201Cblue \u2192 clear in 2 hours\u201D"],
+      ["One line: how you did it, and why it matters", "Keep the method small; the comparison is the star."]],
+    best: "Nandini, Aditya (mitochondria) \u00B7 Anay, Aadit (dye) \u00B7 Unma, Kanishk (debris vs clean ice) \u00B7 river sites",
+    notes: "Use when your result is a difference between two conditions. Same scale on both sides is the rule people break most often.",
+  });
+
+  await layoutSlide({
+    id: "lay3", title: "Layout 3: a journey in steps",
+    parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [0.25, 0.95, 1.1, 1.15, 1, "2a"], [1.65, 0.95, 1.1, 1.15, 1, "2b"], [3.05, 0.95, 1.1, 1.15, 1, "2c"], [3.05, 2.4, 1.1, 1.15, 1, "2d"], [1.65, 2.4, 1.1, 1.15, 1, "2e"], [0.25, 2.4, 1.1, 1.15, 2, "3"], [0.25, 3.8, 3.9, 0.8, 4, "Result"], [0.25, 4.75, 3.9, 0.35, 3, "4", 13]],
+    lines: [[1.37, 1.52, 0.26, 0, false, true], [2.77, 1.52, 0.26, 0, false, true], [3.6, 2.12, 0, 0.26, false, true], [2.77, 2.97, 0.26, 0, false, false, true], [1.37, 2.97, 0.26, 0, false, false, true]],
+    guide: [["Title is the journey's question", "\u201CCan mud in a bottle eat plastic in 15 weeks?\u201D"],
+      ["3\u20136 numbered steps, one picture each", "Same style in every box, like a comic strip. Arrows show the order."],
+      ["Make the step that matters stand out", "Colour or enlarge the moment something changed."],
+      ["End on the result, then one takeaway", "The last box is the biggest: what you found."]],
+    best: "LDPE columns (weeks) \u00B7 Soham, Deeptangshu (synthesis) \u00B7 Kavya (life of a plasmid) \u00B7 telescope automation \u00B7 Arjun B. (watering system)",
+    notes: "Use when your project is a process or happens over time. The snake shape (left to right, then back) fits more steps on a tall poster.",
+  });
+
+  await layoutSlide({
+    id: "lay4", title: "Layout 4: one picture, many call-outs",
+    parts: [[0.25, 0.2, 3.9, 0.55, 0, "1"], [1.0, 1.75, 2.4, 1.8, 1, "2"], [0.25, 0.95, 1.2, 0.65, 2, "3"], [2.95, 0.95, 1.2, 0.65, 2, "3"], [0.25, 3.7, 1.2, 0.65, 2, "3"], [2.95, 3.7, 1.2, 0.65, 2, "3"], [0.25, 4.55, 3.9, 0.55, 3, "4"]],
+    lines: [[1.45, 1.6, 0.35, 0.3, false, false], [2.6, 1.6, 0.35, 0.3, true, false], [1.45, 3.4, 0.35, 0.3, true, false], [2.6, 3.4, 0.35, 0.3, false, false]],
+    guide: [["Title as a question", "\u201CHow does a telescope follow a star by itself?\u201D"],
+      ["One big picture in the centre", "Your device, molecule, cell or map: about 40% of the poster."],
+      ["4\u20136 call-outs with lines to the exact part", "Read clockwise from top-left. Lines never cross. Few words each."],
+      ["Takeaway at the bottom", "What the whole thing does, in one sentence."]],
+    best: "Telescope mount (Arnav, Aayush, Ishaan) \u00B7 Sharadha (MOF) \u00B7 river map with sampling sites \u00B7 Zohair (AI memory) \u00B7 Shiven (spectroscope)",
+    notes: "Use when one object or system is the story and its parts need explaining. Call-outs replace a long text panel.",
+  });
 
   // ======================= 14. Tools =======================
   s = S("Title only", "Day 1: Formats and tools");
