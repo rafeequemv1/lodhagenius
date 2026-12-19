@@ -331,7 +331,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   #people{display:flex;gap:4px}
   .side input,.side .csv{display:none}
   .person{flex-direction:column;gap:4px;min-width:72px;max-width:80px;text-align:center;padding:6px 4px}
-  .person b{font-size:12px;font-weight:500}
+  .person{flex:0 0 76px;overflow:hidden}.person .pinfo{display:block;min-width:0;width:100%}
+  .person b{font-size:12px;font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .person small{display:none}
 }
 </style>
