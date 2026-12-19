@@ -199,9 +199,10 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day1.pptx
     const col = Math.floor(i / perCol), row = i % perCol;
     const x = 0.6 + col * 6.2, y = 1.72 + row * rh;
     if (row % 2 === 0) s.addShape(pres.shapes.RECTANGLE, { x, y, w: 5.95, h: rh, fill: { color: C.background2 }, line: { type: "none" }, objectName: "ros-bg" + i });
-    s.addShape(pres.shapes.OVAL, { x: x + 0.08, y: y + 0.065, w: 0.14, h: 0.14, fill: { color: grpC[r[0]] }, line: { type: "none" }, objectName: "ros-dot" + i });
-    txt(s, r[1], { x: x + 0.3, y, w: 1.75, h: rh, fontSize: 10, bold: true, valign: "middle", objectName: "ros-name" + i });
-    txt(s, r[2], { x: x + 2.05, y, w: 3.85, h: rh, fontSize: 10, color: C.text2, valign: "middle", objectName: "ros-title" + i });
+    txt(s, String(i + 1), { x: x + 0.02, y, w: 0.3, h: rh, fontSize: 10, bold: true, color: C.text2, align: "right", valign: "middle", objectName: "ros-num" + i });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.4, y: y + 0.065, w: 0.14, h: 0.14, fill: { color: grpC[r[0]] }, line: { type: "none" }, objectName: "ros-dot" + i });
+    txt(s, r[1], { x: x + 0.62, y, w: 1.7, h: rh, fontSize: 10, bold: true, valign: "middle", objectName: "ros-name" + i });
+    txt(s, r[2], { x: x + 2.32, y, w: 3.6, h: rh, fontSize: 10, color: C.text2, valign: "middle", objectName: "ros-title" + i });
   });
   s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as tomorrow's team rooms). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
 
