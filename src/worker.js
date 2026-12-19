@@ -210,6 +210,18 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .brand{display:flex;align-items:center;gap:14px;padding:12px 0 6px}
 .brand b{font-size:18px;line-height:1.2}
 .brand small{display:block;color:var(--muted);font-size:13px}
+.tl-btn{margin-left:auto;order:1;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tl-btn[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.12);max-height:75vh;overflow-y:auto}
+.tl.on{display:block}.tl .wrap{padding-top:16px;padding-bottom:18px}
+.tl h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl-grid a{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+.tl-grid a:hover{border-color:var(--accent);background:var(--soft)}
+.tl-grid .ic{flex:0 0 38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--chip)}
+.tl-grid b{display:block;font-size:15px}.tl-grid small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+@media (max-width:820px){.tl-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tl-grid{grid-template-columns:1fr}}
 .logos{display:flex;align-items:center;gap:10px;flex:none}
 .logos img{display:block;height:30px;width:auto}
 .logos i{width:1px;height:28px;background:var(--line)}
@@ -230,7 +242,7 @@ section.on{display:block}
 .slidesbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1e1a3c;color:#fff;border-radius:14px;padding:14px 16px;margin:16px 0 18px}
 .slidesbar .t{flex:1;min-width:180px}.slidesbar .t b{display:block;font-size:16px}.slidesbar .t small{opacity:.75}
 .slidesbar .btn.small{white-space:nowrap}.slidesbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-.sv{position:fixed;inset:0;background:rgba(15,13,30,.92);z-index:100;display:none;flex-direction:column}
+.sv{position:fixed;inset:0;background:#14122a;z-index:100;display:none;flex-direction:column}
 .sv.on{display:flex}.sv-top{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
 .sv-top b{flex:1;font-size:15px}.sv-x{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
 .sv-pages{flex:1;overflow-y:auto;padding:0 14px 24px;-webkit-overflow-scrolling:touch}
@@ -362,9 +374,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 <body>
 <div class="ribbon" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
-  <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div></div>
+  <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div><button type="button" class="tl-btn" id="tl-btn" aria-expanded="false" aria-controls="tl">🧰 Tools &amp; resources</button></div>
   <nav class="tabs"><a href="#share" id="t-share">✏️ Share your plan</a><a href="#plans" id="t-plans">🖼️ Everyone's plans</a></nav>
+</div>
+<div class="tl" id="tl"><div class="wrap">
+  <h3>Tools &amp; resources for your illustration</h3>
+  <div class="tl-grid">
+    <a href="https://www.canva.com" target="_blank" rel="noopener"><span class="ic">🎨</span><span><b>Canva</b><small>Our main tool: posters, infographics, slides and short animations</small></span></a>
+    <a href="https://sciicons.com" target="_blank" rel="noopener"><span class="ic">🔬</span><span><b>sciicons.com</b><small>Science icons and illustrations to drop into Canva</small></span></a>
+    <a href="https://www.moldraw.com" target="_blank" rel="noopener"><span class="ic">⚛️</span><span><b>moldraw.com</b><small>Draw molecules, check them in 3D, download PNG or SVG</small></span></a>
+    <a href="https://posterscientist.com" target="_blank" rel="noopener"><span class="ic">🧾</span><span><b>posterscientist.com</b><small>Science poster layouts to start from</small></span></a>
+    <a href="https://inkscape.org" target="_blank" rel="noopener"><span class="ic">✒️</span><span><b>Inkscape</b><small>Free vector drawing for clean diagrams and labels</small></span></a>
+    <a href="https://www.blender.org" target="_blank" rel="noopener"><span class="ic">🧊</span><span><b>Blender</b><small>Free 3D modelling and renders of your setup or model</small></span></a>
+  </div>
 </div></div>
+</div>
 
 <div class="wrap">
 <div class="slidesbar">
@@ -433,6 +457,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   document.getElementById('sv-open').onclick=open; document.getElementById('sv-x').onclick=close;
   sv.addEventListener('click',function(e){ if(e.target===sv) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var tb=document.getElementById('tl-btn'), tl=document.getElementById('tl');
+  function tlSet(on){ tl.classList.toggle('on',on); tb.setAttribute('aria-expanded',on?'true':'false'); }
+  tb.onclick=function(e){ e.stopPropagation(); tlSet(!tl.classList.contains('on')); };
+  document.addEventListener('click',function(e){ if(!tl.contains(e.target) && e.target!==tb) tlSet(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') tlSet(false); });
 })();
 (function(){
 var FORMATS=__FORMATS__;
