@@ -258,6 +258,25 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2-disc
   }
 
 
+  {
+    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
+  // ======================= 11. Road to 28 Feb =======================
+  s = S("Title only Day 2", "Day 2: Discussion");
+  title(s, "The road to 28 February");
+  const ms = [["Today", "Your plan", "Main picture, hook, 3 panels"], ["Early Jan", "Rough sketch", "Pencil version, shared on the app"], ["Late Jan", "First draft", "Digital draft, feedback from mentors"], ["Mid Feb", "Final", "Print, build, rehearse your 1-minute pitch"], ["28 Feb", "Showcase", "National Science Day"]];
+  s.addShape(pres.shapes.LINE, { x: 1.2, y: 2.75, w: 10.9, h: 0, line: { color: HEX.dk2, width: 2 }, objectName: "timeline" });
+  for (let i = 0; i < 5; i++) {
+    const x = 0.6 + i * 2.47;
+    s.addShape(pres.shapes.OVAL, { x: x + 0.65, y: 2.4, w: 0.7, h: 0.7, fill: { color: i === 4 ? C.accent1 : ACC[i + 1] }, line: { type: "none" }, objectName: "ms-dot" + i });
+    txt(s, ms[i][0], { x, y: 1.6, w: 2.0, h: 0.5, fontSize: 18, bold: true, align: "center", fontFace: THEME.headFontFace, objectName: "ms-when" + i });
+    txt(s, ms[i][1], { x, y: 3.4, w: 2.0, h: 0.45, fontSize: 18, bold: true, align: "center", objectName: "ms-what" + i });
+    txt(s, ms[i][2], { x, y: 3.9, w: 2.0, h: 1.1, fontSize: 14, align: "center", color: C.text2, objectName: "ms-desc" + i });
+  }
+  txt(s, "Suggested milestones. Check the dates with your mentors.", { x: 0.6, y: 5.5, w: 12.1, h: 0.4, fontSize: 14, italic: true, color: C.text2, objectName: "ms-note" });
+  s.addNotes("These dates are suggestions, not from IISER. The showcase on 28 Feb is from Amogh's programme email.");
+
+  }
+
   }
   fs.mkdirSync("/home/user/lodhagenius/workshop", { recursive: true });
   await pres.writeFile({ fileName: OUT });

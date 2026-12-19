@@ -116,7 +116,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // ======================= 2. Today's plan =======================
   s = S("Title only", "Day 1: Welcome");
   title(s, "Today's plan");
-  const agenda = ["What you shared", "The 5-second test + great examples", "Five principles + an everyday example", "Formats, layouts and tools", "MolDraw and Canva", "Your plans: feedback", "Sketch sprint", "Road to 28 Feb and tomorrow"];
+  const agenda = ["What you shared", "The 5-second test + great examples", "Five principles + an everyday example", "Formats, layouts and tools", "MolDraw and Canva", "Your plans: feedback", "Sketch sprint", "Before tomorrow"];
   txt(s, agenda.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < agenda.length - 1 } })), { x: 0.8, y: 1.5, w: 9.5, h: 5.2, fontSize: 22, paraSpaceAfter: 10, objectName: "agenda-list" });
   await iconCircle(s, "TbCalendar", 10.6, 2.4, 1.8, C.accent3, "agenda-icon");
   s.addNotes("Two hours, with a 2-3 minute break after the first hour (around 5:30, Amogh's suggestion). Most of the second hour is about YOUR plans. Timing for you: 4:35 what you shared, 4:45 5-second test, 4:55 principles, 5:30 break, 5:33 formats/tools/Canva, 5:50 feedback, 6:10 sketch sprint, 6:30 end.");
@@ -922,24 +922,6 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   txt(s, "Pencil and paper. Stick figures are fine. Hold your sketch up to the camera at the end, and we'll look at three together.", { x: 1.65, y: 5.35, w: 11.1, h: 0.9, fontSize: 18, objectName: "sprint-rules" });
   s.addNotes("Timer 10 min. Camera on for show-and-tell. Pick one from three different families.");
 
-  {
-    const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
-  // ======================= 11. Road to 28 Feb =======================
-  s = S("Title only", "Day 1: Wrap-up");
-  title(s, "The road to 28 February");
-  const ms = [["Today", "Your plan", "Main picture, hook, 3 panels"], ["Early Jan", "Rough sketch", "Pencil version, shared on the app"], ["Late Jan", "First draft", "Digital draft, feedback from mentors"], ["Mid Feb", "Final", "Print, build, rehearse your 1-minute pitch"], ["28 Feb", "Showcase", "National Science Day"]];
-  s.addShape(pres.shapes.LINE, { x: 1.2, y: 2.75, w: 10.9, h: 0, line: { color: HEX.dk2, width: 2 }, objectName: "timeline" });
-  for (let i = 0; i < 5; i++) {
-    const x = 0.6 + i * 2.47;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.65, y: 2.4, w: 0.7, h: 0.7, fill: { color: i === 4 ? C.accent1 : ACC[i + 1] }, line: { type: "none" }, objectName: "ms-dot" + i });
-    txt(s, ms[i][0], { x, y: 1.6, w: 2.0, h: 0.5, fontSize: 18, bold: true, align: "center", fontFace: THEME.headFontFace, objectName: "ms-when" + i });
-    txt(s, ms[i][1], { x, y: 3.4, w: 2.0, h: 0.45, fontSize: 18, bold: true, align: "center", objectName: "ms-what" + i });
-    txt(s, ms[i][2], { x, y: 3.9, w: 2.0, h: 1.1, fontSize: 14, align: "center", color: C.text2, objectName: "ms-desc" + i });
-  }
-  txt(s, "Suggested milestones. Check the dates with your mentors.", { x: 0.6, y: 5.5, w: 12.1, h: 0.4, fontSize: 14, italic: true, color: C.text2, objectName: "ms-note" });
-  s.addNotes("These dates are suggestions, not from IISER. The showcase on 28 Feb is from Amogh's programme email.");
-
-  }
   // ======================= 23. Before tomorrow =======================
   s = S("Section dark", "Day 1: Wrap-up");
   title(s, "Before tomorrow, 4:30 pm");
