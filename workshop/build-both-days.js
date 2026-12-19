@@ -217,61 +217,25 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   });
   s.addNotes("Everyone who has shared a plan on the app so far, grouped by topic (the same groups as tomorrow's team rooms). Titles shortened a little to fit. If you're not on this list yet, post your plan on the app tonight.");
 
-  // ======================= 16b. Where plans are =======================
-  s = S("Title only", "Day 1: Welcome");
-  title(s, "Where your plans are right now");
-  const stage = [
-    ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma", 3],
-    ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram", 18],
-    ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk", 9],
-    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
-  for (let i = 0; i < 4; i++) {
-    const x = 0.6 + i * 3.1;
-    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
-    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
-    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
-    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
-    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
-  }
-  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
-  s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
-
-  // ======================= 16c. What you asked for =======================
-  s = S("Title only", "Day 1: Welcome");
-  title(s, "What you asked for help with");
-  const ask = [
-    ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
-    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
-    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya", "Formats + Day 2: beyond posters"],
-    ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
-    ["TbBrush", "New tools for illustration", "Abhiram", "Free tools slide"],
-    ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
-  for (let i = 0; i < 6; i++) {
-    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 5.9, 1.5, "ask-card" + i);
-    await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
-    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
-  }
-  s.addNotes("From the 'Anything you'd like help with?' box and comments. 16 of 33 asked for something; the arrow says where in the workshop we cover it.");
-
   // ======================= 5b. Sketch collage =======================
   s = S("Title only", "Day 1: Welcome");
   title(s, "Sketches you've already shared");
   const SK = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
   const sk = [
-    [SK + "31-Chinmayee_Alhat.jpeg", 0.6, 1.45, 3.11, 4.55, "Chinmayee Alhat", "The Last Carbon"],
-    [SK + "5-Sharadha_T.jpeg", 4.25, 1.45, 4.09, 2.9, "Sharadha T", "MOFs with gamma cyclodextrins"],
-    [SK + "16-Unma_Kaushik.jpeg", 4.25, 4.85, 3.48, 1.4, "Unma Kaushik", "Debris in glacial melt"]];
+    [SK + "31-Chinmayee_Alhat.jpeg", 0.6, 1.45, 2.8, 4.1, "Chinmayee Alhat", "The Last Carbon"],
+    [SK + "5-Sharadha_T.jpeg", 3.8, 1.45, 2.89, 2.05, "Sharadha T", "MOFs with \u03B3-cyclodextrins"],
+    [SK + "37-Nandini_Gapchup_crop.jpeg", 6.94, 1.45, 2.25, 2.05, "Nandini Gapchup", "Normal vs drug-treated cells"],
+    [SK + "16-Unma_Kaushik.jpeg", 3.8, 4.15, 3.48, 1.4, "Unma Kaushik", "Debris in glacial melt"]];
   for (let i = 0; i < sk.length; i++) {
     const [p, x, y, w, h, who, what] = sk[i];
     s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "sk-frame" + i });
     s.addImage({ path: p, x, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "sk-img" + i });
-    s.addText([{ text: who, options: { bold: true } }, { text: "  ·  " + what, options: { color: C.text2 } }], { x, y: y + h + 0.12, w: 5.0, h: 0.35, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "sk-label" + i });
+    s.addText([{ text: who, options: { bold: true, breakLine: true } }, { text: what, options: { color: C.text2 } }], { x, y: y + h + 0.1, w: Math.max(w, 2.6), h: 0.5, fontSize: 11, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "sk-label" + i });
   }
   // right column
   const rx = 9.5;
   await iconCircle(s, "TbPhoto", rx, 1.5, 0.8, C.accent2, "sk-icon");
-  txt(s, "3 of 33", { x: rx + 1.0, y: 1.55, w: 2.2, h: 0.7, fontSize: 32, bold: true, color: C.accent2, fontFace: THEME.headFontFace, valign: "middle", objectName: "sk-count" });
+  txt(s, "4 of 37", { x: rx + 1.0, y: 1.55, w: 2.2, h: 0.7, fontSize: 32, bold: true, color: C.accent2, fontFace: THEME.headFontFace, valign: "middle", objectName: "sk-count" });
   txt(s, "plans came with a sketch", { x: rx, y: 2.45, w: 3.2, h: 0.4, fontSize: 15, color: C.text2, objectName: "sk-count-label" });
   txt(s, [
     { text: "A main picture you can't miss", options: { bullet: true, breakLine: true } },
@@ -280,37 +244,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   ], { x: rx, y: 3.2, w: 3.2, h: 1.6, fontSize: 15, paraSpaceAfter: 6, objectName: "sk-lessons" });
   card(s, rx, 5.0, 3.2, 1.55, "sk-cta", C.accent3);
   txt(s, "Pencil sketches count. Bring yours tomorrow!", { x: rx + 0.25, y: 5.15, w: 2.75, h: 1.25, fontSize: 16, bold: true, valign: "middle", objectName: "sk-cta-text" });
-  s.addNotes("All three sketches uploaded to the app, shown with the students' names. Chinmayee's already uses a main picture, zoom bubbles and a week-by-week strip: ask her to say one sentence about it.");
-
-  // ======================= 5c. One slide per sketch =======================
-  const SKD = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
-  const each = [
-    [SKD + "31-Chinmayee_Alhat.jpeg", 957, 1400, "Chinmayee Alhat", "The Last Carbon: microbes that eat plastic",
-      ["The jar is the main picture, labelled layer by layer", "Zoom bubbles: microscope view, pH, carbon-to-sulfur", "Week 1 → final day strip shows change", "Before/after scale makes the result visible"],
-      ["Add a question under the title: \u201CCan microbes eat our plastic bags?\u201D", "Fewer leaves and stars so the jar stands out even more"]],
-    [SKD + "5-Sharadha_T.jpeg", 1280, 908, "Sharadha T", "Metal-organic frameworks with gamma cyclodextrins",
-      ["Clear labelled MOF unit with the guest molecule inside", "Two synthesis methods drawn side by side"],
-      ["Make the MOF the hero: many repeating units, like a building", "Add your hook: a football field in a ketchup sachet", "Colour-code metals vs linkers, with a small legend"]],
-    [SKD + "16-Unma_Kaushik.jpeg", 921, 370, "Unma Kaushik", "Debris inside glacier ice",
-      ["Simple setup anyone can read in seconds", "Labels point straight at the parts"],
-      ["Draw the same block before and after melting", "Put a clean-ice block next to it for comparison", "Place your melt-vs-debris graph beside the drawing"]]];
-  for (let i = 0; i < each.length; i++) {
-    const [p, pw0, ph0, who, what, good, tryit] = each[i];
-    s = S("Title only", "Day 1: Welcome");
-    title(s, who + "'s sketch");
-    const bx = 0.6, by = 1.45, bw = 6.2, bh = 5.15;
-    let w = bw, h = bw * ph0 / pw0; if (h > bh) { h = bh; w = bh * pw0 / ph0; }
-    const y = by + (bh - h) / 2;
-    s.addShape(pres.shapes.RECTANGLE, { x: bx - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "one-frame" });
-    s.addImage({ path: p, x: bx, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "one-img" });
-    const rx = Math.max(bx + w + 0.5, 6.4), rw = 12.73 - rx;
-    txt(s, what, { x: rx, y: 1.45, w: rw, h: 0.75, fontSize: 16, italic: true, color: C.text2, objectName: "one-what" });
-    card(s, rx, 2.3, rw, 2.0, "one-good-card");
-    txt(s, [{ text: "What works", options: { bold: true, fontSize: 16, color: C.accent2, breakLine: true } }].concat(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1 } }))), { x: rx + 0.25, y: 2.45, w: rw - 0.45, h: 1.75, fontSize: 14, paraSpaceAfter: 4, objectName: "one-good" });
-    card(s, rx, 4.5, rw, 2.1, "one-try-card");
-    txt(s, [{ text: "One idea to try", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } }].concat(tryit.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < tryit.length - 1 } }))), { x: rx + 0.25, y: 4.65, w: rw - 0.45, h: 1.85, fontSize: 14, paraSpaceAfter: 4, objectName: "one-try" });
-    s.addNotes("Ask " + who.split(" ")[0] + " to explain the sketch in one sentence first, then share the feedback. Invite one classmate to add an idea in chat.");
-  }
+  s.addNotes("All four sketches uploaded to the app, shown with the students' names. Chinmayee's already uses a main picture, zoom bubbles and a week-by-week strip: ask her to say one sentence about it.");
 
   // ======================= 4. The 5-second test =======================
   s = S("Title only", "Day 1: Welcome");
@@ -565,11 +499,48 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s.addText("Ten project families, and one idea to try for each", { placeholder: "body" });
   await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent2, "clinic");
 
+  // ======================= 16b. Where plans are =======================
+  s = S("Title only", "Day 1: Your plans");
+  title(s, "Where your plans are right now");
+  const stage = [
+    ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma, Nandini", 4],
+    ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram, Shiven, Aarya", 20],
+    ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk, Soham", 10],
+    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
+  for (let i = 0; i < 4; i++) {
+    const x = 0.6 + i * 3.1;
+    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
+    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
+    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
+    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
+    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
+  }
+  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
+  s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
+
+  // ======================= 16c. What you asked for =======================
+  s = S("Title only", "Day 1: Your plans");
+  title(s, "What you asked for help with");
+  const ask = [
+    ["TbUsers", "Reach kids and professors alike", "Kalapi, Atharv, Anay, Mithun, Zohair, Kavya", "Principle 2: build layers"],
+    ["TbLayoutBoard", "Organise a poster, choose what to keep", "Aayush, Arshika, Aditya", "Poster anatomy + Day 2 makeover"],
+    ["TbHandClick", "Make it interactive or a model", "Ira, Kavya, Aarya", "Formats + Day 2: beyond posters"],
+    ["TbMathFunction", "Show the maths without making it dull", "Pratyush", "Spotlight: making maths visible"],
+    ["TbBrush", "Drawing skills and tools", "Abhiram, Shiven", "Free tools + Canva"],
+    ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
+  for (let i = 0; i < 6; i++) {
+    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
+    card(s, x, y, 5.9, 1.5, "ask-card" + i);
+    await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
+    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
+  }
+  s.addNotes("From the 'Anything you'd like help with?' box and comments. 18 of 37 asked for something; the arrow says where in the workshop we cover it.");
+
   // ======================= 16. Clusters =======================
   s = S("Title only", "Day 1: Your plans");
-  title(s, "Your 33 plans fall into 10 families");
-  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
-    ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Arjun B."]];
+  title(s, "Your 37 plans fall into 10 families");
+  const fam = [["TbRecycle", "Plastic-eating microbes", "Kalapi, Mithun, Arshika, Chinmayee"], ["TbTelescope", "Telescope & occultations", "Arnav, Aayush, Ishaan, Reyansh, Aarya"], ["TbDroplet", "River water", "Sarthak, Arjun G., Paarth, Aaradhya"], ["TbSun", "Light", "Atharv, Siddharth, Ankur, Shiven"], ["TbFlask", "Dye clean-up", "Anay, Aadit"],
+    ["TbSnowflake", "Glacier ice & debris", "Unma, Kanishk"], ["TbBuildingCommunity", "Fair city planning", "Ira, Pratyush"], ["TbMathFunction", "Maths & computing", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair"], ["TbMicroscope", "Biology lab", "Hanika, Kavya, Aditya, Nandini"], ["TbAtom", "Chemistry & devices", "Sharadha, Deeptangshu, Soham, Arjun B."]];
   for (let i = 0; i < 10; i++) {
     const x = 0.6 + (i % 5) * 2.47, y = 1.5 + Math.floor(i / 5) * 2.65;
     card(s, x, y, 2.27, 2.45, "fam-card" + i);
@@ -674,6 +645,39 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Light family (Atharv, Siddharth, Ankur): your laser + talcum powder demo IS the illustration. Build a poster around a live beam.");
 
+  // ======================= 5c. One slide per sketch =======================
+  const SKD = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
+  const each = [
+    [SKD + "31-Chinmayee_Alhat.jpeg", 957, 1400, "Chinmayee Alhat", "The Last Carbon: microbes that eat plastic",
+      ["The jar is the main picture, labelled layer by layer", "Zoom bubbles: microscope view, pH, carbon-to-sulfur", "Week 1 → final day strip shows change", "Before/after scale makes the result visible"],
+      ["Add a question under the title: \u201CCan microbes eat our plastic bags?\u201D", "Fewer leaves and stars so the jar stands out even more"]],
+    [SKD + "5-Sharadha_T.jpeg", 1280, 908, "Sharadha T", "Metal-organic frameworks with gamma cyclodextrins",
+      ["Clear labelled MOF unit with the guest molecule inside", "Two synthesis methods drawn side by side"],
+      ["Make the MOF the hero: many repeating units, like a building", "Add your hook: a football field in a ketchup sachet", "Colour-code metals vs linkers, with a small legend"]],
+    [SKD + "16-Unma_Kaushik.jpeg", 921, 370, "Unma Kaushik", "Debris inside glacier ice",
+      ["Simple setup anyone can read in seconds", "Labels point straight at the parts"],
+      ["Draw the same block before and after melting", "Put a clean-ice block next to it for comparison", "Place your melt-vs-debris graph beside the drawing"]],
+    [SKD + "37-Nandini_Gapchup_crop.jpeg", 780, 710, "Nandini Gapchup", "Normal vs drug-treated mitochondria",
+      ["Side-by-side comparison is the main picture", "Labels point to what you measure: number, intensity, boundary", "Space for the numbers right below"],
+      ["Make the two halves look different: bright, long mitochondria vs broken, dim ones", "Title as a question: \u201CWhat does Antimycin A do to a cell's power stations?\u201D", "Use your real microscope images, with the numbers on them"]]];
+  for (let i = 0; i < each.length; i++) {
+    const [p, pw0, ph0, who, what, good, tryit] = each[i];
+    s = S("Title only", "Day 1: Your plans");
+    title(s, who + "'s sketch");
+    const bx = 0.6, by = 1.45, bw = 6.2, bh = 5.15;
+    let w = bw, h = bw * ph0 / pw0; if (h > bh) { h = bh; w = bh * pw0 / ph0; }
+    const y = by + (bh - h) / 2;
+    s.addShape(pres.shapes.RECTANGLE, { x: bx - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "one-frame" });
+    s.addImage({ path: p, x: bx, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "one-img" });
+    const rx = Math.max(bx + w + 0.5, 6.4), rw = 12.73 - rx;
+    txt(s, what, { x: rx, y: 1.45, w: rw, h: 0.75, fontSize: 16, italic: true, color: C.text2, objectName: "one-what" });
+    card(s, rx, 2.3, rw, 2.0, "one-good-card");
+    txt(s, [{ text: "What works", options: { bold: true, fontSize: 16, color: C.accent2, breakLine: true } }].concat(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1 } }))), { x: rx + 0.25, y: 2.45, w: rw - 0.45, h: 1.75, fontSize: 14, paraSpaceAfter: 4, objectName: "one-good" });
+    card(s, rx, 4.5, rw, 2.1, "one-try-card");
+    txt(s, [{ text: "One idea to try", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } }].concat(tryit.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < tryit.length - 1 } }))), { x: rx + 0.25, y: 4.65, w: rw - 0.45, h: 1.85, fontSize: 14, paraSpaceAfter: 4, objectName: "one-try" });
+    s.addNotes("Ask " + who.split(" ")[0] + " to explain the sketch in one sentence first, then share the feedback. Invite one classmate to add an idea in chat.");
+  }
+
   // ======================= 22. Sketch sprint =======================
   pres.addSection({ title: "Day 1: Wrap-up" });
   s = S("Title only", "Day 1: Wrap-up");
@@ -726,7 +730,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   s = S("Title only Day 2", "Day 2: Welcome");
   title(s, "Today's plan");
   const agenda = [
-    ["4:30", "Recap + your hooks", "TbMessageCircle"], ["4:40", "Makeover + example", "TbBrush"], ["5:05", "Team rooms: plan it", "TbUsers"], ["5:30", "2-minute break", "TbCoffee"],
+    ["4:30", "Recap + your hooks", "TbMessageCircle"], ["4:40", "Examples, makeover, molecules", "TbBrush"], ["5:05", "Team rooms: plan it", "TbUsers"], ["5:30", "2-minute break", "TbCoffee"],
     ["5:33", "Gallery walk", "TbEye"], ["6:05", "Beyond posters", "TbCube"], ["6:20", "Road to 28 Feb", "TbRoute"], ["6:28", "Thank you", "TbSparkles"],
   ];
   for (let i = 0; i < agenda.length; i++) {
@@ -759,38 +763,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   pres.addSection({ title: "Day 2: Live makeover" });
   s = S("Section dark", "Day 2: Live makeover");
   title(s, "Live makeover");
-  s.addText("Watch one real plan turn from a wall of text into a poster plan", { placeholder: "body" });
+  s.addText("Three everyday examples, then one real plan turned into a poster plan", { placeholder: "body" });
   await iconCircle(s, "TbBrush", 10.3, 2.6, 2.0, C.accent4, "makeover");
-
-  // ======================= 5. Before / after =======================
-  s = S("Title only Day 2", "Day 2: Live makeover");
-  title(s, "From a summary to a poster plan");
-  // before
-  txt(s, "BEFORE", { x: 0.6, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent1, objectName: "before-label" });
-  card(s, 0.6, 1.9, 5.6, 4.7, "before-card");
-  txt(s, [
-    { text: "The Last Carbon: Biostimulation of LDPE-Degrading Microbes in Modified Winogradsky Columns", options: { bold: true, breakLine: true } },
-    { text: "We're building mini layered mud ecosystems in clear plastic bottles, called Winogradsky columns, using soil, water, and a couple of simple nutrients. Different kinds of microbes naturally settle into colorful layers from top to bottom depending on how much light and oxygen they like. Inside each bottle, we place strips of everyday LDPE plastic…", options: { color: C.text2 } },
-  ], { x: 0.9, y: 2.15, w: 5.0, h: 4.2, fontSize: 14, paraSpaceAfter: 8, objectName: "before-text" });
-  s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: 6.35, y: 3.85, w: 0.6, h: 0.6, altText: "arrow", objectName: "ba-arrow" });
-  // after: wireframe poster
-  txt(s, "AFTER", { x: 7.1, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent2, objectName: "after-label" });
-  const ax = 7.1, ay = 1.9;
-  s.addShape(pres.shapes.RECTANGLE, { x: ax, y: ay, w: 5.6, h: 4.7, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "after-frame" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "after-title-bg" });
-  s.addText("Can mud in a bottle eat our plastic bags?", { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "after-title" });
-  // hero jar
-  const jx = ax + 2.2, jy = ay + 1.0;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: jx, y: jy, w: 1.2, h: 2.2, rectRadius: 0.18, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "jar" });
-  ["CFE8F7", "A6D785", "7CB342", "C2185B", "8E5A9B", "3E3A2E"].forEach((b, i) => s.addShape(pres.shapes.RECTANGLE, { x: jx + 0.09, y: jy + 0.22 + i * 0.31, w: 1.02, h: 0.31, fill: { color: b }, line: { type: "none" }, objectName: "jar-band" + i }));
-  txt(s, "Main picture: the real jar", { x: ax + 0.3, y: ay + 1.9, w: 1.8, h: 0.6, fontSize: 12, italic: true, color: C.text2, objectName: "hero-note" });
-  const pn = [["Why?", "Plastic bags last for centuries"], ["How?", "One change per jar, 3 jars each"], ["Found", "Which jar ate the most plastic"]];
-  for (let i = 0; i < 3; i++) {
-    const x = ax + 0.25 + i * 1.72;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ay + 3.4, w: 1.6, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "after-panel" + i });
-    s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: pn[i][1], options: { fontSize: 11 } }], { x: x + 0.08, y: ay + 3.45, w: 1.44, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "after-panel-text" + i });
-  }
-  s.addNotes("Do this live on screen in Canva or Slides: 1) find the main picture, 2) rewrite the title as a question, 3) split the rest into Why / How / What we found. About 20 minutes. Kalapi's summary used with her plan from the app.");
 
   // ======================= 5b. Imaginary example project =======================
   const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
@@ -828,7 +802,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     s.addText(co[i][0], { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "co-n" + i });
     txt(s, [{ text: co[i][1], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: co[i][2], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: "co" + i });
   }
-  s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project?");
+  s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project? About 3 minutes.");
 
   // ======================= 5b2/5b3. Two more example projects =======================
   async function exampleSlide(o) {
@@ -863,7 +837,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     caption: "two paper bags on the kitchen shelf, photographed every morning",
     panels: [["Why?", "Fruit at home goes bad before we eat it"], ["How?", "2 bags, same bananas, one with an apple, 6 days"], ["Found", "With the apple: brown in 3 days, not 6"]],
     callouts: [["Everyday mystery", "Everyone has seen a banana go brown"], ["Side by side", "Same days, two rows: the difference jumps out"], ["Time as a strip", "Day 1 \u00B7 Day 3 \u00B7 Day 6, not a long table"], ["One line of science", "Apples give off ethylene, a ripening gas"]],
-    notes: "Imaginary project with made-up numbers. The science is real: ripe apples release ethylene, a plant hormone that speeds up ripening. Point out that the 'why it happens' is one line, placed after the picture has made people curious.",
+    notes: "Imaginary project with made-up numbers. The science is real: ripe apples release ethylene, a plant hormone that speeds up ripening. Point out that the 'why it happens' is one line, placed after the picture has made people curious. About 2–3 minutes.",
     draw: async (px0, py0) => {
       const rows = [["Banana alone", ["F4D03F", "F4D03F", "8D6E3F"], false], ["Banana + apple", ["F4D03F", "8D6E3F", "5D4037"], true]];
       const days = ["Day 1", "Day 3", "Day 6"];
@@ -884,7 +858,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     caption: "each route timed with a phone stopwatch, 5 mornings each",
     panels: [["Why?", "Late for assembly twice a week"], ["How?", "3 routes, 5 mornings each, average time"], ["Found", "Shortcut saves 6 minutes: 30 minutes a week"]],
     callouts: [["Map as the picture", "Home, school and the three routes"], ["One colour for the winner", "Grey out the others"], ["Numbers on the map", "Minutes sit on each route"], ["So what?", "6 minutes a day = 30 minutes a week"]],
-    notes: "Imaginary project with made-up numbers, for the maths, computing and city-planning teams: a route map is a graph, the routes are edges, and the time is the weight. The same idea as shortest-path and facility-location projects.",
+    notes: "Imaginary project with made-up numbers, for the maths, computing and city-planning teams: a route map is a graph, the routes are edges, and the time is the weight. The same idea as shortest-path and facility-location projects. About 2–3 minutes.",
     draw: async (px0, py0) => {
       const hx = px0 + 1.0, sx = px0 + 6.0, my = py0 + 2.1;
       const grey = "B8B6C6", win = C.accent2;
@@ -909,6 +883,36 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     },
   });
 
+  // ======================= 5. Before / after =======================
+  s = S("Title only Day 2", "Day 2: Live makeover");
+  title(s, "From a summary to a poster plan");
+  // before
+  txt(s, "BEFORE", { x: 0.6, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent1, objectName: "before-label" });
+  card(s, 0.6, 1.9, 5.6, 4.7, "before-card");
+  txt(s, [
+    { text: "The Last Carbon: Biostimulation of LDPE-Degrading Microbes in Modified Winogradsky Columns", options: { bold: true, breakLine: true } },
+    { text: "We're building mini layered mud ecosystems in clear plastic bottles, called Winogradsky columns, using soil, water, and a couple of simple nutrients. Different kinds of microbes naturally settle into colorful layers from top to bottom depending on how much light and oxygen they like. Inside each bottle, we place strips of everyday LDPE plastic…", options: { color: C.text2 } },
+  ], { x: 0.9, y: 2.15, w: 5.0, h: 4.2, fontSize: 14, paraSpaceAfter: 8, objectName: "before-text" });
+  s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: 6.35, y: 3.85, w: 0.6, h: 0.6, altText: "arrow", objectName: "ba-arrow" });
+  // after: wireframe poster
+  txt(s, "AFTER", { x: 7.1, y: 1.45, w: 5.6, h: 0.4, fontSize: 14, bold: true, color: C.accent2, objectName: "after-label" });
+  const ax = 7.1, ay = 1.9;
+  s.addShape(pres.shapes.RECTANGLE, { x: ax, y: ay, w: 5.6, h: 4.7, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "after-frame" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "after-title-bg" });
+  s.addText("Can mud in a bottle eat our plastic bags?", { x: ax + 0.25, y: ay + 0.2, w: 5.1, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "after-title" });
+  // hero jar
+  const jx = ax + 2.2, jy = ay + 1.0;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: jx, y: jy, w: 1.2, h: 2.2, rectRadius: 0.18, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: "jar" });
+  ["CFE8F7", "A6D785", "7CB342", "C2185B", "8E5A9B", "3E3A2E"].forEach((b, i) => s.addShape(pres.shapes.RECTANGLE, { x: jx + 0.09, y: jy + 0.22 + i * 0.31, w: 1.02, h: 0.31, fill: { color: b }, line: { type: "none" }, objectName: "jar-band" + i }));
+  txt(s, "Main picture: the real jar", { x: ax + 0.3, y: ay + 1.9, w: 1.8, h: 0.6, fontSize: 12, italic: true, color: C.text2, objectName: "hero-note" });
+  const pn = [["Why?", "Plastic bags last for centuries"], ["How?", "One change per jar, 3 jars each"], ["Found", "Which jar ate the most plastic"]];
+  for (let i = 0; i < 3; i++) {
+    const x = ax + 0.25 + i * 1.72;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ay + 3.4, w: 1.6, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "after-panel" + i });
+    s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: pn[i][1], options: { fontSize: 11 } }], { x: x + 0.08, y: ay + 3.45, w: 1.44, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "after-panel-text" + i });
+  }
+  s.addNotes("Do this live on screen in Canva or Slides: 1) find the main picture, 2) rewrite the title as a question, 3) split the rest into Why / How / What we found. About 12 minutes. Kalapi's summary used with her plan from the app.");
+
   // ======================= 5c. Meet MolDraw =======================
   pres.addSection({ title: "Day 2: Drawing molecules" });
   s = S("Title only Day 2", "Day 2: Drawing molecules");
@@ -923,7 +927,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     await iconCircle(s, mds[i][0], 9.25, y + 0.2, 0.75, ACC[i + 1], "mds" + i);
     txt(s, [{ text: mds[i][1], options: { bold: true, breakLine: true, fontSize: 15 } }, { text: mds[i][2], options: { color: C.text2, fontSize: 12 } }], { x: 10.15, y: y + 0.12, w: 2.45, h: 0.9, valign: "middle", objectName: "mds" + i });
   }
-  s.addNotes("Only some teams need this (next slide). Show a quick demo: search a molecule, look at 3D, download PNG, drop it into Canva.");
+  s.addNotes("Only some teams need this (next slide). Show a quick demo: search a molecule, look at 3D, download PNG, drop it into Canva. Keep this and the next slide to about 5 minutes.");
 
   // ======================= 5d. Who draws molecules =======================
   s = S("Title only Day 2", "Day 2: Drawing molecules");
@@ -958,8 +962,8 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   pres.addSection({ title: "Day 2: Team rooms" });
   s = S("Title only Day 2", "Day 2: Team rooms");
   title(s, "Team rooms: 25 minutes to plan it");
-  const rooms = [["TbRecycle", "Room 1", "Microbes + dye clean-up", "Kalapi, Mithun, Arshika, Chinmayee, Anay, Aadit"], ["TbTelescope", "Room 2", "Telescope + light", "Arnav, Aayush, Ishaan, Reyansh, Atharv, Siddharth, Ankur"], ["TbDroplet", "Room 3", "River water + glacier ice", "Sarthak, Arjun G., Paarth, Aaradhya, Unma, Kanishk"],
-    ["TbMathFunction", "Room 4", "Maths, computing, city planning", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair, Ira, Pratyush"], ["TbMicroscope", "Room 5", "Biology lab, chemistry, devices", "Hanika, Kavya, Aditya, Sharadha, Deeptangshu, Arjun B."]];
+  const rooms = [["TbRecycle", "Room 1", "Microbes + dye clean-up", "Kalapi, Mithun, Arshika, Chinmayee, Anay, Aadit"], ["TbTelescope", "Room 2", "Telescope + light", "Arnav, Aayush, Ishaan, Reyansh, Aarya, Atharv, Siddharth, Ankur, Shiven"], ["TbDroplet", "Room 3", "River water + glacier ice", "Sarthak, Arjun G., Paarth, Aaradhya, Unma, Kanishk"],
+    ["TbMathFunction", "Room 4", "Maths, computing, city planning", "Abhiram, Riya, Sharanya, Tejas, Vedant, Zohair, Ira, Pratyush"], ["TbMicroscope", "Room 5", "Biology lab, chemistry, devices", "Hanika, Kavya, Aditya, Nandini, Sharadha, Deeptangshu, Soham, Arjun B."]];
   for (let i = 0; i < 5; i++) {
     const x = 0.6 + i * 2.47;
     card(s, x, 1.5, 2.27, 4.0, "room-card" + i);
