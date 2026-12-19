@@ -18,6 +18,7 @@ export default {
       if (m === "GET" && (r = p.match(/^\/api\/submissions\/(\d+)$/))) return getSubmission(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/img\/(\d+)$/))) return sketch(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/logo\/(lodha-genius|iiser-pune)\.png$/))) return logo(r[1]);
+      if (m === "GET" && (r = p.match(/^\/slides\/(day1\.pdf|day1\/s-\d\d\.jpg)$/))) return slides(r[1], url.searchParams.has("dl"));
       if (m === "POST" && p === "/api/submit") return submit(request, env);
       if (m === "POST" && p === "/api/comments") return addComment(request, env);
 
@@ -166,6 +167,18 @@ function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 
+// Workshop slides: files live in the public GitHub repo; the Worker serves them with the right headers.
+const SLIDES_BASE = "https://raw.githubusercontent.com/rafeequemv1/lodhagenius/main/workshop/slides/";
+async function slides(name, download) {
+  const file = name === "day1.pdf" ? "Illustrating-your-Science-Day1.pdf" : name;
+  const res = await fetch(SLIDES_BASE + file, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!res.ok) return new Response("Not found", { status: 404 });
+  const pdf = file.endsWith(".pdf");
+  const h = { "content-type": pdf ? "application/pdf" : "image/jpeg", "cache-control": "public, max-age=300" };
+  if (pdf) h["content-disposition"] = (download ? "attachment" : "inline") + "; filename=\"Illustrating-your-Science-Day1.pdf\"";
+  return new Response(res.body, { headers: h });
+}
+
 function page() {
   const html = PAGE.replace("__FORMATS__", JSON.stringify(FORMATS));
   return new Response(html, {
@@ -214,6 +227,15 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 section{display:none;padding-top:20px}
 section.on{display:block}
 .intro{background:var(--soft);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.slidesbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1e1a3c;color:#fff;border-radius:14px;padding:14px 16px;margin:16px 0 18px}
+.slidesbar .t{flex:1;min-width:180px}.slidesbar .t b{display:block;font-size:16px}.slidesbar .t small{opacity:.75}
+.slidesbar .btn.small{white-space:nowrap}.slidesbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.sv{position:fixed;inset:0;background:rgba(15,13,30,.92);z-index:100;display:none;flex-direction:column}
+.sv.on{display:flex}.sv-top{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.sv-top b{flex:1;font-size:15px}.sv-x{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.sv-pages{flex:1;overflow-y:auto;padding:0 14px 24px;-webkit-overflow-scrolling:touch}
+.sv-pages img{display:block;width:100%;max-width:1000px;margin:0 auto 12px;border-radius:6px;background:#fff;aspect-ratio:16/9}
+body.noscroll{overflow:hidden}
 .intro p{margin:4px 0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .q{margin:0 0 18px}
@@ -345,6 +367,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 </div></div>
 
 <div class="wrap">
+<div class="slidesbar">
+  <div class="t"><b>📑 Today's slides (Day 1)</b><small>29 slides · view here or download the PDF</small></div>
+  <button type="button" class="btn small" id="sv-open">View slides</button>
+  <a class="btn small ghost" href="/slides/day1.pdf?dl=1" download>Download PDF</a>
+</div>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Day 1 slides">
+  <div class="sv-top"><b>Illustrating your Science · Day 1</b><a class="btn small ghost" href="/slides/day1.pdf?dl=1" download>Download PDF</a><button type="button" class="sv-x" id="sv-x" aria-label="Close">×</button></div>
+  <div class="sv-pages" id="sv-pages"></div>
+</div>
 <section id="v-share">
   <div class="intro">
     <p><b>Tell us what your project is about and how you'd like to draw it.</b></p>
@@ -395,6 +426,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 </div>
 
 <script>
+(function(){
+  var sv=document.getElementById('sv'), pages=document.getElementById('sv-pages'), built=false;
+  function open(){ if(!built){ for(var i=1;i<=29;i++){ var im=document.createElement('img'); im.loading='lazy'; im.alt='Slide '+i; im.src='/slides/day1/s-'+(i<10?'0':'')+i+'.jpg'; pages.appendChild(im);} built=true; } sv.classList.add('on'); document.body.classList.add('noscroll'); }
+  function close(){ sv.classList.remove('on'); document.body.classList.remove('noscroll'); }
+  document.getElementById('sv-open').onclick=open; document.getElementById('sv-x').onclick=close;
+  sv.addEventListener('click',function(e){ if(e.target===sv) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
 (function(){
 var FORMATS=__FORMATS__;
 var KEY=(function(){
