@@ -731,7 +731,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // ======================= 5b. Imaginary example project =======================
   const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
   s = S("Title only Day 2", "Day 2: Live makeover");
-  title(s, "An everyday example: the cold water bottle");
+  title(s, "Example 1: the cold water bottle");
   txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: "ex-tag" });
   // poster frame
   const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
@@ -765,6 +765,85 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     txt(s, [{ text: co[i][1], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: co[i][2], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: "co" + i });
   }
   s.addNotes("An imaginary project everyone can relate to, with made-up numbers. Walk through it before teams plan their own: 1) hook as a question, 2) one main picture, 3) put the result on the picture, 4) Why / How / Found. Then ask: what is the 'three bottles' of your project?");
+
+  // ======================= 5b2/5b3. Two more example projects =======================
+  async function exampleSlide(o) {
+    s = S("Title only Day 2", "Day 2: Live makeover");
+    title(s, o.title);
+    txt(s, "IMAGINARY PROJECT \u00B7 MADE-UP NUMBERS", { x: 0.6, y: 1.25, w: 6, h: 0.35, fontSize: 12, bold: true, color: C.accent1, objectName: o.id + "-tag" });
+    const px0 = 0.6, py0 = 1.7, pw = 7.4, ph = 5.1;
+    s.addShape(pres.shapes.RECTANGLE, { x: px0, y: py0, w: pw, h: ph, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 1.5 }, objectName: o.id + "-frame" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: o.id + "-title-bg" });
+    s.addText(o.hook, { x: px0 + 0.25, y: py0 + 0.2, w: pw - 0.5, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: o.id + "-hook" });
+    await o.draw(px0, py0);
+    txt(s, o.caption, { x: px0 + 0.25, y: py0 + 3.4, w: pw - 0.5, h: 0.3, fontSize: 11, italic: true, align: "center", color: C.text2, objectName: o.id + "-caption" });
+    for (let i = 0; i < 3; i++) {
+      const x = px0 + 0.25 + i * 2.33;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py0 + 3.8, w: 2.2, h: 1.1, rectRadius: 0.06, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: o.id + "-panel" + i });
+      s.addText([{ text: o.panels[i][0], options: { bold: true, breakLine: true, fontSize: 14 } }, { text: o.panels[i][1], options: { fontSize: 11 } }], { x: x + 0.1, y: py0 + 3.85, w: 2.0, h: 1.0, color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-ptext" + i });
+    }
+    for (let i = 0; i < 4; i++) {
+      const y = 1.7 + i * 1.3;
+      card(s, 8.3, y, 4.4, 1.15, o.id + "-co" + i);
+      s.addShape(pres.shapes.OVAL, { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fill: { color: ACC[i] }, line: { type: "none" }, objectName: o.id + "-codot" + i });
+      s.addText(String(i + 1), { x: 8.5, y: y + 0.3, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: o.id + "-con" + i });
+      txt(s, [{ text: o.callouts[i][0], options: { bold: true, breakLine: true, fontSize: 16 } }, { text: o.callouts[i][1], options: { color: C.text2, fontSize: 13 } }], { x: 9.25, y: y + 0.15, w: 3.3, h: 0.9, valign: "middle", objectName: o.id + "-cotext" + i });
+    }
+    s.addNotes(o.notes);
+  }
+
+  // Example 2: banana + apple
+  await exampleSlide({
+    id: "ban", title: "Example 2: the banana and the apple",
+    hook: "Does an apple make your banana go brown faster?",
+    caption: "two paper bags on the kitchen shelf, photographed every morning",
+    panels: [["Why?", "Fruit at home goes bad before we eat it"], ["How?", "2 bags, same bananas, one with an apple, 6 days"], ["Found", "With the apple: brown in 3 days, not 6"]],
+    callouts: [["Everyday mystery", "Everyone has seen a banana go brown"], ["Side by side", "Same days, two rows: the difference jumps out"], ["Time as a strip", "Day 1 \u00B7 Day 3 \u00B7 Day 6, not a long table"], ["One line of science", "Apples give off ethylene, a ripening gas"]],
+    notes: "Imaginary project with made-up numbers. The science is real: ripe apples release ethylene, a plant hormone that speeds up ripening. Point out that the 'why it happens' is one line, placed after the picture has made people curious.",
+    draw: async (px0, py0) => {
+      const rows = [["Banana alone", ["F4D03F", "F4D03F", "8D6E3F"], false], ["Banana + apple", ["F4D03F", "8D6E3F", "5D4037"], true]];
+      const days = ["Day 1", "Day 3", "Day 6"];
+      for (let d = 0; d < 3; d++) txt(s, days[d], { x: px0 + 2.55 + d * 1.6, y: py0 + 0.95, w: 1.3, h: 0.3, fontSize: 12, bold: true, align: "center", color: C.text2, objectName: "ban-day" + d });
+      for (let r = 0; r < 2; r++) {
+        const y = py0 + 1.35 + r * 1.0;
+        txt(s, rows[r][0], { x: px0 + 0.35, y: y + 0.2, w: 1.5, h: 0.5, fontSize: 13, bold: true, objectName: "ban-row" + r });
+        if (rows[r][2]) s.addShape(pres.shapes.OVAL, { x: px0 + 1.85, y: y + 0.18, w: 0.5, h: 0.5, fill: { color: "D32F2F" }, line: { type: "none" }, objectName: "apple" });
+        for (let d = 0; d < 3; d++) s.addShape(pres.shapes.MOON, { x: px0 + 3.0 + d * 1.6, y: y - 0.05, w: 0.4, h: 0.95, rotate: 90, fill: { color: rows[r][1][d] }, line: { color: "6D5A2A", width: 0.75 }, objectName: "banana" + r + d });
+      }
+    },
+  });
+
+  // Example 3: route to school
+  await exampleSlide({
+    id: "rt", title: "Example 3: the way to school",
+    hook: "Is the shortcut to school really shorter?",
+    caption: "each route timed with a phone stopwatch, 5 mornings each",
+    panels: [["Why?", "Late for assembly twice a week"], ["How?", "3 routes, 5 mornings each, average time"], ["Found", "Shortcut saves 6 minutes: 30 minutes a week"]],
+    callouts: [["Map as the picture", "Home, school and the three routes"], ["One colour for the winner", "Grey out the others"], ["Numbers on the map", "Minutes sit on each route"], ["So what?", "6 minutes a day = 30 minutes a week"]],
+    notes: "Imaginary project with made-up numbers, for the maths, computing and city-planning teams: a route map is a graph, the routes are edges, and the time is the weight. The same idea as shortest-path and facility-location projects.",
+    draw: async (px0, py0) => {
+      const hx = px0 + 1.0, sx = px0 + 6.0, my = py0 + 2.1;
+      const grey = "B8B6C6", win = C.accent2;
+      // main road: straight
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: sx - hx - 0.35, h: 0, line: { color: grey, width: 4 }, objectName: "rt-main" });
+      // market lane: up and over
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m1" });
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: py0 + 1.15, w: sx - hx, h: 0, line: { color: grey, width: 4 }, objectName: "rt-m2" });
+      s.addShape(pres.shapes.LINE, { x: sx + 0.35, y: py0 + 1.15, w: 0, h: my + 0.3 - py0 - 1.15, line: { color: grey, width: 4 }, objectName: "rt-m3" });
+      // shortcut: diagonal dip, highlighted
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35, y: my + 0.3, w: (sx - hx) / 2, h: 0.75, line: { color: win, width: 6 }, objectName: "rt-s1" });
+      s.addShape(pres.shapes.LINE, { x: hx + 0.35 + (sx - hx) / 2, y: my + 0.3, w: (sx - hx) / 2 - 0.35 + 0.35, h: 0.75, flipV: true, line: { color: win, width: 6 }, objectName: "rt-s2" });
+      const node = (x, lab, col, id) => {
+        s.addShape(pres.shapes.OVAL, { x, y: my, w: 0.7, h: 0.6, fill: { color: col }, line: { type: "none" }, objectName: id });
+        s.addText(lab, { x: x - 0.2, y: my, w: 1.1, h: 0.6, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" });
+      };
+      node(hx, "Home", C.text1, "rt-home"); node(sx, "School", C.text1, "rt-school");
+      const pill = (x, y, t, col, id) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.9, h: 0.38, rectRadius: 0.19, fill: { color: col }, line: { type: "none" }, objectName: id }); s.addText(t, { x, y, w: 1.9, h: 0.38, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-t" }); };
+      pill(px0 + 2.75, py0 + 0.96, "Market lane \u00B7 22 min", "8F8DA0", "rt-p1");
+      pill(px0 + 2.75, my + 0.11, "Main road \u00B7 18 min", "8F8DA0", "rt-p2");
+      pill(px0 + 2.75, my + 0.85, "Shortcut \u00B7 12 min", win, "rt-p3");
+    },
+  });
 
   // ======================= 5c. Meet MolDraw =======================
   pres.addSection({ title: "Day 2: Drawing molecules" });
