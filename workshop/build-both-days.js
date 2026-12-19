@@ -118,7 +118,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   title(s, "Today's plan");
   const agenda = [
     ["4:30", "Welcome", "TbUsers"], ["4:35", "What you shared", "TbChartInfographic"], ["4:45", "The 5-second test", "TbHourglass"], ["4:55", "Five principles", "TbBulb"],
-    ["5:30", "2-minute break", "TbCoffee"], ["5:33", "Formats & tools", "TbPalette"], ["5:50", "Your plans: feedback", "TbMessageCircle"], ["6:10", "Sketch sprint + tomorrow", "TbPencil"],
+    ["5:30", "2-minute break", "TbCoffee"], ["5:33", "Formats, tools, Canva", "TbPalette"], ["5:50", "Your plans: feedback", "TbMessageCircle"], ["6:10", "Sketch sprint + tomorrow", "TbPencil"],
   ];
   for (let i = 0; i < agenda.length; i++) {
     const col = i % 4, row = Math.floor(i / 4);
@@ -434,6 +434,65 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     txt(s, [{ text: tools[i][1], options: { bold: true, fontSize: 18, breakLine: true } }, { text: tools[i][2], options: { color: C.text2 } }], { x: x + 1.45, y: y + 0.25, w: 4.2, h: 1.1, fontSize: 15, objectName: "tool" + i + "-text" });
   }
   s.addNotes("Abhiram asked for new tools. Sharanya: graph paths can be animated in p5.js or GeoGebra. Ankur: PhET-style sims can be built in p5.js.");
+
+  // ======================= 14b. Canva intro =======================
+  const CV = "/tmp/claude-0/s/584542121378/scratchpad/canva/";
+  const shot = (sl, p, x, y, w, h, alt, id) => {
+    sl.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: id + "-frame" });
+    sl.addImage({ path: CV + p, x, y, w, h, altText: alt, objectName: id });
+  };
+  const num = (sl, n, x, y, fill, id) => {
+    sl.addShape(pres.shapes.OVAL, { x, y, w: 0.46, h: 0.46, fill: { color: fill }, line: { color: "FFFFFF", width: 2 }, objectName: id + "-dot" });
+    sl.addText(String(n), { x, y, w: 0.46, h: 0.46, fontSize: 15, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id + "-num" });
+  };
+
+  // A. Meet Canva
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Meet Canva: design in your browser");
+  shot(s, "home.png", 0.6, 1.4, 12.1, 2.9, "Canva home screen with search bar and design types such as Presentation, Poster and Custom size", "cv-home");
+  const cst = [["1", "Sign in free", "canva.com with a free account. Ask your school about Canva for Education."], ["2", "Pick a size", "Poster, Presentation, Infographic, or Custom size for an exact print size"], ["3", "Template or blank", "Search \u201Cscience poster\u201D or \u201Cinfographic\u201D, then make it your own"]];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.6 + i * 4.1;
+    card(s, x, 4.65, 3.85, 1.95, "cv-step" + i);
+    num(s, cst[i][0], x + 0.25, 4.85, ACC[i], "cv-step" + i);
+    txt(s, cst[i][1], { x: x + 0.9, y: 4.88, w: 2.8, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "cv-step-name" + i });
+    txt(s, cst[i][2], { x: x + 0.25, y: 5.45, w: 3.4, h: 1.05, fontSize: 14, color: C.text2, objectName: "cv-step-desc" + i });
+  }
+  s.addNotes("Live: open canva.com, click Poster or Custom size. Students can follow along on their own laptop or phone.");
+
+  // B. Editor tour
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "The Canva editor in one minute");
+  const ew = 8.6, eh = 8.6 * 946 / 1920, ex = 0.6, ey = 1.45, k = ew / 1920;
+  shot(s, "editor.png", ex, ey, ew, eh, "Canva editor with the side panel on the left, a blank page in the middle and page controls at the bottom", "cv-editor");
+  const pts = [[1, 80, 300], [2, 995, 440], [3, 815, 845], [4, 1830, 90], [5, 88, 75]];
+  pts.forEach((p, i) => num(s, p[0], ex + p[1] * k - 0.23, ey + p[2] * k - 0.23, ACC[i], "cv-pt" + i));
+  const leg = [["Side panel", "Templates, Elements, Text, Uploads"], ["Your page", "Click to edit, drag to move, corners to resize"], ["Pages", "Add a page or slide with +"], ["Present / Share", "Show it, or invite your teammates"], ["File → Download", "PDF for printing, PNG for the app"]];
+  for (let i = 0; i < 5; i++) {
+    const y = 1.45 + i * 0.98;
+    num(s, i + 1, 9.6, y + 0.05, ACC[i], "cv-leg" + i);
+    txt(s, [{ text: leg[i][0], options: { bold: true, fontSize: 16, breakLine: true } }, { text: leg[i][1], options: { color: C.text2 } }], { x: 10.2, y, w: 2.55, h: 0.9, fontSize: 13, objectName: "cv-leg-text" + i });
+  }
+  s.addNotes("Tip: work as a team in one design. Share → invite by email, everyone edits together.");
+
+  // C. Elements
+  s = S("Title only", "Day 1: Formats and tools");
+  title(s, "Elements: building blocks for science visuals");
+  const pan = [["elements.png", 521, 882, "Elements", "Canva Elements panel: Shapes, Graphics, Photos, Charts, Tables, Frames"], ["shapes.png", 556, 893, "Shapes & arrows", "Canva Shapes panel: lines, basic shapes, arrows, flowchart shapes"], ["graphics.png", 495, 899, "Graphics", "Canva Graphics panel with icons and animations"]];
+  let cpx = 0.6;
+  for (let i = 0; i < 3; i++) {
+    const h = 4.2, w = h * pan[i][1] / pan[i][2];
+    shot(s, pan[i][0], cpx, 1.45, w, h, pan[i][4], "cv-pan" + i);
+    txt(s, pan[i][3], { x: cpx, y: 5.8, w: w, h: 0.35, fontSize: 14, bold: true, align: "center", objectName: "cv-pan-label" + i });
+    cpx += w + 0.3;
+  }
+  const tips = [["TbVectorBezier", "Shapes + arrows", "Diagrams, setups, flowcharts"], ["TbZoomIn", "Search graphics", "\u201Cmicroscope\u201D, \u201Cbacteria\u201D, \u201CDNA\u201D, \u201Ctelescope\u201D"], ["TbChartLine", "Charts & Tables", "Turn your data into a clear graph"], ["TbPhoto", "Uploads", "Add your sketch or lab photos"], ["TbStars", "Crown = Pro (paid)", "Pick items without the crown"]];
+  for (let i = 0; i < 5; i++) {
+    const y = 1.45 + i * 1.0;
+    await iconCircle(s, tips[i][0], 8.95, y + 0.05, 0.6, ACC[i], "cv-tip" + i);
+    txt(s, [{ text: tips[i][1], options: { bold: true, fontSize: 15, breakLine: true } }, { text: tips[i][2], options: { color: C.text2 } }], { x: 9.7, y, w: 3.05, h: 0.9, fontSize: 13, objectName: "cv-tip-text" + i });
+  }
+  s.addNotes("Demo: drag an arrow and a circle, search 'bacteria' in Graphics, upload a sketch photo. About 3 minutes.");
 
   // ======================= 15. Section: your plans =======================
   pres.addSection({ title: "Day 1: Your plans" });
