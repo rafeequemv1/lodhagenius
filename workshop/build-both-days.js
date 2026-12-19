@@ -262,6 +262,74 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Ask: think of a poster you remember. What made you stop? Take 2-3 answers in chat.");
 
+  // ======================= 4a. 5-second test: bad vs good poster =======================
+  const PW = 4.0, PH = 5.5;
+  async function badPoster(x, y, k) {
+    const f = n => n * k;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: PW * k, h: PH * k, fill: { color: "D6EAF8" }, line: { color: "8F8DA0", width: 1 }, objectName: "bad-frame" });
+    txt(s, "Quantitative Assessment of Volumetric Water Loss Attributable to Faucet Leakage in Residential and Institutional Settings: A Preliminary Investigation", { x: x + f(0.15), y: y + f(0.1), w: f(3.7), h: f(0.55), fontSize: f(9), bold: true, color: "2E4053", align: "center", objectName: "bad-title" });
+    txt(s, "Student A, Student B, Student C, Student D \u00B7 Department of Science \u00B7 Imaginary School", { x: x + f(0.15), y: y + f(0.66), w: f(3.7), h: f(0.15), fontSize: f(5), color: "7F8C8D", align: "center", objectName: "bad-auth" });
+    const para = "Water scarcity is an increasingly significant concern in many regions. Leaking faucets represent a frequently overlooked contributor to domestic water wastage. In this preliminary investigation, the volumetric loss associated with a continuously dripping faucet was quantified under controlled conditions using a graduated cylinder over defined time intervals, and the results were extrapolated to daily, weekly and monthly estimates.";
+    const col = (cx, items) => { let cy = y + f(0.9); items.forEach(([h, body, hc], i) => { txt(s, h, { x: cx, y: cy, w: f(1.75), h: f(0.16), fontSize: f(7), bold: true, color: hc, objectName: "bad-h" + cx + i }); txt(s, body, { x: cx, y: cy + f(0.17), w: f(1.75), h: f(0.85), fontSize: f(4.3), color: "566573", objectName: "bad-p" + cx + i }); cy += f(1.05); }); };
+    col(x + f(0.15), [["ABSTRACT", para, "C0392B"], ["1. INTRODUCTION", para, "D35400"], ["2. MATERIALS AND METHODS", para + " A stopwatch was used.", "27AE60"], ["3. HYPOTHESIS", para, "8E44AD"]]);
+    col(x + f(2.1), [["4. RESULTS", para, "16A085"], ["5. DISCUSSION", para, "C0392B"], ["6. CONCLUSION", para, "2980B9"]]);
+    s.addShape(pres.shapes.RECTANGLE, { x: x + f(2.1), y: y + f(4.1), w: f(1.75), h: f(0.75), fill: { color: "FFFFFF" }, line: { color: "AAB7B8", width: 0.5 }, objectName: "bad-fig" });
+    txt(s, "Figure 1: Cumulative volume (mL) versus elapsed time (min) for trials 1\u20135 (n = 5), error bars represent standard deviation", { x: x + f(2.12), y: y + f(4.55), w: f(1.7), h: f(0.3), fontSize: f(3.8), color: "7F8C8D", objectName: "bad-figcap" });
+    txt(s, "REFERENCES: [1] Author A. et al. (2019) J. Water 12:34\u201356. [2] Author B. (2020) Water Res. 7:1\u20139. [3] Author C. et al. (2021)", { x: x + f(0.15), y: y + f(5.05), w: f(3.7), h: f(0.35), fontSize: f(4), color: "7F8C8D", objectName: "bad-ref" });
+  }
+  async function goodPoster(x, y, k) {
+    const f = n => n * k;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: PW * k, h: PH * k, fill: { color: C.background1 }, line: { color: "8F8DA0", width: 1 }, objectName: "good-frame" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + f(0.2), y: y + f(0.2), w: f(3.6), h: f(0.8), rectRadius: 0.05, fill: { color: C.text1 }, line: { type: "none" }, objectName: "good-titlebg" });
+    s.addText("How much water does one dripping tap waste?", { x: x + f(0.2), y: y + f(0.2), w: f(3.6), h: f(0.8), fontSize: f(15), bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, fontFace: THEME.headFontFace, objectName: "good-title" });
+    // tap
+    s.addShape(pres.shapes.RECTANGLE, { x: x + f(0.3), y: y + f(1.3), w: f(1.15), h: f(0.26), fill: { color: "9E9E9E" }, line: { type: "none" }, objectName: "tap-pipe" });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + f(1.2), y: y + f(1.3), w: f(0.26), h: f(0.55), fill: { color: "9E9E9E" }, line: { type: "none" }, objectName: "tap-spout" });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + f(0.7), y: y + f(1.15), w: f(0.35), h: f(0.15), fill: { color: "616161" }, line: { type: "none" }, objectName: "tap-handle" });
+    [1.97, 2.22, 2.47].forEach((dy, i) => s.addShape(pres.shapes.OVAL, { x: x + f(1.27), y: y + f(dy), w: f(0.12), h: f(0.17), fill: { color: "29B6F6" }, line: { type: "none" }, objectName: "drop" + i }));
+    s.addShape(pres.shapes.TRAPEZOID, { x: x + f(0.9), y: y + f(2.75), w: f(0.85), h: f(0.6), rotate: 180, fill: { color: "1E88E5" }, line: { type: "none" }, objectName: "bucket" });
+    txt(s, "1 drip a second", { x: x + f(0.2), y: y + f(3.4), w: f(1.8), h: f(0.25), fontSize: f(9), align: "center", color: C.text2, objectName: "good-rate" });
+    s.addImage({ data: await icon("TbArrowRight", HEX.dk2), x: x + f(1.85), y: y + f(1.95), w: f(0.35), h: f(0.35), altText: "arrow", objectName: "good-arrow" });
+    txt(s, "15", { x: x + f(2.2), y: y + f(1.1), w: f(1.6), h: f(0.8), fontSize: f(44), bold: true, color: "1E88E5", align: "center", fontFace: THEME.headFontFace, objectName: "good-num" });
+    txt(s, "buckets a month", { x: x + f(2.2), y: y + f(1.85), w: f(1.6), h: f(0.3), fontSize: f(11), bold: true, align: "center", objectName: "good-unit" });
+    for (let b = 0; b < 15; b++) s.addShape(pres.shapes.TRAPEZOID, { x: x + f(2.32 + (b % 5) * 0.28), y: y + f(2.3 + Math.floor(b / 5) * 0.32), w: f(0.22), h: f(0.22), rotate: 180, fill: { color: "90CAF9" }, line: { type: "none" }, objectName: "mini-bucket" + b });
+    const pn = [["Why?", "Our school taps drip all day"], ["How?", "Caught the drips in a jug for 1 hour"], ["Found", "One tap fills about 15 buckets a month"]];
+    for (let i = 0; i < 3; i++) {
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + f(0.2 + i * 1.22), y: y + f(3.75), w: f(1.14), h: f(0.95), rectRadius: 0.04, fill: { color: ACC[i + 1] }, line: { type: "none" }, objectName: "good-panel" + i });
+      s.addText([{ text: pn[i][0], options: { bold: true, breakLine: true, fontSize: f(9) } }, { text: pn[i][1], options: { fontSize: f(7) } }], { x: x + f(0.26 + i * 1.22), y: y + f(3.78), w: f(1.02), h: f(0.89), color: i === 1 ? C.text1 : C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "good-ptext" + i });
+    }
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + f(0.2), y: y + f(4.85), w: f(3.6), h: f(0.5), rectRadius: 0.04, fill: { color: C.accent1 }, line: { type: "none" }, objectName: "good-take" });
+    s.addText("Fix one drip. Save 15 buckets.", { x: x + f(0.2), y: y + f(4.85), w: f(3.6), h: f(0.5), fontSize: f(12), bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "good-taketext" });
+  }
+  async function testSlide(label, draw) {
+    s = S("Title only", "Day 1: Welcome");
+    title(s, "5-second test: poster " + label);
+    await iconCircle(s, "TbClock", 0.6, 1.6, 0.9, C.accent3, "fs-clock" + label);
+    txt(s, "Look for 5 seconds", { x: 0.6, y: 2.7, w: 3.6, h: 0.6, fontSize: 24, bold: true, fontFace: THEME.headFontFace, objectName: "fs-look" + label });
+    txt(s, [{ text: "Then type in the chat:", options: { breakLine: true } }, { text: "What is poster " + label + " about?", options: { bold: true, color: C.accent1 } }], { x: 0.6, y: 3.4, w: 3.6, h: 1.0, fontSize: 18, objectName: "fs-ask" + label });
+    txt(s, "Imaginary project, made-up numbers", { x: 0.6, y: 6.3, w: 3.6, h: 0.35, fontSize: 11, italic: true, color: C.text2, objectName: "fs-note" + label });
+    await draw(4.67, 1.3, 1.0);
+    s.addNotes("Show for 5 seconds only, then switch to a blank screen or the next slide and ask the chat: what was it about? Read out 3-4 answers.");
+  }
+  await testSlide("A", badPoster);
+  await testSlide("B", goodPoster);
+  // reveal
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "Which poster passed the 5-second test?");
+  const k2 = 0.56;
+  await badPoster(0.6, 1.4, k2);
+  await goodPoster(6.8, 1.4, k2);
+  const verdict = [[3.0, "Poster A: failed", C.accent1, "TbX", ["Title is jargon, 20 words long", "No main picture", "Every section shouts in a different colour", "The answer is hidden in paragraph 4"]],
+    [9.2, "Poster B: passed", C.accent2, "TbCheck", ["Title is a question anyone can ask", "One big picture: tap \u2192 buckets", "One number people remember: 15", "A takeaway to repeat at home"]]];
+  for (const [vx, head, col, ic, pts] of verdict) {
+    await iconCircle(s, ic, vx, 1.45, 0.6, col, "v" + ic);
+    txt(s, head, { x: vx + 0.75, y: 1.5, w: 2.9, h: 0.5, fontSize: 18, bold: true, color: col, fontFace: THEME.headFontFace, objectName: "vh" + ic });
+    txt(s, pts.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 3 } })), { x: vx, y: 2.25, w: 3.5, h: 2.4, fontSize: 14, paraSpaceAfter: 6, objectName: "vp" + ic });
+  }
+  card(s, 3.0, 4.95, 9.7, 1.4, "fs-same", C.background2);
+  txt(s, [{ text: "Same project, same data. ", options: { bold: true } }, { text: "Only the design changed. Tomorrow: hold your own sketch to the camera for 5 seconds. Can the class say what it's about?" }], { x: 3.25, y: 5.05, w: 9.3, h: 1.2, fontSize: 16, valign: "middle", objectName: "fs-same-text" });
+  s.addNotes("Compare the chat answers for A and B. Most people can say B is about a dripping tap wasting water; for A they usually only say 'water' or nothing.");
+
   // ======================= 4b. Great science illustrations =======================
   pres.addSection({ title: "Day 1: Great examples" });
   const EXD = "/tmp/claude-0/s/584542121378/scratchpad/examples/";
@@ -274,7 +342,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
       ["goodsell.png", "David Goodsell's painting of an E. coli cell", "RCSB PDB-101", "Make the invisible visible: every molecule drawn to scale, in calm, simple colours.", "Microbe, mitochondria, plasmid and MOF teams.", "David S. Goodsell, RCSB Protein Data Bank (PDB-101)"]]],
     ["Great examples: beauty, then plain words", [
       ["haeckel.jpg", "Ernst Haeckel, Art Forms in Nature", "1899\u20131904", "Beauty pulls people in, then the detail teaches: these are diatoms, tiny algae in a drop of water.", "Microscope teams: arrange what you saw as a pattern.", "Ernst Haeckel, Kunstformen der Natur. Public domain, via Wikimedia Commons"],
-      ["xkcd_top.png", "xkcd: \u201CUp Goer Five\u201D (top part)", "2012", "A moon rocket explained using only the 1,000 most common English words.", "Everyone: can you explain your project with no jargon?", "Randall Munroe, xkcd.com/1133. CC BY-NC 2.5"]]],
+      ["xkcd_side.png", "xkcd: \u201CUp Goer Five\u201D (turned sideways)", "2012", "A moon rocket explained using only the 1,000 most common English words.", "Everyone: can you explain your project with no jargon?", "Randall Munroe, xkcd.com/1133. CC BY-NC 2.5"]]],
   ];
   for (let g = 0; g < greats.length; g++) {
     s = S("Title only", "Day 1: Great examples");
@@ -320,7 +388,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   card(s, 0.6, 4.3, 5.4, 2.2, "p1-quote-card", C.background2);
   txt(s, [
     { text: "\u201CThe first thing people will see is our actual Winogradsky column jars, because the colourful layers immediately create curiosity.\u201D", options: { italic: true, breakLine: true } },
-    { text: "Chinmayee", options: { fontSize: 14, color: C.text2, bold: true } },
+    { text: "Chinmayee", options: { fontSize: 14, color: C.text2, bold: true } }, { text: " \u00B7 The Last Carbon: microbes that eat plastic bags (LDPE), grown in layered Winogradsky jars", options: { fontSize: 12, color: C.text2 } },
   ], { x: 0.9, y: 4.55, w: 4.8, h: 1.8, fontSize: 16, objectName: "p1-quote" });
   // two mini posters
   const mp = (x, good, id) => {
@@ -360,24 +428,24 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // ======================= 8. P3 Analogies =======================
   s = S("Title only", "Day 1: Principles");
   title(s, "3. Swap jargon for an analogy");
-  const ana = [["TbAtom", "Metal-organic frameworks", "\u201CA football field of surface packed into a ketchup sachet\u201D", "Sharadha, already in your plan"],
-    ["TbBrain", "Memory for AI agents", "Like how your brain keeps a short note now and files the rest for later", "Zohair's idea, made concrete"],
-    ["TbLeaf", "Winogradsky column", "A layered mini-world in a bottle, each layer with its own residents", "LDPE team"],
-    ["TbRoute", "Facility location", "Where should the town put one hospital so nobody lives too far?", "Ira & Pratyush"]];
+  const ana = [["TbAtom", "Metal-organic frameworks", "\u201CA football field of surface packed into a ketchup sachet\u201D", "Sharadha: building MOFs from \u03B3-cyclodextrin, a ring of 8 sugar units. Already in the plan"],
+    ["TbBrain", "Memory for AI agents", "Like how your brain keeps a short note now and files the rest for later", "Zohair: a passive memory system that lets AI agents remember past chats"],
+    ["TbLeaf", "Winogradsky column", "A layered mini-world in a bottle, each layer with its own residents", "Kalapi, Mithun, Arshika, Chinmayee: microbes in jars of mud that may eat plastic bags"],
+    ["TbRoute", "Facility location", "Where should the town put one hospital so nobody lives too far?", "Ira & Pratyush: maths to place hospitals and utilities fairly across a city"]];
   for (let i = 0; i < 4; i++) {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 2.6;
     card(s, x, y, 5.9, 2.35, "ana-card" + i);
     await iconCircle(s, ana[i][0], x + 0.3, y + 0.3, 0.9, ACC[i], "ana" + i);
     txt(s, ana[i][1], { x: x + 1.45, y: y + 0.3, w: 4.2, h: 0.4, fontSize: 14, bold: true, color: C.text2, objectName: "ana-topic" + i });
     txt(s, ana[i][2], { x: x + 1.45, y: y + 0.7, w: 4.2, h: 1.1, fontSize: 17, objectName: "ana-text" + i });
-    txt(s, ana[i][3], { x: x + 1.45, y: y + 1.8, w: 4.2, h: 0.35, fontSize: 12, italic: true, color: C.text2, objectName: "ana-who" + i });
+    txt(s, ana[i][3], { x: x + 1.45, y: y + 1.65, w: 4.2, h: 0.6, fontSize: 11, italic: true, color: C.text2, objectName: "ana-who" + i });
   }
   s.addNotes("Exercise: in chat, finish 'My project is like ___'. An analogy is a hook, not a replacement for the real science.");
 
   // ======================= 9. P4 Story =======================
   s = S("Title only", "Day 1: Principles");
   title(s, "4. Tell it as a story: Why? How? What for?");
-  txt(s, "Aayush's telescope plan already uses this structure. It works for every project.", { x: 0.6, y: 1.4, w: 12, h: 0.6, fontSize: 18, color: C.text2, objectName: "lede" });
+  txt(s, [{ text: "Aayush's plan already uses this structure: ", options: { bold: true } }, { text: "an automated telescope mount that turns against the Earth's spin so a star stays in view. Why: stars drift. How: a stepper motor. What for: catching occultations. It works for every project." }], { x: 0.6, y: 1.25, w: 12.1, h: 0.8, fontSize: 15, color: C.text2, objectName: "lede" });
   const story = [["Why?", "The problem", "Dyes in rivers make people sick", "TbTarget"], ["How?", "What you did", "Light + a catalyst break dye molecules apart", "TbFlask"], ["What did you find?", "The result", "Coloured water turns clear in X hours", "TbChartLine"], ["What for?", "Why it matters", "A cheap, reusable way to clean waste water", "TbSparkles"]];
   for (let i = 0; i < 4; i++) {
     const x = 0.6 + i * 3.1;
@@ -584,13 +652,13 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   // ======================= 14. Tools =======================
   s = S("Title only", "Day 1: Formats and tools");
   title(s, "Free tools to get you started");
-  const tools = [["TbPencil", "Sketch first", "Paper and pencil, then a phone photo. Always start here."], ["TbBrush", "Posters & infographics", "Canva, Inkscape, Figma, Google Slides"], ["TbDna2", "Science icons", "Bioicons, SciDraw, BioRender (free plan)"],
-    ["TbAtom", "Molecules & structures", "MolDraw, Avogadro"], ["TbCube", "3D models & renders", "Tinkercad, Blender"], ["TbMathFunction", "Maths, graphs, interactives", "Desmos, GeoGebra, Python + matplotlib, p5.js, Scratch"]];
+  const tools = [["TbBrush", "Canva: our main tool", "Posters, infographics, slides and short animations. Day 1 and Day 2 work happens here."], ["TbLayoutBoard", "posterscientist.com", "Science poster layouts to start from"], ["TbDna2", "Science icons: sciicons.com", "Science icons and illustrations to drop into Canva. Also Bioicons, BioRender (free plan)"],
+    ["TbAtom", "Molecules & structures", "MolDraw (moldraw.com)"], ["TbCube", "3D models & renders", "Blender for 3D. Tinkercad for quick shapes"], ["TbPencil", "Sketch first, then maths and graphs", "Paper and a phone photo. Desmos, GeoGebra, p5.js for maths"]];
   for (let i = 0; i < 6; i++) {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
     card(s, x, y, 5.9, 1.5, "tool-card" + i);
     await iconCircle(s, tools[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "tool" + i);
-    txt(s, [{ text: tools[i][1], options: { bold: true, fontSize: 18, breakLine: true } }, { text: tools[i][2], options: { color: C.text2 } }], { x: x + 1.45, y: y + 0.25, w: 4.2, h: 1.1, fontSize: 15, objectName: "tool" + i + "-text" });
+    txt(s, [{ text: tools[i][1], options: { bold: true, fontSize: 18, breakLine: true } }, { text: tools[i][2], options: { color: C.text2 } }], { x: x + 1.45, y: y + 0.15, w: 4.3, h: 1.2, fontSize: 14, objectName: "tool" + i + "-text" });
   }
   s.addNotes("Abhiram asked for new tools. Sharanya: graph paths can be animated in p5.js or GeoGebra. Ankur: PhET-style sims can be built in p5.js.");
 
@@ -661,22 +729,31 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   await iconCircle(s, "TbMessageCircle", 10.3, 2.6, 2.0, C.accent2, "clinic");
 
   // ======================= 16b. Where plans are =======================
+  const TOPIC = {"Kalapi": "plastic-eating microbes", "Mithun": "plastic-eating microbes", "Arshika": "plastic-eating microbes", "Chinmayee": "plastic-eating microbes", "Anay": "dye clean-up with light", "Aadit": "dye clean-up with light", "Arnav": "telescope automation", "Aayush": "telescope star tracking", "Ishaan": "telescope mount", "Reyansh": "occultations", "Aarya": "occultations", "Atharv": "properties of light", "Siddharth": "prisms and spectra", "Ankur": "visualising light", "Shiven": "identifying spectra", "Sarthak": "river water, 3 months", "Arjun G.": "Mula-Mutha profiling", "Aaradhya": "Mutha pollution", "Paarth": "aquatic ecotoxicology", "Unma": "debris in glacier ice", "Kanishk": "sunlight on dirty ice", "Ira": "fair facility location", "Pratyush": "fair city utilities", "Sharanya": "graph theory", "Tejas": "ternary tic-tac-toe", "Abhiram": "probability", "Riya": "prime numbers", "Vedant": "emergence models", "Zohair": "memory for AI agents", "Hanika": "biology lab basics", "Kavya": "life of a plasmid", "Aditya": "mitochondria count", "Nandini": "drug-treated mitochondria", "Sharadha": "γ-cyclodextrin MOFs", "Soham": "benzoin oxime", "Deeptangshu": "copper/molybdenum traces", "Arjun B.": "plant watering system"};
+  const withTopic = list => list.split(", ").map(n => n + " (" + TOPIC[n] + ")");
   s = S("Title only", "Day 1: Your plans");
   title(s, "Where your plans are right now");
   const stage = [
     ["TbPhoto", "Sketch shared", "Chinmayee, Sharadha, Unma, Nandini", 4],
     ["TbEye", "Clear picture in mind", "Kalapi, Arshika, Mithun, Aayush, Ishaan, Reyansh, Sarthak, Paarth, Arjun G., Aaradhya, Aditya, Arjun B., Ira, Zohair, Kavya, Siddharth, Vedant, Abhiram, Shiven, Aarya", 20],
     ["TbBulb", "Idea taking shape", "Anay, Aadit, Atharv, Pratyush, Tejas, Hanika, Arnav, Deeptangshu, Kanishk, Soham", 10],
-    ["TbCompass", "Still exploring the topic", "Riya, Sharanya, Ankur", 3]];
+    ["TbCompass", "Still exploring", "Riya, Sharanya, Ankur", 3]];
+  const sw = [2.5, 4.6, 2.5, 2.08];
+  let sx = 0.6;
   for (let i = 0; i < 4; i++) {
-    const x = 0.6 + i * 3.1;
-    card(s, x, 1.5, 2.85, 3.9, "stage-card" + i);
-    await iconCircle(s, stage[i][0], x + 0.3, 1.8, 0.8, ACC[i], "stage" + i);
-    txt(s, String(stage[i][3]), { x: x + 1.35, y: 1.8, w: 1.3, h: 0.8, fontSize: 40, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
-    txt(s, stage[i][1], { x: x + 0.3, y: 2.85, w: 2.3, h: 0.8, fontSize: 18, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
-    txt(s, stage[i][2], { x: x + 0.3, y: 3.7, w: 2.3, h: 2.4, fontSize: 13, color: C.text2, objectName: "stage-who" + i });
+    const x = sx, w = sw[i]; sx += w + 0.15;
+    card(s, x, 1.35, w, 4.95, "stage-card" + i);
+    await iconCircle(s, stage[i][0], x + 0.2, 1.5, 0.6, ACC[i], "stage" + i);
+    txt(s, String(stage[i][3]), { x: x + 0.9, y: 1.45, w: 1.0, h: 0.7, fontSize: 32, bold: true, color: ACC[i], fontFace: THEME.headFontFace, valign: "middle", objectName: "stage-n" + i });
+    txt(s, stage[i][1], { x: x + 0.2, y: 2.15, w: w - 0.3, h: 0.45, fontSize: 15, bold: true, fontFace: THEME.headFontFace, objectName: "stage-name" + i });
+    const people = withTopic(stage[i][2]);
+    const cols = i === 1 ? 2 : 1, per = Math.ceil(people.length / cols);
+    for (let c = 0; c < cols; c++) {
+      const chunk = people.slice(c * per, (c + 1) * per);
+      txt(s, chunk.map((t, j) => ({ text: t, options: { breakLine: j < chunk.length - 1 } })), { x: x + 0.2 + c * 2.2, y: 2.65, w: cols === 2 ? 2.15 : w - 0.3, h: 3.55, fontSize: 11, color: C.text2, paraSpaceAfter: 4, valign: "top", objectName: "stage-who" + i + c });
+    }
   }
-  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 5.75, w: 12.1, h: 0.45, fontSize: 16, italic: true, objectName: "stage-note" });
+  txt(s, "Every stage is fine today. By the end of tomorrow, everyone should have a sketch.", { x: 0.6, y: 6.38, w: 12.1, h: 0.4, fontSize: 14, italic: true, objectName: "stage-note" });
   s.addNotes("This is my quick reading of the plans on the app, not a grade. 'Clear picture' = the plan says what people should see first.");
 
   // ======================= 16c. What you asked for =======================
@@ -691,9 +768,9 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     ["TbFlask", "The experiment or analysis itself", "Unma, Kanishk, Aaradhya", "Best taken to your mentors"]];
   for (let i = 0; i < 6; i++) {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 5.9, 1.5, "ask-card" + i);
+    card(s, x, y, 5.9, 1.62, "ask-card" + i);
     await iconCircle(s, ask[i][0], x + 0.3, y + 0.32, 0.85, ACC[i], "ask" + i);
-    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: ask[i][2], options: { color: C.text2, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.18, w: 4.25, h: 1.2, fontSize: 13, objectName: "ask" + i + "-text" });
+    txt(s, [{ text: ask[i][1], options: { bold: true, fontSize: 16, breakLine: true } }, { text: withTopic(ask[i][2]).join(", "), options: { color: C.text2, fontSize: 10, breakLine: true } }, { text: "→ " + ask[i][3], options: { fontSize: 12, italic: true, color: C.accent2 } }], { x: x + 1.45, y: y + 0.1, w: 4.3, h: 1.45, fontSize: 13, objectName: "ask" + i + "-text" });
   }
   s.addNotes("From the 'Anything you'd like help with?' box and comments. 18 of 37 asked for something; the arrow says where in the workshop we cover it.");
 
@@ -757,7 +834,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
     objectName: "occultation-chart",
   });
   txt(s, "Illustrative shape, not real data. Replace with your own observation.", { x: 7.2, y: 5.45, w: 5.6, h: 0.4, fontSize: 12, italic: true, color: C.text2, objectName: "chart-note" });
-  txt(s, "Reyansh's moving model + this graph next to it = instant understanding.", { x: 7.2, y: 5.95, w: 5.6, h: 0.7, fontSize: 15, bold: true, objectName: "tel-tip" });
+  txt(s, "Reyansh's moving model (an asteroid passing in front of a star) + this graph next to it = instant understanding.", { x: 7.2, y: 5.95, w: 5.6, h: 0.7, fontSize: 15, bold: true, objectName: "tel-tip" });
   s.addNotes("Answers Aayush's question: viewers see the mount first (hero photo), then Why/How/What for panels left to right.");
 
   // ======================= 19. Spotlight: river =======================
@@ -770,7 +847,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   [[2.6, 2.4, C.accent5], [3.3, 2.1, C.accent5], [3.9, 2.8, C.accent5], [2.9, 3.3, C.accent1], [3.7, 3.6, C.accent3], [4.2, 2.3, C.accent6]].forEach((p, i) =>
     s.addShape(pres.shapes.OVAL, { x: p[0], y: p[1], w: i < 3 ? 0.35 : 0.22, h: i < 3 ? 0.35 : 0.22, fill: { color: p[2] }, line: { type: "none" }, objectName: "particle" + i }));
   txt(s, "green: plankton · bright: microplastics", { x: 0.6, y: 5.5, w: 6.0, h: 0.4, fontSize: 12, align: "center", color: C.text2, objectName: "lens-legend" });
-  const riv = [["One shared hero", "Sarthak and Paarth both proposed the lens over the river. Use it once, big, for the whole series."], ["Inside the lens", "Living things vs plastic, colour-coded and labelled. The surprise is how much plastic there is."], ["Around the lens", "Arjun's jar idea as gauges: DO, turbidity, pH, conductivity, each with a 'healthy' mark"], ["Over time", "Dec → Jan → Feb as three small lenses: your data becomes the story"]];
+  const riv = [["One shared hero", "Sarthak (3 months of river tests) and Paarth (how pollution harms river life) both proposed the lens over the river. Use it once, big, for the whole series."], ["Inside the lens", "Living things vs plastic, colour-coded and labelled. The surprise is how much plastic there is."], ["Around the lens", "Arjun G.'s jar idea (Mula-Mutha water profiling) as gauges: DO, turbidity, pH, conductivity, each with a 'healthy' mark"], ["Over time", "Dec → Jan → Feb as three small lenses: your data becomes the story"]];
   for (let i = 0; i < 4; i++) {
     const y = 1.5 + i * 1.3;
     s.addShape(pres.shapes.OVAL, { x: 7.0, y: y + 0.08, w: 0.42, h: 0.42, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "riv-dot" + i });
