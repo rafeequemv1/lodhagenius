@@ -190,6 +190,34 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("From the 'Anything you'd like help with?' box and comments. 16 of 33 asked for something; the arrow says where in the workshop we cover it.");
 
+  // ======================= 5b. Sketch collage =======================
+  s = S("Title only", "Day 1: Welcome");
+  title(s, "Sketches you've already shared");
+  const SK = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
+  const sk = [
+    [SK + "31-Chinmayee_Alhat.jpeg", 0.6, 1.45, 3.11, 4.55, "Chinmayee Alhat", "The Last Carbon"],
+    [SK + "5-Sharadha_T.jpeg", 4.25, 1.45, 4.09, 2.9, "Sharadha T", "MOFs with gamma cyclodextrins"],
+    [SK + "16-Unma_Kaushik.jpeg", 4.25, 4.85, 3.48, 1.4, "Unma Kaushik", "Debris in glacial melt"]];
+  for (let i = 0; i < sk.length; i++) {
+    const [p, x, y, w, h, who, what] = sk[i];
+    s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "sk-frame" + i });
+    s.addImage({ path: p, x, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "sk-img" + i });
+    s.addText([{ text: who, options: { bold: true } }, { text: "  ·  " + what, options: { color: C.text2 } }], { x, y: y + h + 0.12, w: 5.0, h: 0.35, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "sk-label" + i });
+  }
+  // right column
+  const rx = 9.5;
+  await iconCircle(s, "TbPhoto", rx, 1.5, 0.8, C.accent2, "sk-icon");
+  txt(s, "3 of 33", { x: rx + 1.0, y: 1.55, w: 2.2, h: 0.7, fontSize: 32, bold: true, color: C.accent2, fontFace: THEME.headFontFace, valign: "middle", objectName: "sk-count" });
+  txt(s, "plans came with a sketch", { x: rx, y: 2.45, w: 3.2, h: 0.4, fontSize: 15, color: C.text2, objectName: "sk-count-label" });
+  txt(s, [
+    { text: "A main picture you can't miss", options: { bullet: true, breakLine: true } },
+    { text: "Labels right on the drawing", options: { bullet: true, breakLine: true } },
+    { text: "Change over time, as a strip", options: { bullet: true } },
+  ], { x: rx, y: 3.2, w: 3.2, h: 1.6, fontSize: 15, paraSpaceAfter: 6, objectName: "sk-lessons" });
+  card(s, rx, 5.0, 3.2, 1.55, "sk-cta", C.accent3);
+  txt(s, "Pencil sketches count. Bring yours tomorrow!", { x: rx + 0.25, y: 5.15, w: 2.75, h: 1.25, fontSize: 16, bold: true, valign: "middle", objectName: "sk-cta-text" });
+  s.addNotes("All three sketches uploaded to the app, shown with the students' names. Chinmayee's already uses a main picture, zoom bubbles and a week-by-week strip: ask her to say one sentence about it.");
+
   // ======================= 4. The 5-second test =======================
   s = S("Title only", "Day 1: Welcome");
   title(s, "At National Science Day, you get about 5 seconds");
