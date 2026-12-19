@@ -262,6 +262,43 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science.pptx";
   }
   s.addNotes("Ask: think of a poster you remember. What made you stop? Take 2-3 answers in chat.");
 
+  // ======================= 4b. Great science illustrations =======================
+  pres.addSection({ title: "Day 1: Great examples" });
+  const EXD = "/tmp/claude-0/s/584542121378/scratchpad/examples/";
+  const greats = [
+    ["Great examples: maps that changed minds", [
+      ["snow.jpg", "John Snow's cholera map", "London, 1854", "One main picture: each death is a small bar, and they cluster around one water pump.", "River water and city-planning teams: put your data on a map.", "John Snow, 1854. Public domain, via Wikimedia Commons"],
+      ["nightingale.jpg", "Florence Nightingale's rose diagram", "1858", "Show change: each wedge is a month; the blue wedges are deaths from preventable disease.", "Teams with numbers: one chart people can read in 5 seconds.", "Florence Nightingale, 1858. Public domain, via Wikimedia Commons"]]],
+    ["Great examples: one picture, a whole story", [
+      ["minard.png", "Charles Minard's map of Napoleon's march", "1869", "The band's width is the army's size: it shrinks from 422,000 men to 10,000 as you follow it.", "Long experiments: draw your weeks as one journey.", "Charles Joseph Minard, 1869. Public domain, via Wikimedia Commons"],
+      ["goodsell.jpg", "David Goodsell's painting of an E. coli cell", "RCSB PDB-101", "Make the invisible visible: every molecule drawn to scale, in calm, simple colours.", "Microbe, mitochondria, plasmid and MOF teams.", "David S. Goodsell, RCSB Protein Data Bank. CC BY 4.0"]]],
+    ["Great examples: beauty, then plain words", [
+      ["haeckel.jpg", "Ernst Haeckel, Art Forms in Nature", "1899\u20131904", "Beauty pulls people in, then the detail teaches: these are diatoms, tiny algae in a drop of water.", "Microscope teams: arrange what you saw as a pattern.", "Ernst Haeckel, Kunstformen der Natur. Public domain, via Wikimedia Commons"],
+      ["xkcd.png", "xkcd: \u201CUp Goer Five\u201D", "2012", "A moon rocket explained using only the 1,000 most common English words.", "Everyone: can you explain your project with no jargon?", "Randall Munroe, xkcd.com/1133. CC BY-NC 2.5"]]],
+  ];
+  for (let g = 0; g < greats.length; g++) {
+    s = S("Title only", "Day 1: Great examples");
+    title(s, greats[g][0]);
+    for (let k = 0; k < 2; k++) {
+      const [file, name, when, lesson, tryit, credit] = greats[g][1][k];
+      const x = 0.6 + k * 6.2, fw = 5.9, fy = 1.4, fh = 3.3, p = EXD + file;
+      if (fs.existsSync(p)) {
+        const m = await sharp(p).metadata();
+        let w = fw, h = fw * m.height / m.width; if (h > fh) { h = fh; w = fh * m.width / m.height; }
+        s.addShape(pres.shapes.RECTANGLE, { x, y: fy, w: fw, h: fh, fill: { color: C.background2 }, line: { type: "none" }, objectName: "gr-bg" + k });
+        s.addImage({ path: p, x: x + (fw - w) / 2, y: fy + (fh - h) / 2, w, h, altText: name + " (" + when + ")", objectName: "gr-img" + k });
+      } else {
+        s.addShape(pres.shapes.RECTANGLE, { x, y: fy, w: fw, h: fh, fill: { color: C.background2 }, line: { color: "B8B6C6", width: 1.5, dashType: "dash" }, objectName: "gr-ph" + k });
+        s.addText([{ text: "Paste image here", options: { bold: true, breakLine: true } }, { text: name + " (" + when + ")", options: { fontSize: 12 } }], { x, y: fy, w: fw, h: fh, fontSize: 16, color: C.text2, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "gr-ph-text" + k });
+      }
+      txt(s, [{ text: name, options: { bold: true } }, { text: "  \u00B7  " + when, options: { color: C.text2 } }], { x, y: 4.85, w: fw, h: 0.4, fontSize: 16, fontFace: THEME.headFontFace, objectName: "gr-name" + k });
+      txt(s, lesson, { x, y: 5.28, w: fw, h: 0.62, fontSize: 13, objectName: "gr-lesson" + k });
+      txt(s, [{ text: "Try it: ", options: { bold: true, color: C.accent2 } }, { text: tryit }], { x, y: 5.92, w: fw, h: 0.4, fontSize: 13, objectName: "gr-try" + k });
+      txt(s, credit, { x, y: 6.4, w: fw, h: 0.3, fontSize: 9, italic: true, color: C.text2, objectName: "gr-credit" + k });
+    }
+    s.addNotes("Examples from outside the workshop, about 1.5 minutes per slide. Ask: what do you notice first? Then point to the principle it shows. Credits are on the slide; keep them if you share the deck.");
+  }
+
   // ======================= 5. Section: principles =======================
   pres.addSection({ title: "Day 1: Principles" });
   s = S("Section dark", "Day 1: Principles");
