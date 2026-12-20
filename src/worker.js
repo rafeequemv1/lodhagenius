@@ -757,7 +757,7 @@ a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
     </div>
     <div class="box step"><h3><span class="num">3</span>Your hero</h3><span class="help">If a visitor sees only ONE thing for 5 seconds, what is it? It becomes the biggest thing on your poster.</span>
       <div class="tiles" id="a-heroes"></div>
-      <input type="text" id="a-herodesc" maxlength="200" placeholder="Optional: what exactly? e.g. our jar with a zoom bubble" style="margin-top:12px">
+      <label for="a-herodesc" style="display:block;margin-top:14px;font-weight:600">What exactly is your hero? <span style="color:var(--accent)">*</span></label><input type="text" id="a-herodesc" maxlength="200" placeholder="e.g. our Winogradsky jar with a zoom bubble into the plastic" style="margin-top:6px">
     </div>
     <div class="box step"><h3><span class="num">4</span>Your layout</h3><span class="help">✨ marks the one that fits your hero. The orange block is your hero. Pick any.</span>
       <div class="tiles" id="a-layouts"></div>
@@ -1192,7 +1192,7 @@ $('af').addEventListener('submit', function(e){
   var s=collectActivity(), err=$('a-err'), miss=[]; err.hidden=true;
   var n=findName(s.name);
   if(!n) miss.push('your name (pick it from the list)'); else s.name=n.name;
-  if(!s.data.why) miss.push('Why'); if(!s.data.how) miss.push('How'); if(!s.data.what) miss.push('What'); if(!s.data.hero) miss.push('your hero'); if(!s.data.layout) miss.push('a layout');
+  if(!s.data.why) miss.push('Why'); if(!s.data.how) miss.push('How'); if(!s.data.what) miss.push('What'); if(!s.data.hero) miss.push('your hero'); if(!s.data.herodesc) miss.push('what exactly your hero is'); if(!s.data.layout) miss.push('a layout');
   if(miss.length){ err.textContent='Please add '+miss.join(', ')+'.'; err.hidden=false; err.scrollIntoView({block:'center'}); return; }
   var btn=$('a-btn'); btn.disabled=true; btn.textContent='Saving…';
   api('/api/activity/plan1',{method:'POST',body:JSON.stringify({name:s.name,data:s.data,website:document.querySelector('#af .hp').value})}).then(function(j){
