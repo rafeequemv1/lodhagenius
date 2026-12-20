@@ -233,39 +233,60 @@ const REVIEW = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Draft comments · Illustrating your Science</title>
 <style>
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1d2b;background:#f7f6f3}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:22px;margin:4px 0 2px}.sub{color:#6b6880;margin:0 0 16px;font-size:14px}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.bar input{flex:1;min-width:200px;padding:9px 12px;border:1px solid #dcd9e4;border-radius:10px;font:inherit}
-.count{font-size:14px;color:#6b6880}
-.card{background:#fff;border:1px solid #e7e4ee;border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.card.done{opacity:.7;background:#f3faf6;border-color:#cfe9da}
-.who{font-weight:700}.title{color:#6b6880;font-size:14px;margin:0 0 8px}
-textarea{width:100%;box-sizing:border-box;min-height:96px;padding:10px 12px;border:1px solid #dcd9e4;border-radius:10px;font:inherit;resize:vertical}
-.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
-.post{background:#e8573a;color:#fff}.save{background:#eeecf3;color:#1f1d2b}
+:root{--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--bg:#faf8f4;--card:#fff;--accent:#e4572e;--blue:#2563eb;--soft:#fff1ec;--chip:#f3f4f6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.count{font-size:14px;color:var(--muted)}
+a{color:var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+/* community post card */
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph{display:flex;gap:10px;align-items:center;padding:14px 16px 6px}
+.ph .who{flex:1;min-width:0}
+.pname{font-weight:700}
+.ptime{color:var(--muted);font-size:13px}
+.av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:15px}
+.av.sm{width:32px;height:32px;font-size:12px}
+.pbody{padding:4px 16px 12px}
+.pbody h3{margin:4px 0 6px;font-size:18px;line-height:1.3}
+.pbody p{margin:0 0 8px;white-space:pre-wrap}
+.plabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;margin-top:10px}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;margin:0 4px 4px 0}
+.helpme{background:#eff6ff;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap}
+.pimg{display:block;width:100%;max-height:560px;object-fit:contain;background:#f3f4f6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pstats{padding:8px 16px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.pcomments{padding:10px 16px 14px}
+.cm{display:flex;gap:8px;padding:4px 0}
+.cmain{flex:1;min-width:0}
+.bubble{display:inline-block;max-width:100%;background:#f0f2f5;border-radius:16px;padding:7px 12px}
+.bubble b{font-size:14px;margin-right:6px}
+.bubble .body{white-space:pre-wrap;margin:0;font-size:15px}
+.bubble .cimg{display:block;max-width:min(260px,100%);max-height:260px;border-radius:10px;margin-top:6px;background:#fff}
+.ctime{font-size:12px;color:var(--muted);padding:2px 12px}
+.replies{margin:2px 0 0 40px}
+.badge{display:inline-block;background:#ecfdf5;color:#047857;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;margin-right:6px}
+.nocm{color:var(--muted);font-size:14px;font-style:italic}
+a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
+/* draft panel */
+.draft{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.draft.done{background:#f3faf6;border-color:#cfe9da}
+.dh{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.dh b{display:block;font-size:15px}.dh small{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;resize:vertical;background:#fff}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.acts{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 18px;cursor:pointer}
+.bpost{background:var(--accent);color:#fff}.bsave{background:#fff;color:var(--ink);border:1px solid #d1d5db}
 button:disabled{opacity:.5;cursor:default}
-.msg{font-size:14px;color:#6b6880}.ok{color:#178a50;font-weight:600}
-a{color:#4f46e5}
-.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.post-box{background:#faf9fc;border:1px solid #eeecf3;border-radius:10px;padding:10px 12px;max-height:440px;overflow:auto;font-size:14px}
-.post-box p{margin:0 0 8px;white-space:pre-wrap}
-.lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a87a0;margin:8px 0 2px}
-.help{background:#fff4e5;border-radius:8px;padding:6px 8px;margin:6px 0}
-.tag{display:inline-block;background:#eeecf3;border-radius:999px;padding:1px 8px;margin:0 4px 4px 0;font-size:12px}
-.sk{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e7e4ee;display:block;margin:6px 0}
-.cm{background:#fff;border:1px solid #eeecf3;border-radius:10px;padding:6px 9px;margin:6px 0}
-.cm.rep{margin-left:18px}
-.cm b{font-size:13px}.cm .t{white-space:pre-wrap}
-.cm img{max-width:100%;max-height:260px;border-radius:6px;display:block;margin-top:4px}
-.fac{font-size:11px;background:#e8573a;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px}
-.nocm{color:#8a87a0;font-style:italic}
+.msg{font-size:14px;color:var(--muted)}.ok{color:#047857;font-weight:700}
 </style></head><body><div class="wrap">
 <h1>Your draft comments</h1>
-<p class="sub">Edit any comment, then press <b>Post</b> to publish it on the student's plan as <b>Rafeeque Mavoor (Facilitator)</b>. Nothing is posted until you press Post. <b>Save</b> keeps your edit without posting.</p>
+<p class="sub">Each student's post is shown as it appears on the community page. Edit your comment on the right, then press <b>Post</b> to publish it as <b>Rafeeque Mavoor (Facilitator)</b>. Nothing is posted until you press Post. <b>Save</b> keeps your edit without posting.</p>
 <div class="bar"><input id="q" placeholder="Search by name or project..."><span class="count" id="count"></span><a id="back" href="/">Open community page</a></div>
 <div id="list">Loading...</div>
 </div>
@@ -273,62 +294,91 @@ a{color:#4f46e5}
 var KEY=new URLSearchParams(location.search).get('key')||'';
 document.getElementById('back').href='/?key='+encodeURIComponent(KEY);
 function api(p,o){o=o||{};o.headers={'content-type':'application/json','x-key':KEY};return fetch(p,o).then(function(r){return r.json();});}
-var items=[], subs={}, cms={};
-function E(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
-function linkify(n,t){ String(t||'').split(/(https?:\\/\\/[^\\s<>"']+)/).forEach(function(part,i){ if(i%2){ var a=E('a',null,part); a.href=part; a.target='_blank'; a.rel='noopener noreferrer'; n.appendChild(a);} else n.appendChild(document.createTextNode(part)); }); return n; }
-function postBox(sid){
-  var s=subs[sid], box=E('div','post-box'); if(!s){ box.textContent='Post not found.'; return box; }
-  box.appendChild(linkify(E('p'),s.summary));
-  if(s.plan){ box.appendChild(E('div','lbl','Illustration idea')); box.appendChild(linkify(E('p'),s.plan)); }
-  if(s.question) box.appendChild(linkify(E('div','help','🙋 Would like help with: '),s.question));
-  if(s.formats){ var tg=E('div'); s.formats.split(', ').forEach(function(f){ tg.appendChild(E('span','tag',f)); }); box.appendChild(tg); }
-  if(s.has_sketch){ var a=E('a'); a.href='/img/'+sid; a.target='_blank'; var im=E('img','sk'); im.src='/img/'+sid; im.loading='lazy'; im.alt='Sketch'; a.appendChild(im); box.appendChild(E('div','lbl','Sketch')); box.appendChild(a); }
-  var list=cms[sid]||[];
-  box.appendChild(E('div','lbl','Comments ('+list.length+')'));
-  if(!list.length) box.appendChild(E('div','nocm','No comments yet.'));
-  list.forEach(function(c){
-    var d=E('div','cm'+(c.parent_id?' rep':'')), h=E('b',null,c.name); d.appendChild(h);
-    if(c.is_facilitator) d.appendChild(E('span','fac','Facilitator'));
-    if(c.body) d.appendChild(linkify(E('div','t'),c.body));
-    if(c.has_image){ var a=E('a'); a.href='/cimg/'+c.id; a.target='_blank'; var im=E('img'); im.src='/cimg/'+c.id; im.loading='lazy'; im.alt='Image from '+c.name; a.appendChild(im); d.appendChild(a); }
-    box.appendChild(d);
+function el(tag, attrs, kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var a in attrs){ if(a==='text') n.textContent=attrs[a]; else if(a==='on') for(var ev in attrs.on) n.addEventListener(ev, attrs.on[ev]); else if(attrs[a]!=null && attrs[a]!==false) n.setAttribute(a, attrs[a]); }
+  (kids||[]).forEach(function(k){ if(k!=null && k!==false) n.appendChild(typeof k==='string'?document.createTextNode(k):k); });
+  return n;
+}
+function linky(t){
+  var out=[], re=/(https?:\\/\\/[^\\s<>"']+|www\\.[^\\s<>"']+)/g, last=0, m; t=String(t||'');
+  while((m=re.exec(t))){ var u=m[0], trail=(u.match(/[.,;:!?)\\]]+$/)||[''])[0]; u=u.slice(0,u.length-trail.length);
+    if(m.index>last) out.push(t.slice(last,m.index));
+    out.push(el('a',{href:(/^www\\./.test(u)?'https://':'')+u, target:'_blank', rel:'noopener noreferrer nofollow', class:'ulink', text:u}));
+    last=m.index+u.length; }
+  if(last<t.length) out.push(t.slice(last)); return out;
+}
+function key(n){ return String(n||'').trim().toLowerCase(); }
+function initials(n){ var w=String(n||'?').trim().split(' ').filter(Boolean); return ((w[0]||'?').charAt(0)+(w.length>1?w[w.length-1].charAt(0):'')).toUpperCase(); }
+function color(n){ var h=0, k=key(n); for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))%360; return 'hsl('+h+',55%,50%)'; }
+function avatar(n, cls){ return el('span',{class:'av'+(cls?' '+cls:''),style:'background:'+color(n),text:initials(n),'aria-hidden':'true'}); }
+function when(s){ var d=new Date(s.replace(' ','T')+'Z'); return d.toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); }
+function ago(s){ var sec=(Date.now()-new Date(s.replace(' ','T')+'Z'))/1000;
+  if(sec<60) return 'just now'; if(sec<3600) return Math.floor(sec/60)+' min ago';
+  if(sec<86400) return Math.floor(sec/3600)+' h ago'; if(sec<604800) return Math.floor(sec/86400)+' d ago'; return when(s); }
+var items=[], subs={}, comments=[];
+function commentEl(c){
+  return el('div',{class:'cm'},[avatar(c.name,'sm'), el('div',{class:'cmain'},[
+    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, c.body?el('div',{class:'body'},linky(c.body)):null,
+      c.has_image?el('a',{href:'/cimg/'+c.id,target:'_blank'},[el('img',{class:'cimg',src:'/cimg/'+c.id,loading:'lazy',alt:'Image from '+c.name})]):null]),
+    el('div',{class:'ctime',text:ago(c.created_at)})])]);
+}
+function postCard(sid){
+  var s=subs[sid]; if(!s) return el('article',{class:'post'},[el('div',{class:'pbody',text:'Post not found.'})]);
+  var cs=comments.filter(function(c){ return c.submission_id===sid; });
+  var body=[el('h3',{text:s.title}), el('p',{},linky(s.summary))];
+  if(s.plan){ body.push(el('div',{class:'plabel',text:'Illustration idea'})); body.push(el('p',{},linky(s.plan))); }
+  if(s.formats) body.push(el('div',{},s.formats.split(', ').map(function(t){ return el('span',{class:'tag',text:t}); })));
+  if(s.question) body.push(el('div',{class:'helpme'},['🙋 Would like help with: '].concat(linky(s.question))));
+  var box=el('div',{class:'pcomments'});
+  var top=cs.filter(function(c){ return !c.parent_id; });
+  if(!top.length) box.appendChild(el('div',{class:'nocm',text:'No comments yet.'}));
+  top.forEach(function(c){
+    box.appendChild(commentEl(c));
+    var reps=cs.filter(function(r){ return r.parent_id===c.id; });
+    if(reps.length) box.appendChild(el('div',{class:'replies'},reps.map(commentEl)));
   });
-  return box;
+  var active = s.last_activity && s.last_activity!==s.created_at ? ' · last comment '+ago(s.last_activity) : '';
+  return el('article',{class:'post'},[
+    el('header',{class:'ph'},[avatar(s.name), el('div',{class:'who'},[el('div',{class:'pname',text:s.name}), el('div',{class:'ptime',text:'Shared '+ago(s.created_at)+active})])]),
+    el('div',{class:'pbody'},body),
+    s.has_sketch ? el('a',{href:'/img/'+s.id,target:'_blank'},[el('img',{class:'pimg',src:'/img/'+s.id,loading:'lazy',alt:'Sketch by '+s.name})]) : null,
+    el('div',{class:'pstats',text:'💬 '+cs.length+(cs.length===1?' comment':' comments')}),
+    box]);
+}
+function draftPanel(d){
+  var ta=el('textarea',{maxlength:'1500'}); ta.value=d.body; if(d.posted_at) ta.readOnly=true;
+  var msg=el('span',{class:'msg'}), acts=el('div',{class:'acts'});
+  var panel=el('div',{class:'draft'+(d.posted_at?' done':'')},[
+    el('div',{class:'dh'},[avatar('Rafeeque Mavoor','sm'), el('div',{},[el('b',{text:'Rafeeque Mavoor'}), el('small',{text: d.posted_at?'Posted on '+d.name.split(' ')[0]+"'s plan":'Draft comment for '+d.name})])]),
+    ta, acts]);
+  if(d.posted_at){ msg.className='msg ok'; msg.textContent='Posted ✓'; acts.appendChild(msg); return panel; }
+  var post=el('button',{class:'bpost',type:'button',text:'Post'}), save=el('button',{class:'bsave',type:'button',text:'Save'});
+  save.onclick=function(){ save.disabled=true; api('/api/drafts/'+d.submission_id+'/save',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){ save.disabled=false; if(j.ok){ d.body=ta.value; msg.textContent='Saved'; } else msg.textContent=j.error||'Could not save'; }); };
+  post.onclick=function(){ post.disabled=true; save.disabled=true; msg.textContent='Posting...';
+    api('/api/drafts/'+d.submission_id+'/post',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){
+      if(j.ok){ d.body=ta.value; d.posted_at='now'; load(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
+  acts.appendChild(post); acts.appendChild(save); acts.appendChild(msg);
+  return panel;
 }
 function render(){
-  var q=document.getElementById('q').value.toLowerCase(), box=document.getElementById('list'); box.textContent='';
+  var q=key(document.getElementById('q').value), box=document.getElementById('list'); box.textContent='';
   var left=items.filter(function(d){return !d.posted_at;}).length;
   document.getElementById('count').textContent=left+' to post · '+(items.length-left)+' posted';
   items.forEach(function(d){
-    if(q && (d.name+' '+d.title).toLowerCase().indexOf(q)<0) return;
-    var c=document.createElement('div'); c.className='card'+(d.posted_at?' done':'');
-    var who=document.createElement('div'); who.className='who'; who.textContent=d.name;
-    var t=document.createElement('p'); t.className='title'; t.textContent=d.title;
-    var ta=document.createElement('textarea'); ta.value=d.body; ta.maxLength=1500; if(d.posted_at) ta.readOnly=true;
-    var row=document.createElement('div'); row.className='row';
-    var msg=document.createElement('span'); msg.className='msg';
-    if(d.posted_at){ msg.className='msg ok'; msg.textContent='Posted ✓'; row.appendChild(msg); }
-    else {
-      var post=document.createElement('button'); post.className='post'; post.textContent='Post';
-      var save=document.createElement('button'); save.className='save'; save.textContent='Save';
-      save.onclick=function(){ save.disabled=true; api('/api/drafts/'+d.submission_id+'/save',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){ save.disabled=false; if(j.ok){ d.body=ta.value; msg.textContent='Saved'; } else msg.textContent=j.error||'Could not save'; }); };
-      post.onclick=function(){ post.disabled=true; save.disabled=true; msg.textContent='Posting...';
-        api('/api/drafts/'+d.submission_id+'/post',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){
-          if(j.ok){ d.body=ta.value; d.posted_at='now'; render(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
-      row.appendChild(post); row.appendChild(save); row.appendChild(msg);
-    }
-    var right=E('div'); right.appendChild(E('div','lbl','Your comment')); right.appendChild(ta); right.appendChild(row);
-    var grid=E('div','grid'); grid.appendChild(postBox(d.submission_id)); grid.appendChild(right);
-    c.appendChild(who); c.appendChild(t); c.appendChild(grid); box.appendChild(c);
+    if(q && key(d.name+' '+d.title).indexOf(q)<0) return;
+    box.appendChild(el('div',{class:'row'},[postCard(d.submission_id), draftPanel(d)]));
   });
 }
+function load(){
+  var y=window.scrollY;
+  Promise.all([api('/api/drafts'), api('/api/submissions')]).then(function(r){
+    items=r[0].items||[]; subs={}; (r[1].items||[]).forEach(function(s){ subs[s.id]=s; }); comments=r[1].comments||[];
+    render(); window.scrollTo(0,y);
+  }, function(){ document.getElementById('list').textContent='Could not load drafts.'; });
+}
 document.getElementById('q').oninput=render;
-Promise.all([api('/api/drafts'), api('/api/submissions')]).then(function(r){
-  items=r[0].items||[];
-  (r[1].items||[]).forEach(function(s){ subs[s.id]=s; });
-  var all=r[1].comments||[]; all.sort(function(a,b){ return (a.parent_id||a.id)-(b.parent_id||b.id) || a.id-b.id; });
-  all.forEach(function(c){ (cms[c.submission_id]=cms[c.submission_id]||[]).push(c); });
-  render(); }, function(){ document.getElementById('list').textContent='Could not load drafts.'; });
+load();
 </script></body></html>`;
 
 const PAGE = `<!doctype html>
