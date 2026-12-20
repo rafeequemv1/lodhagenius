@@ -115,9 +115,9 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
     ["c4.jpg", "Pratyush B.", "Fair city planning: where to place the hospital (Dijkstra's algorithm)", null,
       ["Title is a question anyone can ask", "A real city map is the main picture", "Uses the hospital analogy: maths made concrete"],
       ["Draw what your last line says: the map turning into dots and lines, side by side", "Show Dijkstra as 3 numbered steps in a small strip", "Mark your answer: the best hospital spot on your map"]],
-    ["c6.jpg", "Ved Pawar", "Identifying surface changes with occultations", "Font will be changed and the star size will be made smaller. Data is to be added.",
-      ["Clean template: one hero picture, then info boxes", "Dark space background makes the asteroid stand out", "A QR box for sources is already planned"],
-      ["Let the hero show the occultation: the star going behind the asteroid, with the brightness dip drawn under it", "Title as a question: \u201CHas this asteroid's surface changed?\u201D", "Two dips side by side (before / after) show a surface change in one glance"]],
+    ["c6.jpg", "Ved Pawar", "Detecting surface changes via occultations (main output: animation + 3D model)", "Font will be changed and the star size will be made smaller. Data is to be added.",
+      ["Clean plan: one hero picture, then three boxes", "The orange star already sits at the asteroid's edge: the moment of the occultation", "A QR box for sources is planned from the start"],
+      ["Hero = the timing: star goes, star returns, brightness dip drawn under it", "Each dip's length is one line across the asteroid; many lines build its outline", "Careful: a different path or spin also changes the dip. Say what you compared"]],
     ["c7.jpg", "Sharadha T", "Metal-organic frameworks with \u03B3-cyclodextrin", null,
       ["A big 3D structure with labelled call-outs (Layout 4)", "The \u03B3CD cone and \u201Cring of 8 glucose\u201D make it concrete", "Synthesis methods drawn as real tubes, not text"],
       ["Put a hook in the title: \u201CCan sugar rings build a sponge for metals?\u201D", "Add your analogy line: a football field of surface in a ketchup sachet", "Drop the DNA helices in the corners: they are not part of your story"]],
@@ -168,7 +168,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
     txt(s, [{ text: "What works", options: { bold: true, fontSize: 15, color: C.accent2, breakLine: true } }].concat(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1 } }))), { x: rx + 0.2, y: ry + 0.08, w: rw - 0.35, h: ch - 0.16, fontSize: 15.5, paraSpaceAfter: 6, valign: "top", objectName: "dr-good-t" });
     card(s, rx, ry + ch + 0.15, rw, ch, "dr-try");
     txt(s, [{ text: "Try next", options: { bold: true, fontSize: 15, color: C.accent1, breakLine: true } }].concat(tryit.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < tryit.length - 1 } }))), { x: rx + 0.2, y: ry + ch + 0.23, w: rw - 0.35, h: ch - 0.16, fontSize: 15.5, paraSpaceAfter: 6, valign: "top", objectName: "dr-try-t" });
-    s.addNotes("Ask " + who.split(" ")[0] + " for one sentence on the project, then do the 5-second test with the class: what is this poster about? Then go through What works before Try next." + (file === "c5.jpg" ? " Be gentle on the data point: ask whether the graph shows their own measurements. If a tool filled it in, it must be marked as expected or removed until they measure." : ""));
+    s.addNotes("Ask " + who.split(" ")[0] + " for one sentence on the project, then do the 5-second test with the class: what is this poster about? Then go through What works before Try next." + (file === "c6.jpg" ? " Ved's main output is an animation and a 3D model, so this poster is the companion piece. Ask what the video shows in its first 5 seconds. If the asteroid picture is not his own, he should credit it." : "") + (file === "c5.jpg" ? " Be gentle on the data point: ask whether the graph shows their own measurements. If a tool filled it in, it must be marked as expected or removed until they measure." : ""));
   }
   // patterns
   s = S("Title only Day 2", "Day 2: Discussion");
