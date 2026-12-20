@@ -14,6 +14,7 @@ export default {
     try {
       if (m === "GET" && (p === "/" || p === "/index.html")) return page();
       if (m === "GET" && p === "/api/submissions") return listSubmissions(env);
+      if (m === "GET" && p === "/api/names") return json({ ok: true, items: await studentNames(env) });
       let r;
       if (m === "GET" && (r = p.match(/^\/api\/submissions\/(\d+)$/))) return getSubmission(env, +r[1]);
       if (m === "GET" && (r = p.match(/^\/img\/(\d+)$/))) return sketch(env, +r[1]);
@@ -90,12 +91,26 @@ async function readJson(request, maxBytes) {
   try { return await request.json(); } catch { return null; }
 }
 
+// Students who have shared a plan (latest title each). Comments and activities accept only these names.
+async function studentNames(env) {
+  const { results } = await env.DB.prepare(
+    "SELECT name, title, formats FROM submissions WHERE is_facilitator = 0 ORDER BY created_at DESC").all();
+  const seen = new Set(), out = [];
+  for (const r of results) { const k = r.name.trim().toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ name: r.name.trim(), title: r.title, formats: r.formats }); } }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+async function knownName(env, name) {
+  const r = await env.DB.prepare("SELECT name FROM submissions WHERE is_facilitator = 0 AND lower(trim(name)) = lower(trim(?)) LIMIT 1").bind(name).first();
+  return r ? r.name.trim() : "";
+}
+const NAME_ERR = "Pick your name from the list. Not there? Share your plan first in the Share your plan tab.";
+
 // Activities: one saved answer per student per activity (re-submitting updates it).
 async function saveActivity(request, env, activity) {
   const b = await readJson(request, 60_000);
   if (!b || b.website) return json({ ok: !!(b && b.website) });
-  const name = str(b.name, 100);
-  if (!name) return json({ ok: false, error: "Please add your name." }, 400);
+  const name = await knownName(env, str(b.name, 100));
+  if (!name) return json({ ok: false, error: NAME_ERR }, 400);
   const data = {};
   for (const [k, v] of Object.entries(b.data || {}).slice(0, 40)) data[str(k, 40)] = Array.isArray(v) ? v.slice(0, 10).map((x) => str(x, 600)) : str(v, 1500);
   await env.DB.prepare(
@@ -158,12 +173,14 @@ async function addComment(request, env) {
   if (!b) return json({ ok: false, error: "Could not read your comment." }, 400);
   if (b.website) return json({ ok: true });
   const sid = Number(b.submission_id);
-  const name = str(b.name, 80);
+  const fac = env.ADMIN_KEY && b.key === env.ADMIN_KEY ? 1 : 0;
+  let name = str(b.name, 80);
   const body = str(b.body, 1500);
   const image = typeof b.image === "string" && /^data:image\/(jpeg|png|webp|gif);base64,/.test(b.image) && b.image.length <= MAX_SKETCH ? b.image : "";
   if (!sid || !name || (!body && !image)) return json({ ok: false, error: "Please add your name and a comment or an image." }, 400);
   if (!(await env.DB.prepare("SELECT 1 FROM submissions WHERE id = ?").bind(sid).first()))
     return json({ ok: false, error: "That plan no longer exists." }, 404);
+  if (!fac) { name = await knownName(env, name); if (!name) return json({ ok: false, error: NAME_ERR }, 400); }
   let parent = null;
   if (b.parent_id) {
     // replies are one level deep: a reply to a reply attaches to the top comment
@@ -171,7 +188,6 @@ async function addComment(request, env) {
       .bind(Number(b.parent_id), sid).first();
     if (pc) parent = pc.parent_id || pc.id;
   }
-  const fac = env.ADMIN_KEY && b.key === env.ADMIN_KEY ? 1 : 0;
   await env.DB.prepare(
     "INSERT INTO comments (submission_id, parent_id, name, body, is_facilitator, image) VALUES (?, ?, ?, ?, ?, ?)"
   ).bind(sid, parent, name, body, fac, image || null).run();
@@ -488,29 +504,43 @@ input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border
 .act-card .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px}
 .act-card b{display:block}.act-card small{color:var(--muted)}
 .act-card .st{margin-left:auto;font-size:12px;font-weight:700;color:#047857;background:#ecfdf5;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.step h3{margin:0 0 4px;font-size:18px}.step .help{display:block;margin:0 0 12px}
+.np{position:relative}
+.np-list{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.14);margin-top:4px;max-height:280px;overflow:auto;padding:4px}
+.np-list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;font:inherit;color:inherit;cursor:pointer}
+.np-list button:hover,.np-list button.on{background:var(--soft)}
+.np-list small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.np-none{padding:10px 12px;color:var(--muted);font-size:14px}
+.mine{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.mine small{display:block;color:var(--muted)}
 .wwh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:700px){.wwh{grid-template-columns:1fr}}
 .wwh .col{border-radius:12px;padding:12px;background:#fff7f3;border:1px solid #f6d5c9}
 .wwh .col:nth-child(2){background:#f3f7ff;border-color:#d6e2fb}
 .wwh .col:nth-child(3){background:#f1faf5;border-color:#cfe9da}
-.wwh .col h4{margin:0 0 2px;font-size:16px}.wwh .col p{margin:0 0 8px;color:var(--muted);font-size:13px}
-.wwh textarea,.wwh input{margin-bottom:6px}
-.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.hero{position:relative;cursor:pointer;display:block}
-.hero input{position:absolute;opacity:0;pointer-events:none}
-.hero>span{display:flex;gap:10px;align-items:flex-start;height:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
-.hero>span i{font-style:normal;font-size:24px;line-height:1}
-.hero>span b{display:block;font-size:15px}.hero>span small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
-.hero input:checked+span{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px var(--accent) inset}
-.hero input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
-.sugg{border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;background:#fff}
-.sugg h3{margin:0 0 4px;font-size:18px}.sugg p{margin:0 0 6px}
-.lay-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.lay-pick .chip>span{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 12px;height:100%}
+.wwh .col h4{margin:0 0 6px;font-size:16px}.wwh .col h4 small{font-weight:400;color:var(--muted);font-size:13px}
+.wwh textarea{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{position:relative;cursor:pointer;display:block}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile>span{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;height:100%;padding:14px 8px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:center;font-size:14px;line-height:1.25;transition:transform .1s}
+.tile>span i{font-style:normal;font-size:34px;line-height:1}
+.tile>span small{color:var(--muted);font-size:12px}
+.tile:hover>span{transform:translateY(-2px)}
+.tile input:checked+span{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px var(--accent) inset}
+.tile input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.tile .badge{font-style:normal;position:absolute;top:-9px;right:-4px;z-index:1;background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.laydesc{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}
+.laydesc:empty{display:none}
 .wf{flex:none;display:block}.wf .t{fill:var(--ink)}.wf .h{fill:var(--accent)}.wf .p{fill:#cbd5e1}.wf .l{stroke:#94a3b8;stroke-width:1.2}.wf .bg{fill:#fff;stroke:#94a3b8;stroke-width:1}
-.chip input:checked+span .wf .p{fill:#64748b}.chip input:checked+span .wf .bg{fill:#fff;stroke:#fff}
-.sugg .row{display:flex;gap:16px;align-items:flex-start}
-.pplan .meta .wf{margin-right:4px}
+.pplan{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pplan .pt{background:var(--ink);color:#fff;padding:14px 16px}
+.pplan .pt small{display:block;opacity:.75}.pplan .pt h3{margin:2px 0 0;font-size:19px}
+.pplan .pb{padding:14px 16px}
+.pgrid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.pwf{text-align:center;font-size:12px;color:var(--muted)}.pwf .wf{margin:0 auto 4px}
+.pplan .hero-box{border:2px solid var(--accent);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--soft)}
 .pplan{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .pplan .pt{background:var(--ink);color:#fff;padding:14px 16px}
 .pplan .pt small{display:block;opacity:.75}.pplan .pt h3{margin:2px 0 0;font-size:20px}
@@ -712,47 +742,33 @@ a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
 </section>
 
 <section id="v-activity">
-  <div class="act-card"><span class="n">1</span><div><b>Plan your poster: Why, How, What</b><small>15 minutes · find your hero and your layout</small></div><span class="st">Open now</span></div>
-  <div class="intro">
-    <p><b>Activity 1: from your idea to your poster plan.</b></p>
-    <p>Answer in short lines. At the end you'll get a suggested layout from Day 1 and a poster plan you can build in Canva.</p>
-    <p class="opt">You can come back and update it any time. Only the facilitator sees your answers.</p>
-  </div>
+  <div class="act-card"><span class="n">1</span><div><b>Find your hero and your layout</b><small>4 quick steps · about 10 minutes</small></div><span class="st">Open now</span></div>
   <form id="af" novalidate>
-    <div class="box">
-      <div class="q"><label for="a-name"><span class="num">1</span>Your name</label><input type="text" id="a-name" maxlength="100" autocomplete="name"></div>
-      <div class="q"><label for="a-project"><span class="num">2</span>Your project in a few words</label><input type="text" id="a-project" maxlength="200" placeholder="e.g. Microbes that eat plastic"></div>
+    <div class="box step"><h3><span class="num">1</span>Who are you?</h3><span class="help">Start typing and pick your name.</span>
+      <div class="np"><input type="text" id="a-name" maxlength="100" autocomplete="off" placeholder="Your name"></div>
+      <div id="a-mine"></div>
     </div>
-    <div class="box">
-      <div class="q" style="margin-bottom:8px"><span class="lbl"><span class="num">3</span>Why, How, What</span><span class="help">Principle 4 from Day 1: tell it as a story. One or two short lines each.</span></div>
+    <div class="box step"><h3><span class="num">2</span>Your story in 3 lines</h3><span class="help">One short line each. This is the order your poster reads.</span>
       <div class="wwh">
-        <div class="col"><h4>❓ Why?</h4><p>What problem or question? Why should a visitor care?</p><textarea id="a-why" maxlength="400" rows="3" placeholder="Plastic bags stay in soil for hundreds of years."></textarea></div>
-        <div class="col"><h4>🔧 How?</h4><p>What did you do? Three short steps.</p><input type="text" id="a-how1" maxlength="160" placeholder="Step 1"><input type="text" id="a-how2" maxlength="160" placeholder="Step 2"><input type="text" id="a-how3" maxlength="160" placeholder="Step 3"></div>
-        <div class="col"><h4>💡 What?</h4><p>What did you find, or expect to find?</p><textarea id="a-what" maxlength="400" rows="3" placeholder="The jar with extra sulfur lost the most plastic."></textarea>
-          <div class="chips"><label class="chip"><input type="radio" name="a-measured" value="Measured"><span>Measured</span></label><label class="chip"><input type="radio" name="a-measured" value="Expected" checked><span>Expected (not yet)</span></label></div></div>
+        <div class="col"><h4>❓ Why <small>the problem</small></h4><textarea id="a-why" maxlength="300" rows="2" placeholder="Plastic stays in soil for years."></textarea></div>
+        <div class="col"><h4>🔧 How <small>what you did</small></h4><textarea id="a-how" maxlength="300" rows="2" placeholder="We grew soil microbes with plastic in jars."></textarea></div>
+        <div class="col"><h4>💡 What <small>what you found</small></h4><textarea id="a-what" maxlength="300" rows="2" placeholder="One jar broke down the most plastic."></textarea></div>
       </div>
-      <div class="q" style="margin-top:14px"><label for="a-whatfor">What for? <span class="opt">(optional)</span></label><span class="help">Why does it matter for people or the planet?</span><input type="text" id="a-whatfor" maxlength="300"></div>
     </div>
-    <div class="box">
-      <div class="q"><label for="a-title"><span class="num">4</span>Your title as a question</label><span class="help">Turn your Why into a question anyone walking past understands.</span><input type="text" id="a-title" maxlength="160" placeholder="Can tiny microbes eat our plastic bags?"></div>
-      <div class="q"><label for="a-kid"><span class="num">5</span>Say it to a 10-year-old</label><span class="help">Principle 2: layers. One line a child would get.</span><input type="text" id="a-kid" maxlength="240"></div>
-      <div class="q"><label for="a-analogy"><span class="num">6</span>It's like... <span class="opt">(optional)</span></label><span class="help">Principle 3: swap jargon for an everyday comparison.</span><input type="text" id="a-analogy" maxlength="240" placeholder="A football field packed into a ketchup sachet"></div>
+    <div class="box step"><h3><span class="num">3</span>Your hero</h3><span class="help">If a visitor sees only ONE thing for 5 seconds, what is it? It becomes the biggest thing on your poster.</span>
+      <div class="tiles" id="a-heroes"></div>
+      <input type="text" id="a-herodesc" maxlength="200" placeholder="Optional: what exactly? e.g. our jar with a zoom bubble" style="margin-top:12px">
     </div>
-    <div class="box">
-      <div class="q"><span class="lbl"><span class="num">7</span>Your hero: if a visitor sees only ONE thing for 5 seconds, what is it?</span><span class="help">Principle 1: decide what people see first. This becomes the biggest thing on your poster.</span><div class="heroes" id="a-heroes"></div></div>
-      <div class="q"><label for="a-herodesc">Describe your hero in one line</label><input type="text" id="a-herodesc" maxlength="240" placeholder="Our real Winogradsky jar, with a zoom bubble into the plastic"></div>
-    </div>
-    <div class="box">
-      <div class="q"><span class="lbl"><span class="num">8</span>Your suggested layout</span><div class="sugg" id="a-sugg"><p class="opt">Pick your hero above to see a suggestion.</p></div></div>
-      <div class="q"><span class="lbl">Choose your layout</span><span class="help">Keep the suggestion or pick another one.</span><div class="lay-pick" id="a-layouts"></div></div>
-      <div class="q"><span class="lbl"><span class="num">9</span>Your final format <span class="opt">(pick any)</span></span><div class="chips" id="a-formats"></div></div>
+    <div class="box step"><h3><span class="num">4</span>Your layout</h3><span class="help">✨ marks the one that fits your hero. The orange block is your hero. Pick any.</span>
+      <div class="tiles" id="a-layouts"></div>
+      <p class="laydesc" id="a-laydesc"></p>
     </div>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="a-err" class="err" role="alert" hidden></p>
-    <button id="a-btn" class="btn wide" type="submit">Save my poster plan</button>
+    <button id="a-btn" class="btn wide" type="submit">See my poster plan</button>
   </form>
   <div id="a-done" hidden>
-    <div class="box done" style="text-align:left"><h2 style="margin-top:0">🎉 Your poster plan</h2><p>Saved. Take a screenshot, then build it in Canva. You can update it any time.</p><div id="a-card"></div>
+    <div class="box done" style="text-align:left"><h2 style="margin-top:0">🎉 Your poster plan</h2><p>Saved. Take a screenshot and build it in Canva.</p><div id="a-card"></div>
       <p style="margin-top:12px"><a href="#activity" id="a-edit">Edit my answers</a></p></div>
   </div>
   <div id="a-fac" hidden><h2 style="font-size:18px;margin:22px 0 10px">Student answers <span id="a-count" class="opt"></span></h2><div id="a-list"></div></div>
@@ -1009,11 +1025,15 @@ function comment(c, sid, replies){
 }
 function commentForm(sid, parent, placeholder, focus){
   var saved=localStorage.getItem('lgip-name')||'';
-  var name=el('input',{type:'text',placeholder:'Your name',maxlength:80}); name.value=saved;
-  var who=el('div',{class:'as'},['Commenting as ', el('b',{text:saved}),
-    IS_FAC ? ' · ' : null,
-    IS_FAC ? el('a',{href:'#',on:{click:function(e){ e.preventDefault(); who.hidden=true; name.hidden=false; name.focus(); }}},['change']) : null]);
-  if(saved) name.hidden=true; else who.hidden=true;
+  var name=el('input',{type:'text',placeholder:IS_FAC?'Your name':'Your name (pick from the list)',maxlength:80,autocomplete:'off'}); name.value=saved;
+  var whoName=el('b',{text:saved});
+  var who=el('div',{class:'as'},['Commenting as ', whoName, ' · ',
+    el('a',{href:'#',on:{click:function(e){ e.preventDefault(); who.hidden=true; npWrap.hidden=false; name.value=''; name.focus(); }}},[IS_FAC?'change':'not you?'])]);
+  var npWrap=el('div',{class:'np'},[name]);
+  if(!IS_FAC) namePicker(name);
+  function setWho(ok){ who.hidden=!ok; npWrap.hidden=ok; }
+  setWho(!!saved);
+  if(saved && !IS_FAC) getNames().then(function(){ var n=findName(saved); if(n){ name.value=n.name; whoName.textContent=n.name; } setWho(!!n); });
   var body=el('textarea',{placeholder:placeholder,maxlength:1500,rows:1});
   var err=el('p',{class:'err',hidden:true});
   var btn=el('button',{class:'btn small',type:'submit'},[parent?'Reply':'Post']);
@@ -1031,10 +1051,11 @@ function commentForm(sid, parent, placeholder, focus){
       prev.hidden=false;
     });
   });
-  var f=el('form',{class:'cform'},[who, name, prev, el('div',{class:'crow'},[attach, body, btn]), err]);
+  var f=el('form',{class:'cform'},[who, npWrap, prev, el('div',{class:'crow'},[attach, body, btn]), err]);
   f.addEventListener('submit', function(e){
     e.preventDefault(); err.hidden=true;
-    if(!name.value.trim() || (!body.value.trim() && !image)){ err.textContent='Please add your name and a comment or an image.'; err.hidden=false; if(!name.value.trim()){ who.hidden=true; name.hidden=false; } return; }
+    if(!IS_FAC){ var n=findName(name.value); if(!n){ err.textContent='Pick your name from the list. Not there? Share your plan first in the Share your plan tab.'; err.hidden=false; setWho(false); return; } name.value=n.name; }
+    if(!name.value.trim() || (!body.value.trim() && !image)){ err.textContent='Please add your name and a comment or an image.'; err.hidden=false; if(!name.value.trim()) setWho(false); return; }
     btn.disabled=true;
     api('/api/comments',{method:'POST',body:JSON.stringify({submission_id:sid,parent_id:parent,name:name.value,body:body.value,image:image,key:KEY})}).then(function(j){
       btn.disabled=false;
@@ -1047,23 +1068,56 @@ function commentForm(sid, parent, placeholder, focus){
   return f;
 }
 
+// ---------- name picker (students pick a name that has shared a plan) ----------
+var NAMES=null, namesP=null;
+function getNames(){
+  if(!namesP) namesP=fetch('/api/names').then(function(r){ return r.json(); }).then(function(j){ NAMES=j.items||[]; return NAMES; }, function(){ namesP=null; return []; });
+  return namesP;
+}
+function findName(v){ v=(v||'').trim().toLowerCase(); if(!v) return null; return (NAMES||[]).filter(function(n){ return n.name.toLowerCase()===v; })[0]||null; }
+function namePicker(input, onPick){
+  var list=el('div',{class:'np-list',hidden:true}); input.parentNode.appendChild(list);
+  var items=[], idx=-1;
+  function hi(i){ idx=i; [].forEach.call(list.querySelectorAll('button'), function(x,k){ x.classList.toggle('on', k===idx); if(k===idx) x.scrollIntoView({block:'nearest'}); }); }
+  function show(){
+    var q=input.value.trim().toLowerCase(); list.textContent=''; idx=-1;
+    if(!q){ list.hidden=true; return; }
+    items=(NAMES||[]).filter(function(n){ var l=n.name.toLowerCase(); return l.indexOf(q)===0 || l.indexOf(' '+q)>-1; })
+      .concat((NAMES||[]).filter(function(n){ var l=n.name.toLowerCase(); return l.indexOf(q)>0 && l.indexOf(' '+q)<0; })).slice(0,8);
+    if(!items.length) list.appendChild(el('div',{class:'np-none',text:'No match. Share your plan first in the ✏️ Share your plan tab, then your name shows up here.'}));
+    items.forEach(function(n){ list.appendChild(el('button',{type:'button',on:{mousedown:function(e){ e.preventDefault(); pick(n); }}},[avatar(n.name,'sm'), el('span',{},[n.name, el('small',{text:n.title||''})])])); });
+    list.hidden=false;
+  }
+  function pick(n){ input.value=n.name; list.hidden=true; if(onPick) onPick(n); }
+  input.addEventListener('input', function(){ getNames().then(show); if(onPick) onPick(findName(input.value)); });
+  input.addEventListener('focus', function(){ getNames().then(show); });
+  input.addEventListener('blur', function(){ setTimeout(function(){ list.hidden=true; var n=findName(input.value); if(n) input.value=n.name; if(onPick) onPick(n); },150); });
+  input.addEventListener('keydown', function(e){
+    if(list.hidden || !items.length) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); hi(Math.min(idx+1, items.length-1)); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); hi(Math.max(idx-1, 0)); }
+    else if(e.key==='Enter' && idx>-1){ e.preventDefault(); pick(items[idx]); }
+    else if(e.key==='Escape'){ list.hidden=true; }
+  });
+}
+
 // ---------- activities ----------
 var HEROES=[
-  {k:'model', i:'🧪', t:'A real object or working model', d:'Something people look at, touch or try', lay:5},
-  {k:'compare', i:'⚖️', t:'Two things compared', d:'Before vs after, normal vs treated', lay:2},
-  {k:'process', i:'➡️', t:'A process or change over time', d:'Steps, stages, weeks of change', lay:3},
-  {k:'parts', i:'🔍', t:'One object with parts to label', d:'A device, structure, molecule or map', lay:4},
-  {k:'grid', i:'🗺️', t:'Many sites or conditions', d:'The same test repeated in many places', lay:6},
-  {k:'story', i:'💬', t:'A story or a character', d:'A comic, or an animation', lay:7},
-  {k:'picture', i:'🖼️', t:'One big picture and a few panels', d:'A strong image, then short sections', lay:1}];
+  {k:'model', i:'🧪', t:'A real model', d:'people look, touch, try', lay:5},
+  {k:'compare', i:'⚖️', t:'Two things compared', d:'before vs after', lay:2},
+  {k:'process', i:'➡️', t:'A process', d:'steps or change over time', lay:3},
+  {k:'parts', i:'🔍', t:'One object, many parts', d:'a device, structure, map', lay:4},
+  {k:'grid', i:'🗺️', t:'Many sites or tests', d:'same test, many places', lay:6},
+  {k:'story', i:'💬', t:'A story', d:'a character, comic or animation', lay:7},
+  {k:'picture', i:'🖼️', t:'One big picture', d:'a strong image + short panels', lay:1}];
 var LAYOUTS={
-  1:{t:'Layout 1 · Classic poster', d:'Question title, one big picture taking 40 to 50% of the space, then 3 or 4 short panels: Why, How, What, What for.'},
-  2:{t:'Layout 2 · Before vs after', d:'Two pictures side by side, same size, same angle. The difference is your result. A short line under each.'},
-  3:{t:'Layout 3 · Journey', d:'Numbered steps from left to right or top to bottom. One picture and one line per step. Your result is the last, biggest step.'},
-  4:{t:'Layout 4 · Call-outs', d:'One big object in the middle with labels pointing to each part. The picture stops people, the labels explain.'},
-  5:{t:'Layout 5 · Model + label card', d:'The real model is the hero. Next to it, a small card: your question, 3 short lines and one chart.'},
-  6:{t:'Layout 6 · Grid', d:'The same small chart repeated for each site or condition. A map or a heatmap lets the pattern jump out.'},
-  7:{t:'Layout 7 · Comic or storyboard', d:'4 to 6 panels with a character. One idea per panel. Works for posters and as a plan for an animation.'}};
+  1:{t:'Classic', d:'Question title, one big picture (40 to 50% of the space), then 3 or 4 short panels: Why, How, What.'},
+  2:{t:'Before vs after', d:'Two pictures side by side, same size, same angle. The difference is your result.'},
+  3:{t:'Journey', d:'Numbered steps, one picture and one line each. Your result is the last, biggest step.'},
+  4:{t:'Call-outs', d:'One big object in the middle with labels pointing to its parts.'},
+  5:{t:'Model + card', d:'Your real model is the hero. Next to it, a small card: question, 3 short lines, one chart.'},
+  6:{t:'Grid', d:'The same small chart for each site or test, so the pattern jumps out.'},
+  7:{t:'Comic', d:'4 to 6 panels with a character, one idea per panel. Also a plan for an animation.'}};
 // Wireframes (60x80 portrait): t = title, h = hero, p = panel, l = line, c = circle
 var WF={
   1:[['t',4,4,52,8],['h',4,15,52,34],['p',4,52,25,11],['p',31,52,25,11],['p',4,65,25,11],['p',31,65,25,11]],
@@ -1083,67 +1137,70 @@ function wfSvg(n,w){
   return s+'</svg>';
 }
 function wfEl(n,w){ var x=document.createElement('span'); x.innerHTML=wfSvg(n,w); return x.firstChild; }
-var AFORMATS=['Poster','Infographic','Model + label card','Comic','Animation / video','Slides','Interactive'];
+var aMine=null;
+function showMine(n){
+  aMine=n; var box=$('a-mine'); box.textContent='';
+  if(n) box.appendChild(el('div',{class:'mine'},[avatar(n.name,'sm'), el('div',{},[el('b',{text:n.title||'Your plan'}), el('small',{text:'Your shared plan'+(n.formats?' · '+n.formats:'')})])]));
+}
 (function initActivity(){
   var hb=$('a-heroes');
-  HEROES.forEach(function(h){ hb.appendChild(el('label',{class:'hero'},[el('input',{type:'radio',name:'a-hero',value:h.k,on:{change:suggest}}), el('span',{},[el('i',{text:h.i}), el('span',{},[el('b',{text:h.t}), el('small',{text:h.d})])])])); });
+  HEROES.forEach(function(h){ hb.appendChild(el('label',{class:'tile'},[el('input',{type:'radio',name:'a-hero',value:h.k,on:{change:suggest}}), el('span',{},[el('i',{text:h.i}), el('b',{text:h.t}), el('small',{text:h.d})])])); });
   var lp=$('a-layouts');
-  Object.keys(LAYOUTS).forEach(function(n){ var sp=el('span',{},[wfEl(n,30), el('b',{style:'font-weight:500',text:LAYOUTS[n].t})]); lp.appendChild(el('label',{class:'chip'},[el('input',{type:'radio',name:'a-layout',value:n}), sp])); });
-  var fb=$('a-formats');
-  AFORMATS.forEach(function(f){ fb.appendChild(el('label',{class:'chip'},[el('input',{type:'checkbox',name:'a-format',value:f}), el('span',{text:f})])); });
-  $('a-name').value=localStorage.getItem('lgip-name')||'';
-  try{ var s=JSON.parse(localStorage.getItem('lgip-act1')||'null'); if(s) fillActivity(s); }catch(e){}
+  Object.keys(LAYOUTS).forEach(function(n){ lp.appendChild(el('label',{class:'tile','data-lay':n},[el('input',{type:'radio',name:'a-layout',value:n,on:{change:layDesc}}), el('span',{},[wfEl(n,54), el('b',{text:LAYOUTS[n].t})])])); });
+  namePicker($('a-name'), showMine);
+  getNames().then(function(){
+    var s=null; try{ s=JSON.parse(localStorage.getItem('lgip-act1')||'null'); }catch(e){}
+    if(s && s.data && s.data.why!==undefined) fillActivity(s);
+    var n=findName($('a-name').value||localStorage.getItem('lgip-name')); if(n){ $('a-name').value=n.name; showMine(n); }
+  });
 })();
 function heroOf(k){ return HEROES.filter(function(h){ return h.k===k; })[0]; }
 function radioVal(n){ var x=document.querySelector('input[name="'+n+'"]:checked'); return x?x.value:''; }
+function layDesc(){ var n=radioVal('a-layout'); $('a-laydesc').textContent=n?LAYOUTS[n].t+': '+LAYOUTS[n].d:''; }
 function suggest(){
-  var h=heroOf(radioVal('a-hero')), box=$('a-sugg'); box.textContent='';
-  if(!h){ box.appendChild(el('p',{class:'opt',text:'Pick your hero above to see a suggestion.'})); return; }
-  var L=LAYOUTS[h.lay];
-  box.appendChild(el('div',{class:'row'},[wfEl(h.lay,84), el('div',{},[
-    el('h3',{text:'✨ '+L.t}), el('p',{text:L.d}),
-    el('p',{class:'opt',text:'Why: your hero is "'+h.t.toLowerCase()+'". This layout puts it centre stage. The orange block is your hero.'})])]));
-  var r=document.querySelector('input[name="a-layout"][value="'+h.lay+'"]'); if(r) r.checked=true;
+  var h=heroOf(radioVal('a-hero'));
+  [].forEach.call(document.querySelectorAll('#a-layouts .badge'), function(x){ x.remove(); });
+  if(!h) return;
+  var t=document.querySelector('#a-layouts [data-lay="'+h.lay+'"]');
+  if(t){ t.appendChild(el('em',{class:'badge',text:'✨ fits'})); t.querySelector('input').checked=true; layDesc(); }
 }
 function collectActivity(){
   var v=function(id){ return $(id).value.trim(); };
-  return { name:v('a-name'), data:{ project:v('a-project'), why:v('a-why'), how:[v('a-how1'),v('a-how2'),v('a-how3')].filter(Boolean), what:v('a-what'), measured:radioVal('a-measured'), whatfor:v('a-whatfor'), title:v('a-title'), kid:v('a-kid'), analogy:v('a-analogy'), hero:radioVal('a-hero'), herodesc:v('a-herodesc'), layout:radioVal('a-layout'),
-    formats:[].map.call(document.querySelectorAll('input[name="a-format"]:checked'), function(x){ return x.value; }) } };
+  return { name:v('a-name'), data:{ project:aMine?aMine.title:'', why:v('a-why'), how:v('a-how'), what:v('a-what'), hero:radioVal('a-hero'), herodesc:v('a-herodesc'), layout:radioVal('a-layout') } };
 }
 function fillActivity(s){
-  var d=s.data||{}; var set=function(id,val){ if(val!=null) $(id).value=val; };
-  set('a-name',s.name); set('a-project',d.project); set('a-why',d.why); set('a-what',d.what); set('a-whatfor',d.whatfor); set('a-title',d.title); set('a-kid',d.kid); set('a-analogy',d.analogy); set('a-herodesc',d.herodesc);
-  (d.how||[]).forEach(function(x,i){ if(i<3) $('a-how'+(i+1)).value=x; });
+  var d=s.data||{}; var set=function(id,val){ if(typeof val==='string') $(id).value=val; };
+  set('a-name',s.name); set('a-why',d.why); set('a-how',d.how); set('a-what',d.what); set('a-herodesc',d.herodesc);
   var ck=function(n,val){ var x=document.querySelector('input[name="'+n+'"][value="'+val+'"]'); if(x) x.checked=true; };
-  ck('a-measured',d.measured); ck('a-hero',d.hero); suggest(); if(d.layout) ck('a-layout',d.layout);
-  (d.formats||[]).forEach(function(f){ ck('a-format',f); });
+  ck('a-hero',d.hero); suggest(); if(d.layout){ ck('a-layout',d.layout); layDesc(); }
 }
 function planCard(s){
   var d=s.data||{}, h=heroOf(d.hero), L=LAYOUTS[d.layout];
-  var col=function(t,body){ return el('div',{class:'col'},[el('h4',{text:t}), el('div',{},body)]); };
+  var how=Array.isArray(d.how)?d.how.join(', '):(d.how||'');
+  var col=function(t,body){ return el('div',{class:'col'},[el('h4',{text:t}), el('div',{text:body||''})]); };
   return el('div',{class:'pplan'},[
-    el('div',{class:'pt'},[el('small',{text:(s.name||'')+(d.project?' · '+d.project:'')}), el('h3',{text:d.title||'(add a question title)'})]),
-    el('div',{class:'pb'},[
-      el('div',{class:'hero-box'},[el('div',{class:'plabel',style:'margin-top:0',text:'Hero · the biggest thing'}), el('b',{text:(h?h.i+' ':'')+(d.herodesc||(h?h.t:'(pick a hero)'))})]),
-      el('div',{class:'wwh'},[col('❓ Why?',[d.why||'']), col('🔧 How?',(d.how||[]).map(function(x,i){ return el('div',{text:(i+1)+'. '+x}); })), col('💡 What?',[d.what||'', d.measured==='Expected'?el('div',{class:'opt',text:'(expected, not measured yet)'}):null])]),
-      d.whatfor?el('p',{style:'margin:10px 0 0'},[el('b',{text:'What for: '}), d.whatfor]):null,
-      d.kid?el('p',{style:'margin:6px 0 0'},[el('b',{text:'For a 10-year-old: '}), d.kid]):null,
-      d.analogy?el('p',{style:'margin:6px 0 0'},[el('b',{text:"It's like: "}), d.analogy]):null,
-      el('div',{class:'meta'},[L?wfEl(d.layout,24):null, L?el('span',{class:'tag',text:L.t}):null].concat((d.formats||[]).map(function(f){ return el('span',{class:'tag',text:f}); })))
-    ])]);
+    el('div',{class:'pt'},[el('small',{text:s.name||''}), el('h3',{text:d.project||'My poster plan'})]),
+    el('div',{class:'pb'},[el('div',{class:'pgrid'},[
+      L?el('div',{class:'pwf'},[wfEl(d.layout,96), el('b',{text:L.t})]):el('span'),
+      el('div',{},[
+        el('div',{class:'hero-box'},[el('div',{class:'plabel',style:'margin-top:0',text:'Hero · the biggest thing'}), el('b',{text:(h?h.i+' ':'')+(d.herodesc||(h?h.t:''))})]),
+        el('div',{class:'wwh'},[col('❓ Why',d.why), col('🔧 How',how), col('💡 What',d.what)])
+      ])])])]);
 }
 $('af').addEventListener('submit', function(e){
   e.preventDefault();
   var s=collectActivity(), err=$('a-err'), miss=[]; err.hidden=true;
-  if(!s.name) miss.push('your name'); if(!s.data.why) miss.push('Why'); if(!s.data.how.length) miss.push('How'); if(!s.data.what) miss.push('What'); if(!s.data.hero) miss.push('your hero');
+  var n=findName(s.name);
+  if(!n) miss.push('your name (pick it from the list)'); else s.name=n.name;
+  if(!s.data.why) miss.push('Why'); if(!s.data.how) miss.push('How'); if(!s.data.what) miss.push('What'); if(!s.data.hero) miss.push('your hero'); if(!s.data.layout) miss.push('a layout');
   if(miss.length){ err.textContent='Please add '+miss.join(', ')+'.'; err.hidden=false; err.scrollIntoView({block:'center'}); return; }
   var btn=$('a-btn'); btn.disabled=true; btn.textContent='Saving…';
   api('/api/activity/plan1',{method:'POST',body:JSON.stringify({name:s.name,data:s.data,website:document.querySelector('#af .hp').value})}).then(function(j){
-    btn.disabled=false; btn.textContent='Save my poster plan';
+    btn.disabled=false; btn.textContent='See my poster plan';
     if(!j.ok){ err.textContent=j.error||'Could not save. Please try again.'; err.hidden=false; return; }
     localStorage.setItem('lgip-act1', JSON.stringify(s)); localStorage.setItem('lgip-name', s.name);
     showPlan(s);
-  }, function(){ btn.disabled=false; btn.textContent='Save my poster plan'; err.textContent='Could not save. Please try again.'; err.hidden=false; });
+  }, function(){ btn.disabled=false; btn.textContent='See my poster plan'; err.textContent='Could not save. Please try again.'; err.hidden=false; });
 });
 function showPlan(s){ var c=$('a-card'); c.textContent=''; c.appendChild(planCard(s)); $('af').hidden=true; $('a-done').hidden=false; window.scrollTo(0,0); }
 $('a-edit').addEventListener('click', function(e){ e.preventDefault(); $('a-done').hidden=true; $('af').hidden=false; });
