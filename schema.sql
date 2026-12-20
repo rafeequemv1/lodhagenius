@@ -33,3 +33,11 @@ CREATE TABLE IF NOT EXISTS drafts (
   posted_at TEXT,
   comment_id INTEGER
 );
+
+-- Facilitator's draft replies to each "Would like help with" question
+CREATE TABLE IF NOT EXISTS help_drafts (
+  submission_id INTEGER PRIMARY KEY,
+  body TEXT NOT NULL,
+  posted_at TEXT,
+  comment_id INTEGER
+);

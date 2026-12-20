@@ -32,25 +32,29 @@ export default {
         return new Response(REVIEW, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
       if (m === "GET" && p === "/api/drafts") {
         const { results } = await env.DB.prepare(
-          `SELECT d.submission_id, d.body, d.posted_at, d.comment_id, s.name, s.title
-           FROM drafts d JOIN submissions s ON s.id = d.submission_id ORDER BY d.posted_at IS NOT NULL, s.name COLLATE NOCASE`).all();
+          `SELECT d.submission_id, d.body, d.posted_at, d.comment_id, s.name, s.title,
+                  h.body AS help_body, h.posted_at AS help_posted_at
+           FROM drafts d JOIN submissions s ON s.id = d.submission_id
+           LEFT JOIN help_drafts h ON h.submission_id = d.submission_id
+           ORDER BY (d.posted_at IS NOT NULL AND (h.submission_id IS NULL OR h.posted_at IS NOT NULL)), s.name COLLATE NOCASE`).all();
         return json({ ok: true, items: results });
       }
       if (m === "POST" && (r = p.match(/^\/api\/drafts\/(\d+)\/(save|post)$/))) {
         const sid = +r[1], b = await readJson(request, 20_000);
         const body = str(b && b.body, 1500);
+        const T = b && b.kind === "help" ? "help_drafts" : "drafts";
         if (!body) return json({ ok: false, error: "The comment is empty." }, 400);
-        const d = await env.DB.prepare("SELECT posted_at FROM drafts WHERE submission_id = ?").bind(sid).first();
+        const d = await env.DB.prepare(`SELECT posted_at FROM ${T} WHERE submission_id = ?`).bind(sid).first();
         if (!d) return json({ ok: false, error: "No draft for this plan." }, 404);
         if (r[2] === "save") {
-          await env.DB.prepare("UPDATE drafts SET body = ? WHERE submission_id = ?").bind(body, sid).run();
+          await env.DB.prepare(`UPDATE ${T} SET body = ? WHERE submission_id = ?`).bind(body, sid).run();
           return json({ ok: true });
         }
         if (d.posted_at) return json({ ok: false, error: "Already posted." }, 409);
         const res = await env.DB.prepare(
           "INSERT INTO comments (submission_id, parent_id, name, body, is_facilitator) VALUES (?, NULL, 'Rafeeque Mavoor', ?, 1)"
         ).bind(sid, body).run();
-        await env.DB.prepare("UPDATE drafts SET body = ?, posted_at = datetime('now'), comment_id = ? WHERE submission_id = ?")
+        await env.DB.prepare(`UPDATE ${T} SET body = ?, posted_at = datetime('now'), comment_id = ? WHERE submission_id = ?`)
           .bind(body, res.meta.last_row_id, sid).run();
         return json({ ok: true });
       }
@@ -274,7 +278,11 @@ a{color:var(--blue)}
 a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
 /* draft panel */
 .draft{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.draft.done{background:#f3faf6;border-color:#cfe9da}
+.draft .box{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.draft .box:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.draft .box.done textarea{background:#f3faf6}
+.blbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;margin:0 0 6px}
+.blbl.help{color:#2563eb}
 .dh{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .dh b{display:block;font-size:15px}.dh small{color:var(--muted);font-size:13px}
 textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;resize:vertical;background:#fff}
@@ -346,25 +354,31 @@ function postCard(sid){
     el('div',{class:'pstats',text:'💬 '+cs.length+(cs.length===1?' comment':' comments')}),
     box]);
 }
-function draftPanel(d){
-  var ta=el('textarea',{maxlength:'1500'}); ta.value=d.body; if(d.posted_at) ta.readOnly=true;
+function draftBox(d, kind){
+  var help=kind==='help', body=help?d.help_body:d.body, posted=help?d.help_posted_at:d.posted_at;
+  var ta=el('textarea',{maxlength:'1500'}); ta.value=body; if(posted) ta.readOnly=true;
   var msg=el('span',{class:'msg'}), acts=el('div',{class:'acts'});
-  var panel=el('div',{class:'draft'+(d.posted_at?' done':'')},[
-    el('div',{class:'dh'},[avatar('Rafeeque Mavoor','sm'), el('div',{},[el('b',{text:'Rafeeque Mavoor'}), el('small',{text: d.posted_at?'Posted on '+d.name.split(' ')[0]+"'s plan":'Draft comment for '+d.name})])]),
-    ta, acts]);
-  if(d.posted_at){ msg.className='msg ok'; msg.textContent='Posted ✓'; acts.appendChild(msg); return panel; }
+  var box=el('div',{class:'box'+(posted?' done':'')},[el('div',{class:'blbl'+(help?' help':''),text: help?'🙋 Reply to their help request':'General comment'}), ta, acts]);
+  if(posted){ msg.className='msg ok'; msg.textContent='Posted ✓'; acts.appendChild(msg); return box; }
   var post=el('button',{class:'bpost',type:'button',text:'Post'}), save=el('button',{class:'bsave',type:'button',text:'Save'});
-  save.onclick=function(){ save.disabled=true; api('/api/drafts/'+d.submission_id+'/save',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){ save.disabled=false; if(j.ok){ d.body=ta.value; msg.textContent='Saved'; } else msg.textContent=j.error||'Could not save'; }); };
+  function send(what){ return api('/api/drafts/'+d.submission_id+'/'+what,{method:'POST',body:JSON.stringify({body:ta.value, kind:kind})}); }
+  save.onclick=function(){ save.disabled=true; send('save').then(function(j){ save.disabled=false; if(j.ok){ if(help) d.help_body=ta.value; else d.body=ta.value; msg.textContent='Saved'; } else msg.textContent=j.error||'Could not save'; }); };
   post.onclick=function(){ post.disabled=true; save.disabled=true; msg.textContent='Posting...';
-    api('/api/drafts/'+d.submission_id+'/post',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){
-      if(j.ok){ d.body=ta.value; d.posted_at='now'; load(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
+    send('post').then(function(j){ if(j.ok){ load(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
   acts.appendChild(post); acts.appendChild(save); acts.appendChild(msg);
-  return panel;
+  return box;
+}
+function draftPanel(d){
+  var all=!!d.posted_at && (d.help_body==null || !!d.help_posted_at);
+  var kids=[el('div',{class:'dh'},[avatar('Rafeeque Mavoor','sm'), el('div',{},[el('b',{text:'Rafeeque Mavoor'}), el('small',{text:'Drafts for '+d.name})])]), draftBox(d,'general')];
+  if(d.help_body!=null) kids.push(draftBox(d,'help'));
+  return el('div',{class:'draft'+(all?' done':'')},kids);
 }
 function render(){
   var q=key(document.getElementById('q').value), box=document.getElementById('list'); box.textContent='';
-  var left=items.filter(function(d){return !d.posted_at;}).length;
-  document.getElementById('count').textContent=left+' to post · '+(items.length-left)+' posted';
+  var left=0, done=0;
+  items.forEach(function(d){ d.posted_at?done++:left++; if(d.help_body!=null){ d.help_posted_at?done++:left++; } });
+  document.getElementById('count').textContent=left+' to post · '+done+' posted';
   items.forEach(function(d){
     if(q && key(d.name+' '+d.title).indexOf(q)<0) return;
     box.appendChild(el('div',{class:'row'},[postCard(d.submission_id), draftPanel(d)]));
