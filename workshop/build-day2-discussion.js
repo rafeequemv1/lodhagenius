@@ -104,7 +104,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   // ======================= D2 plan =======================
   s = S("Title only Day 2", "Day 2: Discussion");
   title(s, "Today's plan");
-  const agenda2 = ["Your first drafts: 6 posted overnight", "Feedback on each draft", "What the drafts have in common", "9 new plans since yesterday", "2-minute break", "Family spotlights and your sketches", "The road to 28 February", "Your second draft"];
+  const agenda2 = ["Your first drafts: 6 posted overnight", "Feedback on each draft", "What the drafts have in common", "9 new plans since yesterday", "2-minute break", "A new sketch: Anamitro's model", "The road to 28 February", "Your second draft"];
   txt(s, agenda2.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < agenda2.length - 1 } })), { x: 0.8, y: 1.5, w: 9.5, h: 5.2, fontSize: 24, paraSpaceAfter: 12, objectName: "agenda2" });
   await iconCircle(s, "TbMessageCircle", 10.6, 2.4, 1.8, C.accent2, "agenda2-icon");
   s.addNotes("Today is a discussion day. Start with the drafts students posted in the app's comments; ask each student to say their project in one sentence before you give feedback.");
@@ -200,119 +200,13 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   s.addText("Stand up, stretch, refill your water. Back in 2 minutes.", { placeholder: "body" });
   await iconCircle(s, "TbCoffee", 10.3, 2.6, 2.0, C.accent3, "d2break");
 
-  // ======================= 17. Spotlight: Winogradsky =======================
-  s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "Spotlight: plastic-eating microbes");
-  // column
-  const cx = 1.3, cy = 1.55;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: cy, w: 1.6, h: 4.9, rectRadius: 0.25, fill: { color: C.background1 }, line: { color: HEX.dk2, width: 2 }, objectName: "col-glass" });
-  const bands = ["CFE8F7", "A6D785", "7CB342", "C2185B", "8E5A9B", "3E3A2E"];
-  bands.forEach((b, i) => s.addShape(pres.shapes.RECTANGLE, { x: cx + 0.12, y: cy + 0.35 + i * 0.73, w: 1.36, h: 0.73, fill: { color: b }, line: { type: "none" }, objectName: "col-band" + i }));
-  s.addShape(pres.shapes.RECTANGLE, { x: cx + 0.65, y: cy + 1.6, w: 0.3, h: 2.6, fill: { color: C.background1, transparency: 25 }, line: { color: HEX.dk2, width: 0.75 }, objectName: "col-strip" });
-  // zoom
-  s.addShape(pres.shapes.LINE, { x: cx + 0.95, y: cy + 2.6, w: 1.6, h: -0.9, line: { color: HEX.dk2, width: 1.25, dashType: "dash" }, objectName: "zoom-line" });
-  s.addShape(pres.shapes.OVAL, { x: 3.4, y: 1.5, w: 1.9, h: 1.9, fill: { color: C.background2 }, line: { color: HEX.dk2, width: 2 }, objectName: "zoom-circle" });
-  s.addShape(pres.shapes.RECTANGLE, { x: 3.55, y: 2.3, w: 1.6, h: 0.3, fill: { color: "E8E6EF" }, line: { type: "none" }, objectName: "zoom-plastic" });
-  [[3.8, 2.05], [4.2, 2.1], [4.6, 2.0], [4.0, 2.65], [4.45, 2.68]].forEach((p, i) => s.addShape(pres.shapes.OVAL, { x: p[0], y: p[1], w: 0.24, h: 0.17, fill: { color: C.accent5 }, line: { type: "none" }, objectName: "microbe" + i }));
-  txt(s, "zoom: microbes on the plastic strip", { x: 3.35, y: 3.5, w: 2.4, h: 0.6, fontSize: 12, align: "center", color: C.text2, objectName: "zoom-label" });
-  txt(s, "Main picture: the real jar, with a zoom bubble to the microscopic scale", { x: 3.35, y: 4.3, w: 2.4, h: 1.4, fontSize: 14, italic: true, objectName: "main-pic-note" });
-  const wino = [["Hook", "\u201CCan mud in a bottle eat our plastic bags?\u201D as the title"], ["Small multiples", "One mini jar per variable (light, pH, sulfur, C:S ratio), same drawing, one thing changed"], ["Journey strip", "Week 1 → week 15 photos in a row: Mithun's animation as a poster strip"], ["Depth", "Weight loss and surface pitting graphs, triplicates shown as dots"], ["Team", "Four of you on one project: design one shared look, each person owns a panel"]];
-  for (let i = 0; i < wino.length; i++) {
-    const y = 1.5 + i * 1.03;
-    s.addShape(pres.shapes.OVAL, { x: 6.2, y: y + 0.1, w: 0.42, h: 0.42, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "wino-dot" + i });
-    txt(s, [{ text: wino[i][0] + ": ", options: { bold: true } }, { text: wino[i][1] }], { x: 6.85, y, w: 5.9, h: 0.95, fontSize: 15, objectName: "wino" + i });
-  }
-  s.addNotes("Kalapi, Mithun, Arshika, Chinmayee. Ask: which single colour band is most surprising to a visitor? Make it the hero.");
-
-  // ======================= 18. Spotlight: telescope =======================
-  s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "Spotlight: telescope & occultations");
-  const tel = [["TbStars", "Why?", "Earth spins, so stars drift across the eyepiece. Show star trails from a fixed camera."], ["TbClock", "How?", "Your stepper-motor mount turns at exactly the same rate the other way. Labelled exploded diagram: motor, gears, RA/Dec axes, microcontroller."], ["TbZoomIn", "What for?", "When an asteroid passes a star, the star blinks out. The length of the dip from different places reveals the asteroid's shape."]];
-  for (let i = 0; i < 3; i++) {
-    const y = 1.5 + i * 1.75;
-    card(s, 0.6, y, 6.2, 1.55, "tel-card" + i);
-    await iconCircle(s, tel[i][0], 0.85, y + 0.33, 0.85, ACC[i], "tel" + i);
-    txt(s, [{ text: tel[i][1], options: { bold: true, fontSize: 18, breakLine: true } }, { text: tel[i][2], options: { color: C.text2 } }], { x: 1.95, y: y + 0.15, w: 4.65, h: 1.3, fontSize: 14, objectName: "tel" + i + "-text" });
-  }
-  const tpts = [], bri = [];
-  for (let t = 0; t <= 30; t++) { tpts.push(String(t)); bri.push(t >= 12 && t <= 17 ? 0.25 : 1.0); }
-  s.addChart(pres.charts.LINE, [{ name: "Star brightness", labels: tpts, values: bri }], {
-    x: 7.2, y: 1.5, w: 5.6, h: 3.9, chartColors: [HEX.accent4], lineSize: 3, lineDataSymbol: "none",
-    showTitle: true, title: "Sketch: what an occultation looks like", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
-    showValue: false, showLegend: false, valAxisMinVal: 0, valAxisMaxVal: 1.2, valAxisHidden: true, catAxisHidden: true,
-    valGridLine: { style: "none" }, catGridLine: { style: "none" },
-    showCatAxisTitle: true, catAxisTitle: "time →", catAxisTitleColor: HEX.dk2, catAxisTitleFontSize: 12, catAxisTitleFontFace: "+mn-lt",
-    showValAxisTitle: true, valAxisTitle: "star brightness", valAxisTitleColor: HEX.dk2, valAxisTitleFontSize: 12, valAxisTitleFontFace: "+mn-lt",
-    objectName: "occultation-chart",
-  });
-  txt(s, "Illustrative shape, not real data. Replace with your own observation.", { x: 7.2, y: 5.45, w: 5.6, h: 0.4, fontSize: 12, italic: true, color: C.text2, objectName: "chart-note" });
-  txt(s, "Reyansh's moving model (an asteroid passing in front of a star) + this graph next to it = instant understanding.", { x: 7.2, y: 5.95, w: 5.6, h: 0.7, fontSize: 15, bold: true, objectName: "tel-tip" });
-  s.addNotes("Answers Aayush's question: viewers see the mount first (hero photo), then Why/How/What for panels left to right.");
-
-  // ======================= 19. Spotlight: river =======================
-  s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "Spotlight: what's in the Mutha?");
-  // river + lens
-  s.addShape(pres.shapes.WAVE, { x: 0.6, y: 3.6, w: 6.0, h: 1.6, fill: { color: "9DD3E8" }, line: { type: "none" }, objectName: "river" });
-  s.addShape(pres.shapes.OVAL, { x: 2.0, y: 1.6, w: 3.0, h: 3.0, fill: { color: C.background1 }, line: { color: HEX.dk1, width: 5 }, objectName: "lens" });
-  s.addShape(pres.shapes.LINE, { x: 4.6, y: 4.2, w: 1.2, h: 1.2, line: { color: HEX.dk1, width: 12 }, objectName: "lens-handle" });
-  [[2.6, 2.4, C.accent5], [3.3, 2.1, C.accent5], [3.9, 2.8, C.accent5], [2.9, 3.3, C.accent1], [3.7, 3.6, C.accent3], [4.2, 2.3, C.accent6]].forEach((p, i) =>
-    s.addShape(pres.shapes.OVAL, { x: p[0], y: p[1], w: i < 3 ? 0.35 : 0.22, h: i < 3 ? 0.35 : 0.22, fill: { color: p[2] }, line: { type: "none" }, objectName: "particle" + i }));
-  txt(s, "green: plankton · bright: microplastics", { x: 0.6, y: 5.5, w: 6.0, h: 0.4, fontSize: 12, align: "center", color: C.text2, objectName: "lens-legend" });
-  const riv = [["One shared hero", "Sarthak (3 months of river tests) and Paarth (how pollution harms river life) both proposed the lens over the river. Use it once, big, for the whole series."], ["Inside the lens", "Living things vs plastic, colour-coded and labelled. The surprise is how much plastic there is."], ["Around the lens", "Arjun G.'s jar idea (Mula-Mutha water profiling) as gauges: DO, turbidity, pH, conductivity, each with a 'healthy' mark"], ["Over time", "Dec → Jan → Feb as three small lenses: your data becomes the story"]];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.5 + i * 1.3;
-    s.addShape(pres.shapes.OVAL, { x: 7.0, y: y + 0.08, w: 0.42, h: 0.42, fill: { color: ACC[i] }, line: { type: "none" }, objectName: "riv-dot" + i });
-    txt(s, [{ text: riv[i][0], options: { bold: true, fontSize: 17, breakLine: true } }, { text: riv[i][1], options: { color: C.text2 } }], { x: 7.65, y, w: 5.1, h: 1.2, fontSize: 14, objectName: "riv" + i });
-  }
-  s.addNotes("Paarth: your summary is one 70-word question. Turn it into a 10-word hook for the poster title.");
-
-  // ======================= 20. Spotlight: maths =======================
-  s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "Spotlight: making maths visible");
-  txt(s, "Show the rule, then let people find the surprise.", { x: 0.6, y: 1.4, w: 12, h: 0.5, fontSize: 18, color: C.text2, objectName: "lede" });
-  const mth = [["TbPuzzle", "Tejas", "Let them lose to your program first, then reveal the ternary board code"], ["TbChartInfographic", "Abhiram", "Draw balls from a real bag; a tree diagram fills in as you go"], ["TbRoute", "Sharanya", "Animate the path lighting up, vertex by vertex"],
-    ["TbSparkles", "Vedant", "Three simple rules on a card, then a screen of agents flocking"], ["TbMathFunction", "Riya", "A prime spiral people can zoom into and colour"], ["TbBuildingCommunity", "Ira & Pratyush", "Move a house on a map; the best hospital spot jumps"]];
-  for (let i = 0; i < 6; i++) {
-    const x = 0.6 + (i % 3) * 4.1, y = 2.1 + Math.floor(i / 3) * 2.3;
-    card(s, x, y, 3.85, 2.05, "mth-card" + i);
-    await iconCircle(s, mth[i][0], x + 0.3, y + 0.3, 0.75, ACC[i], "mth" + i);
-    txt(s, mth[i][1], { x: x + 1.25, y: y + 0.45, w: 2.4, h: 0.45, fontSize: 18, bold: true, objectName: "mth-who" + i });
-    txt(s, mth[i][2], { x: x + 0.3, y: y + 1.15, w: 3.3, h: 0.85, fontSize: 14, objectName: "mth-idea" + i });
-  }
-  s.addNotes("Zohair's AI memory fits here too: brain analogy first, then the AI version.");
-
-  // ======================= 21. Spotlight: invisible → visible =======================
-  s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "Spotlight: make the invisible visible");
-  const inv = [["TbFlask", "Dye clean-up", "Anay, Aadit", "Two real jars on the table, coloured and cleared, with a zoom on a TiO\u2082 particle catching light"], ["TbSnowflake", "Glacier debris", "Unma, Kanishk", "Time-lapse of clean vs dirty ice under one lamp, then your graph of melt vs debris"], ["TbMicroscope", "Mitochondria", "Aditya", "Two big drawings side by side: a healthy network and a broken one. Three words each"],
-    ["TbDna2", "Plasmid journey", "Kavya, Hanika", "A comic strip: plasmid's life in 5 panels, from bacterium to tube"], ["TbAtom", "MOF & trace metals", "Sharadha, Deeptangshu", "A ball-and-stick model people can hold, next to the colour change"], ["TbPlant", "Plant watering", "Arjun B.", "A dry plant and a happy plant, with the sensor in between"]];
-  for (let i = 0; i < 6; i++) {
-    const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 5.9, 1.55, "inv-card" + i);
-    await iconCircle(s, inv[i][0], x + 0.3, y + 0.35, 0.8, ACC[i], "inv" + i);
-    txt(s, [{ text: inv[i][1], options: { bold: true, fontSize: 16 } }, { text: "  " + inv[i][2], options: { fontSize: 12, color: C.text2, breakLine: true } }, { text: inv[i][3] }], { x: x + 1.35, y: y + 0.18, w: 4.35, h: 1.25, fontSize: 14, objectName: "inv" + i + "-text" });
-  }
-  s.addNotes("Light family (Atharv, Siddharth, Ankur): your laser + talcum powder demo IS the illustration. Build a poster around a live beam.");
-
   // ======================= 5c. One slide per sketch =======================
   const SKD = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
   const each = [
     ["/tmp/claude-0/s/584542121378/scratchpad/drafts/sk45.jpg", 792, 431, "Anamitro Dey", "Occultation model: an LED star and a moving cardboard asteroid",
       ["A working model people look into: the best kind of hook", "Each part is labelled", "Viewing holes put the visitor in the observer's place"],
       ["Add a light sensor and a small screen that draws the brightness dip as the asteroid passes", "A label card beside it: question + 3 lines (Layout 5)"]],
-    [SKD + "31-Chinmayee_Alhat.jpeg", 957, 1400, "Chinmayee Alhat", "The Last Carbon: microbes that eat plastic",
-      ["The jar is the main picture, labelled layer by layer", "Zoom bubbles: microscope view, pH, carbon-to-sulfur", "Week 1 → final day strip shows change", "Before/after scale makes the result visible"],
-      ["Add a question under the title: \u201CCan microbes eat our plastic bags?\u201D", "Fewer leaves and stars so the jar stands out even more"]],
-    [SKD + "5-Sharadha_T.jpeg", 1280, 908, "Sharadha T", "Metal-organic frameworks with gamma cyclodextrins",
-      ["Clear labelled MOF unit with the guest molecule inside", "Two synthesis methods drawn side by side"],
-      ["Make the MOF the hero: many repeating units, like a building", "Add your hook: a football field in a ketchup sachet", "Colour-code metals vs linkers, with a small legend"]],
-    [SKD + "16-Unma_Kaushik.jpeg", 921, 370, "Unma Kaushik", "Debris inside glacier ice",
-      ["Simple setup anyone can read in seconds", "Labels point straight at the parts"],
-      ["Draw the same block before and after melting", "Put a clean-ice block next to it for comparison", "Place your melt-vs-debris graph beside the drawing"]],
-    [SKD + "37-Nandini_Gapchup_crop.jpeg", 780, 710, "Nandini Gapchup", "Normal vs drug-treated mitochondria",
-      ["Side-by-side comparison is the main picture", "Labels point to what you measure: number, intensity, boundary", "Space for the numbers right below"],
-      ["Make the two halves look different: bright, long mitochondria vs broken, dim ones", "Title as a question: \u201CWhat does Antimycin A do to a cell's power stations?\u201D", "Use your real microscope images, with the numbers on them"]]];
+  ];
   for (let i = 0; i < each.length; i++) {
     const [p, pw0, ph0, who, what, good, tryit] = each[i];
     s = S("Title only Day 2", "Day 2: Discussion");
