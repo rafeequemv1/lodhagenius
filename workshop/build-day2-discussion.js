@@ -104,7 +104,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   // ======================= D2 plan =======================
   s = S("Title only Day 2", "Day 2: Discussion");
   title(s, "Today's plan");
-  const agenda2 = ["Your first drafts: 8 posted so far", "Feedback on each draft", "What the drafts have in common", "10 new plans since yesterday", "2-minute break", "A new sketch: Anamitro's model", "The road to 28 February", "Your second draft"];
+  const agenda2 = ["Your first drafts: 10 posted so far", "Feedback on each draft", "What the drafts have in common", "11 new plans since yesterday", "2-minute break", "The road to 28 February", "Your second draft"];
   txt(s, agenda2.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < agenda2.length - 1 } })), { x: 0.8, y: 1.5, w: 9.5, h: 5.2, fontSize: 24, paraSpaceAfter: 12, objectName: "agenda2" });
   await iconCircle(s, "TbMessageCircle", 10.6, 2.4, 1.8, C.accent2, "agenda2-icon");
   s.addNotes("Today is a discussion day. Start with the drafts students posted in the app's comments; ask each student to say their project in one sentence before you give feedback.");
@@ -130,24 +130,30 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
     ["c9.jpg", "Aarya Kuwar", "Occultations: hide and seek of the celestial bodies", "This is the template showing which info will be added where. Some of the content has already been added\u2026",
       ["The dancer in the spotlight is a great hook", "Why / How / What did you find / What for panels: principle 4", "A separate box for the advanced audience: principle 2"],
       ["Shorten the title and drop the underlined script font: it is hard to read from 1 metre", "Put text on plain dark panels; the star map behind competes with it", "Ved has the same topic: match colours and fonts as a series"]],
+    ["sk45.jpg", "Anamitro Dey", "Occultation model: an LED star and a moving cardboard asteroid", null,
+      ["A working model people look into: the best kind of hook", "Each part is labelled", "Viewing holes put the visitor in the observer's place"],
+      ["Add a light sensor and a small screen that draws the brightness dip as the asteroid passes", "A label card beside it: question + 3 lines (Layout 5)", "Same topic as Ved and Aarya: share one colour scheme as a series"]],
     ["c5.jpg", "Mithun Prabhu", "The Last Carbon: microbes and LDPE in a Winogradsky column", null,
       ["The labelled column is a strong main picture", "Day 0 \u2192 Week 8 strip shows change over time", "Method as 4 simple picture steps"],
       ["12 sections is too many for 5 seconds: make the jar the hero, one line per box", "The graph and conclusion must be your own data. Until you have it, mark them \u201Cexpected\u201D or leave them empty", "Credit every picture; match with Kalapi, Arshika, Chinmayee, Anvi"]],
     ["sk48.jpg", "Aaradhya Kapase", "Mutha, a river explored scientifically: 7 water tests at sites along the river", null,
       ["The map with red dots shows exactly where you sampled", "The objective fits in one line", "Your own photo of the river bank feels real and local"],
-      ["Swap the city skyline at the top for your own photo of the Mutha: the skyline does not look like Pune", "Put text on plain panels; the water texture behind makes it hard to read", "Save space for results: a heatmap with one row per site and one column per test (Layout 6)"]]];
+      ["Swap the city skyline at the top for your own photo of the Mutha: the skyline does not look like Pune", "Put text on plain panels; the water texture behind makes it hard to read", "Save space for results: a heatmap with one row per site and one column per test (Layout 6)"]],
+    ["sk49.jpg", "Shreemayi", "Synthesis of benzoin oxime: a molecule that detects copper in water", null,
+      ["A calm 3-box layout: easy to read from a distance", "The title says what you make and why it matters", "A big box for the experiment, as you planned"],
+      ["Hero = your test result: water without copper next to water with copper", "Tell the green chemistry: vitamin B1 instead of cyanide, in a 3-step reaction strip (draw it in MolDraw)", "Same project as Ira Patkar: plan it as a series. Check the spelling of molybdenum"]]];
   // overview
   s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "8 first drafts, posted before today's session");
+  title(s, "10 first drafts, posted before today's session");
   for (let i = 0; i < drafts.length; i++) {
     const p = DR + drafts[i][0], m = await sharp(p).metadata();
-    const bx = 0.55 + i * 1.54, by = 1.5, bw = 1.44, bh = 3.9;
+    const bx = 0.55 + i * 1.23, by = 1.5, bw = 1.15, bh = 3.9;
     let w = bw, h = bw * m.height / m.width; if (h > bh) { h = bh; w = bh * m.width / m.height; }
     s.addShape(pres.shapes.RECTANGLE, { x: bx, y: by, w: bw, h: bh, fill: { color: C.background2 }, line: { type: "none" }, objectName: "ov-bg" + i });
     s.addImage({ path: p, x: bx + (bw - w) / 2, y: by + (bh - h) / 2, w, h, altText: "First draft by " + drafts[i][1], objectName: "ov-img" + i });
-    txt(s, [{ text: drafts[i][1], options: { bold: true, breakLine: true, fontSize: 12 } }, { text: drafts[i][2], options: { color: C.text2, fontSize: 9.5 } }], { x: bx, y: 5.5, w: bw, h: 1.2, valign: "top", objectName: "ov-t" + i });
+    txt(s, [{ text: drafts[i][1], options: { bold: true, breakLine: true, fontSize: 10 } }, { text: drafts[i][2], options: { color: C.text2, fontSize: 8 } }], { x: bx, y: 5.5, w: bw, h: 1.2, valign: "top", objectName: "ov-t" + i });
   }
-  s.addNotes("Posted on the app between 8:30 am and 4 pm today: seven as comments, and Aaradhya's with her new plan. Thank them: a rough draft is exactly what we need for today.");
+  s.addNotes("Posted on the app between 8:30 am and 4 pm today: seven as comments; Anamitro's, Aaradhya's and Shreemayi's came with their new plans. Thank them: a rough draft is exactly what we need for today.");
   // one slide per draft
   for (let i = 0; i < drafts.length; i++) {
     const [file, who, what, note, good, tryit] = drafts[i];
@@ -173,32 +179,32 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   // patterns
   s = S("Title only Day 2", "Day 2: Discussion");
   title(s, "What the drafts have in common");
-  const pat = [["TbCheck", C.accent2, "Doing well", ["Question titles (Pratyush, Anoop, Ira)", "One main picture: map, column, MOF, asteroid, river", "Why / How / Found panels (Aarya, Mithun)", "Templates with placeholders: fine for a first draft (Ved, Aarya)"]],
+  const pat = [["TbCheck", C.accent2, "Doing well", ["Question titles (Pratyush, Anoop, Ira)", "One main picture: map, column, MOF, asteroid, river", "Why / How / Found panels (Aarya, Mithun)", "Templates with placeholders: fine for a first draft (Ved, Aarya, Shreemayi)", "A working model as the hero (Anamitro)"]],
     ["TbArrowRight", C.accent1, "Next step for most of you", ["Make the main picture show YOUR result, not just the topic", "Cut text: one line per box, big enough to read from 1 metre", "Same project = matching series: same colours, fonts, layout", "Real data only. Mark anything not measured yet as \u201Cexpected\u201D"]]];
   for (let i = 0; i < 2; i++) {
     const x = 0.6 + i * 6.15;
     card(s, x, 1.5, 5.9, 4.6, "pat-card" + i);
     await iconCircle(s, pat[i][0], x + 0.3, 1.75, 0.75, pat[i][1], "pat" + i);
     txt(s, pat[i][2], { x: x + 1.25, y: 1.85, w: 4.4, h: 0.55, fontSize: 20, bold: true, color: pat[i][1], fontFace: THEME.headFontFace, objectName: "pat-h" + i });
-    txt(s, pat[i][3].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 3 } })), { x: x + 0.3, y: 2.75, w: 5.3, h: 3.2, fontSize: 16, paraSpaceAfter: 10, objectName: "pat-t" + i });
+    txt(s, pat[i][3].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < pat[i][3].length - 1 } })), { x: x + 0.3, y: 2.75, w: 5.3, h: 3.2, fontSize: 15, paraSpaceAfter: 8, objectName: "pat-t" + i });
   }
   txt(s, "If an AI tool helped: check every number, picture and reference. Your poster must show what YOU did.", { x: 0.6, y: 6.25, w: 12.1, h: 0.45, fontSize: 14, italic: true, color: C.text2, objectName: "pat-ai" });
-  s.addNotes("Draw this out of the class: ask the chat what they noticed across the eight drafts before showing the right-hand card.");
+  s.addNotes("Draw this out of the class: ask the chat what they noticed across the ten drafts before showing the right-hand card.");
 
   // ======================= D2 new plans =======================
   s = S("Title only Day 2", "Day 2: Discussion");
-  title(s, "10 new plans since yesterday: welcome!");
+  title(s, "11 new plans since yesterday: welcome!");
   const np = [["Sachi Devshatwar", "River water quality in Pune", "River water", 2], ["Anvi Thakur", "The Last Carbon: plastic-eating microbes", "Plastic-eating microbes", 0], ["Ved Pawar", "Surface changes seen through occultations", "Telescope & occultations", 1],
     ["Anamitro Dey", "Automated telescope tracking (+ sketch)", "Telescope & occultations", 1], ["Neel Iyer", "Spectroscopy: light to spectrum", "Light", 3], ["Ojas Sardesai", "Mathematical curves", "Maths & computing", 4],
-    ["Arjun Bhatavadekar", "Now: mathematical curves in nature", "Maths & computing", 4], ["Anoop Jadhav", "City optimisation software", "Fair city planning", 5], ["Ira Patkar", "Benzoin oxime: a molecule that detects metals", "Chemistry & devices", 0], ["Aaradhya Kapase", "Mutha River pollution: 7 water tests (+ draft)", "River water", 2]];
+    ["Arjun Bhatavadekar", "Now: mathematical curves in nature", "Maths & computing", 4], ["Anoop Jadhav", "City optimisation software", "Fair city planning", 5], ["Ira Patkar", "Benzoin oxime: a molecule that detects metals", "Chemistry & devices", 0], ["Aaradhya Kapase", "Mutha River pollution: 7 water tests (+ draft)", "River water", 2], ["Shreemayi", "Benzoin oxime: a copper test made with green chemistry (+ sketch)", "Chemistry & devices", 0]];
   for (let i = 0; i < np.length; i++) {
     const x = 0.6 + (i % 4) * 3.05, y = 1.45 + Math.floor(i / 4) * 1.68;
     card(s, x, y, 2.9, 1.5, "np-card" + i);
     s.addShape(pres.shapes.RECTANGLE, { x, y, w: 0.07, h: 1.5, fill: { color: ACC[np[i][3]] }, line: { type: "none" }, objectName: "np-bar" + i });
     txt(s, [{ text: np[i][0], options: { bold: true, fontSize: 14, breakLine: true } }, { text: np[i][1], options: { fontSize: 11.5, breakLine: true } }, { text: np[i][2], options: { fontSize: 10.5, italic: true, color: C.text2 } }], { x: x + 0.22, y: y + 0.1, w: 2.6, h: 1.3, valign: "middle", objectName: "np-t" + i });
   }
-  txt(s, "47 plans on the app now. Arjun B. switched topic from plant watering to mathematical curves.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, italic: true, color: C.text2, objectName: "np-note" });
-  s.addNotes("Welcome the new students by name and point them to their project family. Ira Patkar (benzoin oxime) is new; Anvi joins the LDPE team; Neel the light team; Aaradhya joins Sachi on river water; Ojas and Arjun B. are both on mathematical curves and could work together.");
+  txt(s, "48 plans on the app now. Arjun B. switched topic from plant watering to mathematical curves.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, italic: true, color: C.text2, objectName: "np-note" });
+  s.addNotes("Welcome the new students by name and point them to their project family. Ira Patkar (benzoin oxime) is new; Anvi joins the LDPE team; Neel the light team; Aaradhya joins Sachi on river water; Shreemayi is Ira Patkar's teammate on benzoin oxime; Ojas and Arjun B. are both on mathematical curves and could work together.");
 
   // ======================= D2 break =======================
   s = S("Section dark", "Day 2: Discussion");
@@ -206,38 +212,12 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   s.addText("Stand up, stretch, refill your water. Back in 2 minutes.", { placeholder: "body" });
   await iconCircle(s, "TbCoffee", 10.3, 2.6, 2.0, C.accent3, "d2break");
 
-  // ======================= 5c. One slide per sketch =======================
-  const SKD = "/tmp/claude-0/s/584542121378/scratchpad/sketches/";
-  const each = [
-    ["/tmp/claude-0/s/584542121378/scratchpad/drafts/sk45.jpg", 792, 431, "Anamitro Dey", "Occultation model: an LED star and a moving cardboard asteroid",
-      ["A working model people look into: the best kind of hook", "Each part is labelled", "Viewing holes put the visitor in the observer's place"],
-      ["Add a light sensor and a small screen that draws the brightness dip as the asteroid passes", "A label card beside it: question + 3 lines (Layout 5)"]],
-  ];
-  for (let i = 0; i < each.length; i++) {
-    const [p, pw0, ph0, who, what, good, tryit] = each[i];
-    s = S("Title only Day 2", "Day 2: Discussion");
-    title(s, who + "'s sketch");
-    const bx = 0.6, by = 1.45, bw = 6.2, bh = 5.15;
-    let w = bw, h = bw * ph0 / pw0; if (h > bh) { h = bh; w = bh * pw0 / ph0; }
-    const y = by + (bh - h) / 2;
-    s.addShape(pres.shapes.RECTANGLE, { x: bx - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.background1 }, line: { color: "D9D7E3", width: 1 }, shadow: { type: "outer", color: "1E1A3C", opacity: 0.18, blur: 6, offset: 2, angle: 90 }, objectName: "one-frame" });
-    s.addImage({ path: p, x: bx, y, w, h, altText: "Sketch by " + who + ": " + what, objectName: "one-img" });
-    const rx = Math.max(bx + w + 0.5, 6.4), rw = 12.73 - rx;
-    txt(s, what, { x: rx, y: 1.45, w: rw, h: 0.75, fontSize: 16, italic: true, color: C.text2, objectName: "one-what" });
-    card(s, rx, 2.3, rw, 2.0, "one-good-card");
-    txt(s, [{ text: "What works", options: { bold: true, fontSize: 16, color: C.accent2, breakLine: true } }].concat(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1 } }))), { x: rx + 0.25, y: 2.45, w: rw - 0.45, h: 1.75, fontSize: 14, paraSpaceAfter: 4, objectName: "one-good" });
-    card(s, rx, 4.5, rw, 2.1, "one-try-card");
-    txt(s, [{ text: "One idea to try", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } }].concat(tryit.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < tryit.length - 1 } }))), { x: rx + 0.25, y: 4.65, w: rw - 0.45, h: 1.85, fontSize: 14, paraSpaceAfter: 4, objectName: "one-try" });
-    s.addNotes("Ask " + who.split(" ")[0] + " to explain the sketch in one sentence first, then share the feedback. Invite one classmate to add an idea in chat.");
-  }
-
-
   {
     const CH = "/tmp/claude-0/s/584542121378/scratchpad/chem/";
   // ======================= 11. Road to 28 Feb =======================
   s = S("Title only Day 2", "Day 2: Discussion");
   title(s, "The road to 28 February");
-  const ms = [["Today", "First draft", "Feedback in this session"], ["Early Jan", "Second draft", "Posted on the app, matched with your team"], ["Late Jan", "Mentor check", "Real data and images in, feedback from mentors"], ["Mid Feb", "Final", "Print, build, rehearse your 1-minute pitch"], ["28 Feb", "Showcase", "National Science Day"]];
+  const ms = [["Today", "First draft", "Feedback in this session"], ["Early Jan", "Second draft", "Posted on the app, matched with your team"], ["Late Jan", "Mentor check", "Real data and images in, feedback from mentors"], ["15 Feb", "Final draft fixed", "Lock your final version; then print, build, rehearse"], ["28 Feb", "Showcase", "National Science Day"]];
   s.addShape(pres.shapes.LINE, { x: 1.2, y: 2.75, w: 10.9, h: 0, line: { color: HEX.dk2, width: 2 }, objectName: "timeline" });
   for (let i = 0; i < 5; i++) {
     const x = 0.6 + i * 2.47;
@@ -257,7 +237,7 @@ const OUT = "/home/user/lodhagenius/workshop/Illustrating-your-Science-Day2.pptx
   s.addText([
     { text: "Use today's feedback and post your second draft on the app", options: { bullet: { type: "number" }, breakLine: true } },
     { text: "Same project? Agree colours, fonts and layout as a team", options: { bullet: { type: "number" }, breakLine: true } },
-    { text: "Show your mentor, then keep posting progress until 28 Feb", options: { bullet: { type: "number" }, breakLine: true } },
+    { text: "Show your mentor, then fix your final draft before 15 Feb", options: { bullet: { type: "number" }, breakLine: true } },
     { text: "Comment on two classmates' drafts: clear / confusing / one idea", options: { bullet: { type: "number" } } },
   ], { placeholder: "body", fontSize: 18, paraSpaceAfter: 8 });
   txt(s, "lgip-illustration-2026.rafeequemavoor.workers.dev", { x: 0.8, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: C.accent3, objectName: "link" });
