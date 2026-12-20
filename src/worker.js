@@ -234,7 +234,7 @@ const REVIEW = `<!doctype html>
 <meta name="robots" content="noindex"><title>Draft comments · Illustrating your Science</title>
 <style>
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1d2b;background:#f7f6f3}
-.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:22px;margin:4px 0 2px}.sub{color:#6b6880;margin:0 0 16px;font-size:14px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .bar input{flex:1;min-width:200px;padding:9px 12px;border:1px solid #dcd9e4;border-radius:10px;font:inherit}
@@ -249,6 +249,20 @@ button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:7px 16p
 button:disabled{opacity:.5;cursor:default}
 .msg{font-size:14px;color:#6b6880}.ok{color:#178a50;font-weight:600}
 a{color:#4f46e5}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.post-box{background:#faf9fc;border:1px solid #eeecf3;border-radius:10px;padding:10px 12px;max-height:440px;overflow:auto;font-size:14px}
+.post-box p{margin:0 0 8px;white-space:pre-wrap}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a87a0;margin:8px 0 2px}
+.help{background:#fff4e5;border-radius:8px;padding:6px 8px;margin:6px 0}
+.tag{display:inline-block;background:#eeecf3;border-radius:999px;padding:1px 8px;margin:0 4px 4px 0;font-size:12px}
+.sk{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e7e4ee;display:block;margin:6px 0}
+.cm{background:#fff;border:1px solid #eeecf3;border-radius:10px;padding:6px 9px;margin:6px 0}
+.cm.rep{margin-left:18px}
+.cm b{font-size:13px}.cm .t{white-space:pre-wrap}
+.cm img{max-width:100%;max-height:260px;border-radius:6px;display:block;margin-top:4px}
+.fac{font-size:11px;background:#e8573a;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px}
+.nocm{color:#8a87a0;font-style:italic}
 </style></head><body><div class="wrap">
 <h1>Your draft comments</h1>
 <p class="sub">Edit any comment, then press <b>Post</b> to publish it on the student's plan as <b>Rafeeque Mavoor (Facilitator)</b>. Nothing is posted until you press Post. <b>Save</b> keeps your edit without posting.</p>
@@ -259,7 +273,28 @@ a{color:#4f46e5}
 var KEY=new URLSearchParams(location.search).get('key')||'';
 document.getElementById('back').href='/?key='+encodeURIComponent(KEY);
 function api(p,o){o=o||{};o.headers={'content-type':'application/json','x-key':KEY};return fetch(p,o).then(function(r){return r.json();});}
-var items=[];
+var items=[], subs={}, cms={};
+function E(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+function linkify(n,t){ String(t||'').split(/(https?:\\/\\/[^\\s<>"']+)/).forEach(function(part,i){ if(i%2){ var a=E('a',null,part); a.href=part; a.target='_blank'; a.rel='noopener noreferrer'; n.appendChild(a);} else n.appendChild(document.createTextNode(part)); }); return n; }
+function postBox(sid){
+  var s=subs[sid], box=E('div','post-box'); if(!s){ box.textContent='Post not found.'; return box; }
+  box.appendChild(linkify(E('p'),s.summary));
+  if(s.plan){ box.appendChild(E('div','lbl','Illustration idea')); box.appendChild(linkify(E('p'),s.plan)); }
+  if(s.question) box.appendChild(linkify(E('div','help','🙋 Would like help with: '),s.question));
+  if(s.formats){ var tg=E('div'); s.formats.split(', ').forEach(function(f){ tg.appendChild(E('span','tag',f)); }); box.appendChild(tg); }
+  if(s.has_sketch){ var a=E('a'); a.href='/img/'+sid; a.target='_blank'; var im=E('img','sk'); im.src='/img/'+sid; im.loading='lazy'; im.alt='Sketch'; a.appendChild(im); box.appendChild(E('div','lbl','Sketch')); box.appendChild(a); }
+  var list=cms[sid]||[];
+  box.appendChild(E('div','lbl','Comments ('+list.length+')'));
+  if(!list.length) box.appendChild(E('div','nocm','No comments yet.'));
+  list.forEach(function(c){
+    var d=E('div','cm'+(c.parent_id?' rep':'')), h=E('b',null,c.name); d.appendChild(h);
+    if(c.is_facilitator) d.appendChild(E('span','fac','Facilitator'));
+    if(c.body) d.appendChild(linkify(E('div','t'),c.body));
+    if(c.has_image){ var a=E('a'); a.href='/cimg/'+c.id; a.target='_blank'; var im=E('img'); im.src='/cimg/'+c.id; im.loading='lazy'; im.alt='Image from '+c.name; a.appendChild(im); d.appendChild(a); }
+    box.appendChild(d);
+  });
+  return box;
+}
 function render(){
   var q=document.getElementById('q').value.toLowerCase(), box=document.getElementById('list'); box.textContent='';
   var left=items.filter(function(d){return !d.posted_at;}).length;
@@ -282,11 +317,18 @@ function render(){
           if(j.ok){ d.body=ta.value; d.posted_at='now'; render(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
       row.appendChild(post); row.appendChild(save); row.appendChild(msg);
     }
-    c.appendChild(who); c.appendChild(t); c.appendChild(ta); c.appendChild(row); box.appendChild(c);
+    var right=E('div'); right.appendChild(E('div','lbl','Your comment')); right.appendChild(ta); right.appendChild(row);
+    var grid=E('div','grid'); grid.appendChild(postBox(d.submission_id)); grid.appendChild(right);
+    c.appendChild(who); c.appendChild(t); c.appendChild(grid); box.appendChild(c);
   });
 }
 document.getElementById('q').oninput=render;
-api('/api/drafts').then(function(j){ items=j.items||[]; render(); }, function(){ document.getElementById('list').textContent='Could not load drafts.'; });
+Promise.all([api('/api/drafts'), api('/api/submissions')]).then(function(r){
+  items=r[0].items||[];
+  (r[1].items||[]).forEach(function(s){ subs[s.id]=s; });
+  var all=r[1].comments||[]; all.sort(function(a,b){ return (a.parent_id||a.id)-(b.parent_id||b.id) || a.id-b.id; });
+  all.forEach(function(c){ (cms[c.submission_id]=cms[c.submission_id]||[]).push(c); });
+  render(); }, function(){ document.getElementById('list').textContent='Could not load drafts.'; });
 </script></body></html>`;
 
 const PAGE = `<!doctype html>
