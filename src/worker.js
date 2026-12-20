@@ -360,6 +360,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 .bubble{display:inline-block;max-width:100%;background:#f0f2f5;border-radius:16px;padding:7px 12px}
 .bubble b{font-size:14px;margin-right:6px}
 .bubble .body{white-space:pre-wrap;margin:0;font-size:15px}
+a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
 .bubble .cimg{display:block;max-width:min(260px,100%);max-height:260px;border-radius:10px;margin-top:6px;background:#fff}
 .attach{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0f2f5;cursor:pointer;font-size:19px}
 .attach:hover{background:#e4e6eb}.attach input{display:none}
@@ -489,6 +490,18 @@ var IS_FAC=false;
 var all=[];
 
 function $(id){ return document.getElementById(id); }
+function linky(t){
+  var out=[], re=/(https?:\\/\\/[^\\s<>"']+|www\\.[^\\s<>"']+)/g, last=0, m;
+  t=String(t||'');
+  while((m=re.exec(t))){
+    var u=m[0], trail=(u.match(/[.,;:!?)\\]]+$/)||[''])[0]; u=u.slice(0,u.length-trail.length);
+    if(m.index>last) out.push(t.slice(last,m.index));
+    out.push(el('a',{href:(/^www\\./.test(u)?'https://':'')+u, target:'_blank', rel:'noopener noreferrer nofollow', class:'ulink', text:u}));
+    last=m.index+u.length;
+  }
+  if(last<t.length) out.push(t.slice(last));
+  return out;
+}
 function el(tag, attrs, kids){
   var n=document.createElement(tag);
   if(attrs) for(var a in attrs){
@@ -636,10 +649,10 @@ function renderFeed(){
 function postCard(s){
   var cs=feed.comments.filter(function(c){ return c.submission_id===s.id; });
   var top=cs.filter(function(c){ return !c.parent_id; });
-  var body=[el('h3',{text:s.title}), el('p',{text:s.summary})];
-  if(s.plan){ body.push(el('div',{class:'plabel',text:'Illustration idea'})); body.push(el('p',{text:s.plan})); }
+  var body=[el('h3',{text:s.title}), el('p',{},linky(s.summary))];
+  if(s.plan){ body.push(el('div',{class:'plabel',text:'Illustration idea'})); body.push(el('p',{},linky(s.plan))); }
   if(s.formats) body.push(el('div',{},s.formats.split(', ').map(function(t){ return el('span',{class:'tag',text:t}); })));
-  if(s.question) body.push(el('div',{class:'helpme',text:'🙋 Would like help with: '+s.question}));
+  if(s.question) body.push(el('div',{class:'helpme'},['🙋 Would like help with: '].concat(linky(s.question))));
   var comments=el('div',{class:'pcomments'});
   top.forEach(function(c){ comments.appendChild(comment(c, s.id, cs.filter(function(r){ return r.parent_id===c.id; }))); });
   comments.appendChild(commentForm(s.id, null, 'Write a comment…'));
@@ -677,7 +690,7 @@ function refreshPost(sid){
 function comment(c, sid, replies){
   var holder=el('div',{});
   var main=el('div',{class:'cmain'},[
-    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, c.body?el('div',{class:'body',text:c.body}):null,
+    el('div',{class:'bubble'},[el('b',{text:c.name}), c.is_facilitator?el('span',{class:'badge',text:'Facilitator'}):null, c.body?el('div',{class:'body'},linky(c.body)):null,
       c.has_image?el('a',{href:'/cimg/'+c.id,target:'_blank'},[el('img',{class:'cimg',src:'/cimg/'+c.id,loading:'lazy',alt:'Image from '+c.name})]):null]),
     el('div',{class:'acts'},[
       el('button',{type:'button',on:{click:function(){
