@@ -22,12 +22,18 @@ export default {
       if (m === "GET" && (r = p.match(/^\/slides\/(day1\.pdf|day1\/s-\d\d\.jpg)$/))) return slides(r[1], url.searchParams.has("dl"));
       if (m === "POST" && p === "/api/submit") return submit(request, env);
       if (m === "POST" && p === "/api/comments") return addComment(request, env);
+      if (m === "POST" && (r = p.match(/^\/api\/activity\/([a-z0-9-]{1,30})$/))) return saveActivity(request, env, r[1]);
 
       // facilitator-only
       const isAdmin = env.ADMIN_KEY && (url.searchParams.get("key") || request.headers.get("x-key")) === env.ADMIN_KEY;
       if (m === "GET" && p === "/api/check") return json({ ok: isAdmin });
       if (!isAdmin) return new Response("Not found", { status: 404 });
       if (m === "GET" && p === "/admin.csv") return csv(env);
+      if (m === "GET" && (r = p.match(/^\/api\/activity\/([a-z0-9-]{1,30})$/))) {
+        const { results } = await env.DB.prepare(
+          "SELECT id, created_at, updated_at, name, data FROM activity_responses WHERE activity = ? ORDER BY updated_at DESC").bind(r[1]).all();
+        return json({ ok: true, items: results.map((x) => ({ ...x, data: JSON.parse(x.data || "{}") })) });
+      }
       if (m === "GET" && p === "/review")
         return new Response(REVIEW, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
       if (m === "GET" && p === "/api/drafts") {
@@ -82,6 +88,21 @@ const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 async function readJson(request, maxBytes) {
   if (Number(request.headers.get("content-length") || 0) > maxBytes) return null;
   try { return await request.json(); } catch { return null; }
+}
+
+// Activities: one saved answer per student per activity (re-submitting updates it).
+async function saveActivity(request, env, activity) {
+  const b = await readJson(request, 60_000);
+  if (!b || b.website) return json({ ok: !!(b && b.website) });
+  const name = str(b.name, 100);
+  if (!name) return json({ ok: false, error: "Please add your name." }, 400);
+  const data = {};
+  for (const [k, v] of Object.entries(b.data || {}).slice(0, 40)) data[str(k, 40)] = Array.isArray(v) ? v.slice(0, 10).map((x) => str(x, 600)) : str(v, 1500);
+  await env.DB.prepare(
+    `INSERT INTO activity_responses (activity, name, name_key, data) VALUES (?, ?, ?, ?)
+     ON CONFLICT(activity, name_key) DO UPDATE SET name = excluded.name, data = excluded.data, updated_at = datetime('now')`
+  ).bind(activity, name, name.trim().toLowerCase(), JSON.stringify(data)).run();
+  return json({ ok: true });
 }
 
 async function submit(request, env) {
@@ -463,6 +484,41 @@ input[type=text],textarea{width:100%;padding:11px 12px;font:inherit;color:inheri
 textarea{resize:vertical;min-height:84px}
 input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.act-card{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.act-card .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px}
+.act-card b{display:block}.act-card small{color:var(--muted)}
+.act-card .st{margin-left:auto;font-size:12px;font-weight:700;color:#047857;background:#ecfdf5;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.wwh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.wwh{grid-template-columns:1fr}}
+.wwh .col{border-radius:12px;padding:12px;background:#fff7f3;border:1px solid #f6d5c9}
+.wwh .col:nth-child(2){background:#f3f7ff;border-color:#d6e2fb}
+.wwh .col:nth-child(3){background:#f1faf5;border-color:#cfe9da}
+.wwh .col h4{margin:0 0 2px;font-size:16px}.wwh .col p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.wwh textarea,.wwh input{margin-bottom:6px}
+.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hero{position:relative;cursor:pointer;display:block}
+.hero input{position:absolute;opacity:0;pointer-events:none}
+.hero>span{display:flex;gap:10px;align-items:flex-start;height:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.hero>span i{font-style:normal;font-size:24px;line-height:1}
+.hero>span b{display:block;font-size:15px}.hero>span small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.hero input:checked+span{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px var(--accent) inset}
+.hero input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.sugg{border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;background:#fff}
+.sugg h3{margin:0 0 4px;font-size:18px}.sugg p{margin:0 0 6px}
+.lay-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lay-pick .chip>span{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 12px;height:100%}
+.wf{flex:none;display:block}.wf .t{fill:var(--ink)}.wf .h{fill:var(--accent)}.wf .p{fill:#cbd5e1}.wf .l{stroke:#94a3b8;stroke-width:1.2}.wf .bg{fill:#fff;stroke:#94a3b8;stroke-width:1}
+.chip input:checked+span .wf .p{fill:#64748b}.chip input:checked+span .wf .bg{fill:#fff;stroke:#fff}
+.sugg .row{display:flex;gap:16px;align-items:flex-start}
+.pplan .meta .wf{margin-right:4px}
+.pplan{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pplan .pt{background:var(--ink);color:#fff;padding:14px 16px}
+.pplan .pt small{display:block;opacity:.75}.pplan .pt h3{margin:2px 0 0;font-size:20px}
+.pplan .pb{padding:14px 16px}
+.pplan .hero-box{border:2px solid var(--accent);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px;background:var(--soft)}
+.pplan .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.resp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.resp b{font-size:15px}.resp .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;margin-top:6px}
 .chip{position:relative;cursor:pointer}
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip span{display:inline-block;padding:8px 14px;border:1px solid #d1d5db;border-radius:999px;background:#fff;user-select:none}
@@ -584,7 +640,7 @@ a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
 <div class="ribbon" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
   <div class="brand"><span class="logos"><img src="/logo/lodha-genius.png" alt="Lodha Genius"><i></i><img src="/logo/iiser-pune.png" alt="IISER Pune"></span><div><b>Illustrating your Science</b><small>Sat 19 &amp; Sun 20 Dec · 4:30–6:30 pm · Zoom</small></div><button type="button" class="tl-btn" id="tl-btn" aria-expanded="false" aria-controls="tl">🧰 Tools &amp; resources</button></div>
-  <nav class="tabs"><a href="#share" id="t-share">✏️ Share your plan</a><a href="#plans" id="t-plans">🖼️ Everyone's plans</a></nav>
+  <nav class="tabs"><a href="#share" id="t-share">✏️ Share your plan</a><a href="#plans" id="t-plans">🖼️ Everyone's plans</a><a href="#activity" id="t-activity">🎯 Activities</a></nav>
 </div>
 <div class="tl" id="tl"><div class="wrap">
   <h3>Tools &amp; resources for your illustration</h3>
@@ -653,6 +709,53 @@ a.ulink{color:#4f46e5;text-decoration:underline;word-break:break-all}
       <div class="box empty" id="empty" hidden>No plans yet. <a href="#share">Be the first to share yours!</a></div>
     </div>
   </div>
+</section>
+
+<section id="v-activity">
+  <div class="act-card"><span class="n">1</span><div><b>Plan your poster: Why, How, What</b><small>15 minutes · find your hero and your layout</small></div><span class="st">Open now</span></div>
+  <div class="intro">
+    <p><b>Activity 1: from your idea to your poster plan.</b></p>
+    <p>Answer in short lines. At the end you'll get a suggested layout from Day 1 and a poster plan you can build in Canva.</p>
+    <p class="opt">You can come back and update it any time. Only the facilitator sees your answers.</p>
+  </div>
+  <form id="af" novalidate>
+    <div class="box">
+      <div class="q"><label for="a-name"><span class="num">1</span>Your name</label><input type="text" id="a-name" maxlength="100" autocomplete="name"></div>
+      <div class="q"><label for="a-project"><span class="num">2</span>Your project in a few words</label><input type="text" id="a-project" maxlength="200" placeholder="e.g. Microbes that eat plastic"></div>
+    </div>
+    <div class="box">
+      <div class="q" style="margin-bottom:8px"><span class="lbl"><span class="num">3</span>Why, How, What</span><span class="help">Principle 4 from Day 1: tell it as a story. One or two short lines each.</span></div>
+      <div class="wwh">
+        <div class="col"><h4>❓ Why?</h4><p>What problem or question? Why should a visitor care?</p><textarea id="a-why" maxlength="400" rows="3" placeholder="Plastic bags stay in soil for hundreds of years."></textarea></div>
+        <div class="col"><h4>🔧 How?</h4><p>What did you do? Three short steps.</p><input type="text" id="a-how1" maxlength="160" placeholder="Step 1"><input type="text" id="a-how2" maxlength="160" placeholder="Step 2"><input type="text" id="a-how3" maxlength="160" placeholder="Step 3"></div>
+        <div class="col"><h4>💡 What?</h4><p>What did you find, or expect to find?</p><textarea id="a-what" maxlength="400" rows="3" placeholder="The jar with extra sulfur lost the most plastic."></textarea>
+          <div class="chips"><label class="chip"><input type="radio" name="a-measured" value="Measured"><span>Measured</span></label><label class="chip"><input type="radio" name="a-measured" value="Expected" checked><span>Expected (not yet)</span></label></div></div>
+      </div>
+      <div class="q" style="margin-top:14px"><label for="a-whatfor">What for? <span class="opt">(optional)</span></label><span class="help">Why does it matter for people or the planet?</span><input type="text" id="a-whatfor" maxlength="300"></div>
+    </div>
+    <div class="box">
+      <div class="q"><label for="a-title"><span class="num">4</span>Your title as a question</label><span class="help">Turn your Why into a question anyone walking past understands.</span><input type="text" id="a-title" maxlength="160" placeholder="Can tiny microbes eat our plastic bags?"></div>
+      <div class="q"><label for="a-kid"><span class="num">5</span>Say it to a 10-year-old</label><span class="help">Principle 2: layers. One line a child would get.</span><input type="text" id="a-kid" maxlength="240"></div>
+      <div class="q"><label for="a-analogy"><span class="num">6</span>It's like... <span class="opt">(optional)</span></label><span class="help">Principle 3: swap jargon for an everyday comparison.</span><input type="text" id="a-analogy" maxlength="240" placeholder="A football field packed into a ketchup sachet"></div>
+    </div>
+    <div class="box">
+      <div class="q"><span class="lbl"><span class="num">7</span>Your hero: if a visitor sees only ONE thing for 5 seconds, what is it?</span><span class="help">Principle 1: decide what people see first. This becomes the biggest thing on your poster.</span><div class="heroes" id="a-heroes"></div></div>
+      <div class="q"><label for="a-herodesc">Describe your hero in one line</label><input type="text" id="a-herodesc" maxlength="240" placeholder="Our real Winogradsky jar, with a zoom bubble into the plastic"></div>
+    </div>
+    <div class="box">
+      <div class="q"><span class="lbl"><span class="num">8</span>Your suggested layout</span><div class="sugg" id="a-sugg"><p class="opt">Pick your hero above to see a suggestion.</p></div></div>
+      <div class="q"><span class="lbl">Choose your layout</span><span class="help">Keep the suggestion or pick another one.</span><div class="lay-pick" id="a-layouts"></div></div>
+      <div class="q"><span class="lbl"><span class="num">9</span>Your final format <span class="opt">(pick any)</span></span><div class="chips" id="a-formats"></div></div>
+    </div>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="a-err" class="err" role="alert" hidden></p>
+    <button id="a-btn" class="btn wide" type="submit">Save my poster plan</button>
+  </form>
+  <div id="a-done" hidden>
+    <div class="box done" style="text-align:left"><h2 style="margin-top:0">🎉 Your poster plan</h2><p>Saved. Take a screenshot, then build it in Canva. You can update it any time.</p><div id="a-card"></div>
+      <p style="margin-top:12px"><a href="#activity" id="a-edit">Edit my answers</a></p></div>
+  </div>
+  <div id="a-fac" hidden><h2 style="font-size:18px;margin:22px 0 10px">Student answers <span id="a-count" class="opt"></span></h2><div id="a-list"></div></div>
 </section>
 
 <footer>Facilitator: Rafeeque Mavoor · Questions? Ask your LGIP coordinator.</footer>
@@ -944,13 +1047,122 @@ function commentForm(sid, parent, placeholder, focus){
   return f;
 }
 
+// ---------- activities ----------
+var HEROES=[
+  {k:'model', i:'🧪', t:'A real object or working model', d:'Something people look at, touch or try', lay:5},
+  {k:'compare', i:'⚖️', t:'Two things compared', d:'Before vs after, normal vs treated', lay:2},
+  {k:'process', i:'➡️', t:'A process or change over time', d:'Steps, stages, weeks of change', lay:3},
+  {k:'parts', i:'🔍', t:'One object with parts to label', d:'A device, structure, molecule or map', lay:4},
+  {k:'grid', i:'🗺️', t:'Many sites or conditions', d:'The same test repeated in many places', lay:6},
+  {k:'story', i:'💬', t:'A story or a character', d:'A comic, or an animation', lay:7},
+  {k:'picture', i:'🖼️', t:'One big picture and a few panels', d:'A strong image, then short sections', lay:1}];
+var LAYOUTS={
+  1:{t:'Layout 1 · Classic poster', d:'Question title, one big picture taking 40 to 50% of the space, then 3 or 4 short panels: Why, How, What, What for.'},
+  2:{t:'Layout 2 · Before vs after', d:'Two pictures side by side, same size, same angle. The difference is your result. A short line under each.'},
+  3:{t:'Layout 3 · Journey', d:'Numbered steps from left to right or top to bottom. One picture and one line per step. Your result is the last, biggest step.'},
+  4:{t:'Layout 4 · Call-outs', d:'One big object in the middle with labels pointing to each part. The picture stops people, the labels explain.'},
+  5:{t:'Layout 5 · Model + label card', d:'The real model is the hero. Next to it, a small card: your question, 3 short lines and one chart.'},
+  6:{t:'Layout 6 · Grid', d:'The same small chart repeated for each site or condition. A map or a heatmap lets the pattern jump out.'},
+  7:{t:'Layout 7 · Comic or storyboard', d:'4 to 6 panels with a character. One idea per panel. Works for posters and as a plan for an animation.'}};
+// Wireframes (60x80 portrait): t = title, h = hero, p = panel, l = line, c = circle
+var WF={
+  1:[['t',4,4,52,8],['h',4,15,52,34],['p',4,52,25,11],['p',31,52,25,11],['p',4,65,25,11],['p',31,65,25,11]],
+  2:[['t',4,4,52,8],['h',4,15,25,42],['h',31,15,25,42],['p',4,60,25,16],['p',31,60,25,16]],
+  3:[['t',4,4,52,8],['p',4,15,52,10],['p',4,28,52,10],['p',4,41,52,10],['h',4,54,52,22]],
+  4:[['t',4,4,52,8],['l',16,22,22,38],['l',44,22,38,38],['l',16,70,22,54],['l',44,70,38,54],['c',30,46,15],['p',2,18,14,8],['p',44,18,14,8],['p',2,66,14,8],['p',44,66,14,8]],
+  5:[['h',4,4,32,72],['t',39,18,18,8],['p',39,28,18,7],['p',39,37,18,7],['p',39,46,18,14]],
+  6:[['t',4,4,52,8],['p',4,15,16,18],['p',22,15,16,18],['p',40,15,16,18],['p',4,36,16,18],['h',22,36,16,18],['p',40,36,16,18],['p',4,57,16,18],['p',22,57,16,18],['p',40,57,16,18]],
+  7:[['t',4,4,52,8],['p',4,15,25,19],['p',31,15,25,19],['p',4,37,25,19],['p',31,37,25,19],['p',4,59,25,17],['h',31,59,25,17],['c',12,24,3],['c',39,46,3]]};
+function wfSvg(n,w){
+  var s='<svg class="wf" viewBox="0 0 60 80" width="'+w+'" height="'+Math.round(w*4/3)+'" aria-hidden="true"><rect class="bg" x="0.5" y="0.5" width="59" height="79" rx="3"/>';
+  (WF[n]||[]).forEach(function(r){
+    if(r[0]==='l') s+='<line class="l" x1="'+r[1]+'" y1="'+r[2]+'" x2="'+r[3]+'" y2="'+r[4]+'"/>';
+    else if(r[0]==='c') s+='<circle class="h" cx="'+r[1]+'" cy="'+r[2]+'" r="'+r[3]+'"/>';
+    else s+='<rect class="'+r[0]+'" x="'+r[1]+'" y="'+r[2]+'" width="'+r[3]+'" height="'+r[4]+'" rx="1.5"/>';
+  });
+  return s+'</svg>';
+}
+function wfEl(n,w){ var x=document.createElement('span'); x.innerHTML=wfSvg(n,w); return x.firstChild; }
+var AFORMATS=['Poster','Infographic','Model + label card','Comic','Animation / video','Slides','Interactive'];
+(function initActivity(){
+  var hb=$('a-heroes');
+  HEROES.forEach(function(h){ hb.appendChild(el('label',{class:'hero'},[el('input',{type:'radio',name:'a-hero',value:h.k,on:{change:suggest}}), el('span',{},[el('i',{text:h.i}), el('span',{},[el('b',{text:h.t}), el('small',{text:h.d})])])])); });
+  var lp=$('a-layouts');
+  Object.keys(LAYOUTS).forEach(function(n){ var sp=el('span',{},[wfEl(n,30), el('b',{style:'font-weight:500',text:LAYOUTS[n].t})]); lp.appendChild(el('label',{class:'chip'},[el('input',{type:'radio',name:'a-layout',value:n}), sp])); });
+  var fb=$('a-formats');
+  AFORMATS.forEach(function(f){ fb.appendChild(el('label',{class:'chip'},[el('input',{type:'checkbox',name:'a-format',value:f}), el('span',{text:f})])); });
+  $('a-name').value=localStorage.getItem('lgip-name')||'';
+  try{ var s=JSON.parse(localStorage.getItem('lgip-act1')||'null'); if(s) fillActivity(s); }catch(e){}
+})();
+function heroOf(k){ return HEROES.filter(function(h){ return h.k===k; })[0]; }
+function radioVal(n){ var x=document.querySelector('input[name="'+n+'"]:checked'); return x?x.value:''; }
+function suggest(){
+  var h=heroOf(radioVal('a-hero')), box=$('a-sugg'); box.textContent='';
+  if(!h){ box.appendChild(el('p',{class:'opt',text:'Pick your hero above to see a suggestion.'})); return; }
+  var L=LAYOUTS[h.lay];
+  box.appendChild(el('div',{class:'row'},[wfEl(h.lay,84), el('div',{},[
+    el('h3',{text:'✨ '+L.t}), el('p',{text:L.d}),
+    el('p',{class:'opt',text:'Why: your hero is "'+h.t.toLowerCase()+'". This layout puts it centre stage. The orange block is your hero.'})])]));
+  var r=document.querySelector('input[name="a-layout"][value="'+h.lay+'"]'); if(r) r.checked=true;
+}
+function collectActivity(){
+  var v=function(id){ return $(id).value.trim(); };
+  return { name:v('a-name'), data:{ project:v('a-project'), why:v('a-why'), how:[v('a-how1'),v('a-how2'),v('a-how3')].filter(Boolean), what:v('a-what'), measured:radioVal('a-measured'), whatfor:v('a-whatfor'), title:v('a-title'), kid:v('a-kid'), analogy:v('a-analogy'), hero:radioVal('a-hero'), herodesc:v('a-herodesc'), layout:radioVal('a-layout'),
+    formats:[].map.call(document.querySelectorAll('input[name="a-format"]:checked'), function(x){ return x.value; }) } };
+}
+function fillActivity(s){
+  var d=s.data||{}; var set=function(id,val){ if(val!=null) $(id).value=val; };
+  set('a-name',s.name); set('a-project',d.project); set('a-why',d.why); set('a-what',d.what); set('a-whatfor',d.whatfor); set('a-title',d.title); set('a-kid',d.kid); set('a-analogy',d.analogy); set('a-herodesc',d.herodesc);
+  (d.how||[]).forEach(function(x,i){ if(i<3) $('a-how'+(i+1)).value=x; });
+  var ck=function(n,val){ var x=document.querySelector('input[name="'+n+'"][value="'+val+'"]'); if(x) x.checked=true; };
+  ck('a-measured',d.measured); ck('a-hero',d.hero); suggest(); if(d.layout) ck('a-layout',d.layout);
+  (d.formats||[]).forEach(function(f){ ck('a-format',f); });
+}
+function planCard(s){
+  var d=s.data||{}, h=heroOf(d.hero), L=LAYOUTS[d.layout];
+  var col=function(t,body){ return el('div',{class:'col'},[el('h4',{text:t}), el('div',{},body)]); };
+  return el('div',{class:'pplan'},[
+    el('div',{class:'pt'},[el('small',{text:(s.name||'')+(d.project?' · '+d.project:'')}), el('h3',{text:d.title||'(add a question title)'})]),
+    el('div',{class:'pb'},[
+      el('div',{class:'hero-box'},[el('div',{class:'plabel',style:'margin-top:0',text:'Hero · the biggest thing'}), el('b',{text:(h?h.i+' ':'')+(d.herodesc||(h?h.t:'(pick a hero)'))})]),
+      el('div',{class:'wwh'},[col('❓ Why?',[d.why||'']), col('🔧 How?',(d.how||[]).map(function(x,i){ return el('div',{text:(i+1)+'. '+x}); })), col('💡 What?',[d.what||'', d.measured==='Expected'?el('div',{class:'opt',text:'(expected, not measured yet)'}):null])]),
+      d.whatfor?el('p',{style:'margin:10px 0 0'},[el('b',{text:'What for: '}), d.whatfor]):null,
+      d.kid?el('p',{style:'margin:6px 0 0'},[el('b',{text:'For a 10-year-old: '}), d.kid]):null,
+      d.analogy?el('p',{style:'margin:6px 0 0'},[el('b',{text:"It's like: "}), d.analogy]):null,
+      el('div',{class:'meta'},[L?wfEl(d.layout,24):null, L?el('span',{class:'tag',text:L.t}):null].concat((d.formats||[]).map(function(f){ return el('span',{class:'tag',text:f}); })))
+    ])]);
+}
+$('af').addEventListener('submit', function(e){
+  e.preventDefault();
+  var s=collectActivity(), err=$('a-err'), miss=[]; err.hidden=true;
+  if(!s.name) miss.push('your name'); if(!s.data.why) miss.push('Why'); if(!s.data.how.length) miss.push('How'); if(!s.data.what) miss.push('What'); if(!s.data.hero) miss.push('your hero');
+  if(miss.length){ err.textContent='Please add '+miss.join(', ')+'.'; err.hidden=false; err.scrollIntoView({block:'center'}); return; }
+  var btn=$('a-btn'); btn.disabled=true; btn.textContent='Saving…';
+  api('/api/activity/plan1',{method:'POST',body:JSON.stringify({name:s.name,data:s.data,website:document.querySelector('#af .hp').value})}).then(function(j){
+    btn.disabled=false; btn.textContent='Save my poster plan';
+    if(!j.ok){ err.textContent=j.error||'Could not save. Please try again.'; err.hidden=false; return; }
+    localStorage.setItem('lgip-act1', JSON.stringify(s)); localStorage.setItem('lgip-name', s.name);
+    showPlan(s);
+  }, function(){ btn.disabled=false; btn.textContent='Save my poster plan'; err.textContent='Could not save. Please try again.'; err.hidden=false; });
+});
+function showPlan(s){ var c=$('a-card'); c.textContent=''; c.appendChild(planCard(s)); $('af').hidden=true; $('a-done').hidden=false; window.scrollTo(0,0); }
+$('a-edit').addEventListener('click', function(e){ e.preventDefault(); $('a-done').hidden=true; $('af').hidden=false; });
+function loadActivityAnswers(){
+  if(!IS_FAC) return;
+  api('/api/activity/plan1').then(function(j){
+    if(!j.ok) return; $('a-fac').hidden=false; $('a-count').textContent='('+j.items.length+')';
+    var box=$('a-list'); box.textContent='';
+    if(!j.items.length) box.appendChild(el('p',{class:'opt',text:'No answers yet.'}));
+    j.items.forEach(function(x){ box.appendChild(el('div',{style:'margin-bottom:14px'},[planCard(x), el('div',{class:'opt',style:'font-size:12px;margin-top:4px',text:'Updated '+ago(x.updated_at)})])); });
+  });
+}
+
 // ---------- routing ----------
 function route(){
   var h=location.hash||'#share', m=h.match(/^#p[/]([0-9]+)$/);
-  var view = (m || h==='#plans') ? 'plans' : 'share';
-  ['share','plans'].forEach(function(v){ $('v-'+v).classList.toggle('on', v===view); });
-  $('t-share').classList.toggle('on', view==='share');
-  $('t-plans').classList.toggle('on', view==='plans');
+  var view = (m || h==='#plans') ? 'plans' : h==='#activity' ? 'activity' : 'share';
+  ['share','plans','activity'].forEach(function(v){ $('v-'+v).classList.toggle('on', v===view); $('t-'+v).classList.toggle('on', v===view); });
+  if(view==='activity') loadActivityAnswers();
   document.body.classList.toggle('is-wide', view==='plans');
   if(view==='plans'){ filter={who:'', post:m?+m[1]:0}; loadFeed(); }
 }

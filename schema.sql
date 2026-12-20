@@ -41,3 +41,15 @@ CREATE TABLE IF NOT EXISTS help_drafts (
   posted_at TEXT,
   comment_id INTEGER
 );
+
+-- Activities (e.g. plan1: Why / How / What poster plan); one row per student per activity
+CREATE TABLE IF NOT EXISTS activity_responses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  activity TEXT NOT NULL,
+  name TEXT NOT NULL,
+  name_key TEXT NOT NULL,
+  data TEXT NOT NULL,
+  UNIQUE (activity, name_key)
+);
