@@ -28,6 +28,32 @@ export default {
       if (m === "GET" && p === "/api/check") return json({ ok: isAdmin });
       if (!isAdmin) return new Response("Not found", { status: 404 });
       if (m === "GET" && p === "/admin.csv") return csv(env);
+      if (m === "GET" && p === "/review")
+        return new Response(REVIEW, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+      if (m === "GET" && p === "/api/drafts") {
+        const { results } = await env.DB.prepare(
+          `SELECT d.submission_id, d.body, d.posted_at, d.comment_id, s.name, s.title
+           FROM drafts d JOIN submissions s ON s.id = d.submission_id ORDER BY d.posted_at IS NOT NULL, s.name COLLATE NOCASE`).all();
+        return json({ ok: true, items: results });
+      }
+      if (m === "POST" && (r = p.match(/^\/api\/drafts\/(\d+)\/(save|post)$/))) {
+        const sid = +r[1], b = await readJson(request, 20_000);
+        const body = str(b && b.body, 1500);
+        if (!body) return json({ ok: false, error: "The comment is empty." }, 400);
+        const d = await env.DB.prepare("SELECT posted_at FROM drafts WHERE submission_id = ?").bind(sid).first();
+        if (!d) return json({ ok: false, error: "No draft for this plan." }, 404);
+        if (r[2] === "save") {
+          await env.DB.prepare("UPDATE drafts SET body = ? WHERE submission_id = ?").bind(body, sid).run();
+          return json({ ok: true });
+        }
+        if (d.posted_at) return json({ ok: false, error: "Already posted." }, 409);
+        const res = await env.DB.prepare(
+          "INSERT INTO comments (submission_id, parent_id, name, body, is_facilitator) VALUES (?, NULL, 'Rafeeque Mavoor', ?, 1)"
+        ).bind(sid, body).run();
+        await env.DB.prepare("UPDATE drafts SET body = ?, posted_at = datetime('now'), comment_id = ? WHERE submission_id = ?")
+          .bind(body, res.meta.last_row_id, sid).run();
+        return json({ ok: true });
+      }
       if (m === "DELETE" && (r = p.match(/^\/api\/comments\/(\d+)$/))) {
         await env.DB.prepare("DELETE FROM comments WHERE id = ?1 OR parent_id = ?1").bind(+r[1]).run();
         return json({ ok: true });
@@ -202,6 +228,67 @@ function page() {
 }
 
 // The page below is plain HTML/CSS/JS (no template substitutions except the marker above).
+// Facilitator-only page: review, edit and post draft comments (served at /review?key=...).
+const REVIEW = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Draft comments · Illustrating your Science</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1d2b;background:#f7f6f3}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:#6b6880;margin:0 0 16px;font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar input{flex:1;min-width:200px;padding:9px 12px;border:1px solid #dcd9e4;border-radius:10px;font:inherit}
+.count{font-size:14px;color:#6b6880}
+.card{background:#fff;border:1px solid #e7e4ee;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.done{opacity:.7;background:#f3faf6;border-color:#cfe9da}
+.who{font-weight:700}.title{color:#6b6880;font-size:14px;margin:0 0 8px}
+textarea{width:100%;box-sizing:border-box;min-height:96px;padding:10px 12px;border:1px solid #dcd9e4;border-radius:10px;font:inherit;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.post{background:#e8573a;color:#fff}.save{background:#eeecf3;color:#1f1d2b}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:14px;color:#6b6880}.ok{color:#178a50;font-weight:600}
+a{color:#4f46e5}
+</style></head><body><div class="wrap">
+<h1>Your draft comments</h1>
+<p class="sub">Edit any comment, then press <b>Post</b> to publish it on the student's plan as <b>Rafeeque Mavoor (Facilitator)</b>. Nothing is posted until you press Post. <b>Save</b> keeps your edit without posting.</p>
+<div class="bar"><input id="q" placeholder="Search by name or project..."><span class="count" id="count"></span><a id="back" href="/">Open community page</a></div>
+<div id="list">Loading...</div>
+</div>
+<script>
+var KEY=new URLSearchParams(location.search).get('key')||'';
+document.getElementById('back').href='/?key='+encodeURIComponent(KEY);
+function api(p,o){o=o||{};o.headers={'content-type':'application/json','x-key':KEY};return fetch(p,o).then(function(r){return r.json();});}
+var items=[];
+function render(){
+  var q=document.getElementById('q').value.toLowerCase(), box=document.getElementById('list'); box.textContent='';
+  var left=items.filter(function(d){return !d.posted_at;}).length;
+  document.getElementById('count').textContent=left+' to post · '+(items.length-left)+' posted';
+  items.forEach(function(d){
+    if(q && (d.name+' '+d.title).toLowerCase().indexOf(q)<0) return;
+    var c=document.createElement('div'); c.className='card'+(d.posted_at?' done':'');
+    var who=document.createElement('div'); who.className='who'; who.textContent=d.name;
+    var t=document.createElement('p'); t.className='title'; t.textContent=d.title;
+    var ta=document.createElement('textarea'); ta.value=d.body; ta.maxLength=1500; if(d.posted_at) ta.readOnly=true;
+    var row=document.createElement('div'); row.className='row';
+    var msg=document.createElement('span'); msg.className='msg';
+    if(d.posted_at){ msg.className='msg ok'; msg.textContent='Posted ✓'; row.appendChild(msg); }
+    else {
+      var post=document.createElement('button'); post.className='post'; post.textContent='Post';
+      var save=document.createElement('button'); save.className='save'; save.textContent='Save';
+      save.onclick=function(){ save.disabled=true; api('/api/drafts/'+d.submission_id+'/save',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){ save.disabled=false; if(j.ok){ d.body=ta.value; msg.textContent='Saved'; } else msg.textContent=j.error||'Could not save'; }); };
+      post.onclick=function(){ post.disabled=true; save.disabled=true; msg.textContent='Posting...';
+        api('/api/drafts/'+d.submission_id+'/post',{method:'POST',body:JSON.stringify({body:ta.value})}).then(function(j){
+          if(j.ok){ d.body=ta.value; d.posted_at='now'; render(); } else { post.disabled=false; save.disabled=false; msg.textContent=j.error||'Could not post'; } }); };
+      row.appendChild(post); row.appendChild(save); row.appendChild(msg);
+    }
+    c.appendChild(who); c.appendChild(t); c.appendChild(ta); c.appendChild(row); box.appendChild(c);
+  });
+}
+document.getElementById('q').oninput=render;
+api('/api/drafts').then(function(j){ items=j.items||[]; render(); }, function(){ document.getElementById('list').textContent='Could not load drafts.'; });
+</script></body></html>`;
+
 const PAGE = `<!doctype html>
 <html lang="en">
 <head>

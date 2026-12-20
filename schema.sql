@@ -25,3 +25,11 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 
 CREATE INDEX IF NOT EXISTS comments_by_submission ON comments (submission_id, id);
+
+-- Facilitator's draft comments, reviewed and posted from /review
+CREATE TABLE IF NOT EXISTS drafts (
+  submission_id INTEGER PRIMARY KEY,
+  body TEXT NOT NULL,
+  posted_at TEXT,
+  comment_id INTEGER
+);
